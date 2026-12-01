@@ -194,11 +194,12 @@ import oof2.common.IO.output
 	    <varlistentry>
 	      <term><varname>callback</varname></term>
 	      <listitem>
-		<para>
-		  <varname>callback</varname> is a function that will be
-		  called to process the data. See <xref
-		    linkend="Class-Output-callback"/> for the details.
-		</para>
+		    <para>
+		      <varname>callback</varname> is a function that will be
+		      called to process the data. See <link
+		      linkend="Class-Output-callback">below</link> for the
+		      details.
+		    </para>
 	      </listitem>
 	    </varlistentry>
 	    <varlistentry>

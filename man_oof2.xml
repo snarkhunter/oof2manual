@@ -190,6 +190,7 @@ links to the general discussions in CH_concepts.xml.
 <!ENTITY OutputVal "<link linkend='Class-OutputVal'><classname>OutputVal</classname></link>">
 <!ENTITY OutputVals "<link linkend='Class-OutputVal'><classname>OutputVals</classname></link>">
 <!ENTITY OutputValue "<link linkend='Class-OutputValue'><classname>OutputValue</classname></link>">
+<!ENTITY OutputValues "<link linkend='Class-OutputValue'><classname>OutputValues</classname></link>">
 <!ENTITY Planarity "<link linkend='Class-Planarity'><classname>Planarity</classname></link>">
 <!ENTITY Property "<link linkend='Class-Property'><classname>Property</classname></link>">
 <!ENTITY Properties "<link linkend='Class-Property'><classname>Properties</classname></link>">
@@ -218,6 +219,7 @@ links to the general discussions in CH_concepts.xml.
 <!ENTITY psi "<inlineequation><alt role='tex'>\(\psi\)</alt></inlineequation>">
 <!ENTITY sigma "<inlineequation><alt role='tex'>\(\sigma\)</alt></inlineequation>">
 <!ENTITY sigma0 "<inlineequation><alt role='tex'>\(\sigma^0\)</alt></inlineequation>">
+<!ENTITY sigma1 "<inlineequation><alt role='tex'>\(\sigma^1\)</alt></inlineequation>">
 <!ENTITY texi "<inlineequation><alt role='tex'>\(i\)</alt></inlineequation>">
 <!ENTITY texj "<inlineequation><alt role='tex'>\(j\)</alt></inlineequation>">
 <!ENTITY texk "<inlineequation><alt role='tex'>\(k\)</alt></inlineequation>">

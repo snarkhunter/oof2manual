@@ -1,11 +1,11 @@
 <!--
-  This software was produced by NIST, an agency of the
-  U.S. government, and by statute is not subject to copyright in the
-  United States.  Recipients of this software assume all
-  responsibilities associated with its operation, modification and
-  maintenance. However, to facilitate maintenance we ask that before
-  distributing modified versions of this software, you first contact
-  the authors at oof_manager@nist.gov.
+    This software was produced by NIST, an agency of the
+    U.S. government, and by statute is not subject to copyright in the
+    United States.  Recipients of this software assume all
+    responsibilities associated with its operation, modification and
+    maintenance. However, to facilitate maintenance we ask that before
+    distributing modified versions of this software, you first contact
+    the authors at oof_manager@nist.gov.
 -->
 
 <section role="toc-always" id="Ref-Section-OutputVal">
@@ -21,12 +21,11 @@
   <refentry id="Class-OutputVal">
     <refnamediv>
       <refname>OutputVal</refname>
-      <refpurpose>Wrappers for Output data</refpurpose>
+      <refpurpose>Base class for output data</refpurpose>
     </refnamediv>
     <refsynopsisdiv>
       <refsect2>
 	    <title>C++ Synopsis</title>
-        <!-- TODO: add print() ? -->
 	    <programlisting language="cpp">
 #include "engine/outputval.h"</programlisting>
 
@@ -35,6 +34,7 @@
 	        <classname>OutputVal</classname>
 	      </ooclass>
           <ooclass>
+            <modifier>public</modifier>
             <classname><link linkend="Class-PythonExportable">PythonExportable</link></classname>
           </ooclass>
 
@@ -51,11 +51,11 @@
           </methodsynopsis>
 
 	      <methodsynopsis>
-	        <type><link linkend="Class-IndexP">IndexP</link></type>
+	        <type><link linkend="Class-FieldIndex">FieldIndex*</link></type>
 	        <methodname><link linkend="Class-OutputVal-getIndex">getIndex</link></methodname>
 	        <methodparam>
 	          <type>const std::string&amp;</type>
-	          <parameter>str</parameter>
+	          <parameter>indexname</parameter>
 	        </methodparam>
 	        <modifier>const = 0</modifier>
 	      </methodsynopsis>
@@ -83,8 +83,8 @@
             <modifier>virtual</modifier>
             <type>OutputVal*</type>
             <methodname><link linkend="Class-OutputVal-clone">clone</link></methodname>
-          <void/>
-          <modifier>const = 0</modifier>
+            <void/>
+            <modifier>const = 0</modifier>
           </methodsynopsis>
 	    </classsynopsis>
       </refsect2>               <!-- OutputVal C++ Synopsis -->
@@ -106,7 +106,7 @@ from ooflib.SWIG.engine import outputval </programlisting>
 	        <methodname><link
 		                    linkend="Class-OutputVal-getIndex">getIndex</link></methodname>
 	        <methodparam>
-	          <parameter>str</parameter>
+	          <parameter>indexname</parameter>
 	        </methodparam>
 	      </methodsynopsis>
 	      <methodsynopsis>
@@ -124,7 +124,7 @@ from ooflib.SWIG.engine import outputval </programlisting>
             <void/>
           </methodsynopsis>
 
-            
+          
 	    </classsynopsis> 
       </refsect2>               <!-- OutputVal Python Synopsis -->
       <refsect2>
@@ -181,7 +181,7 @@ from ooflib.SWIG.engine import outputval </programlisting>
           <listitem>
             <simpara>
               <classname><link
-              linkend="Class-ArithmeticOutputVal">ArithmeticOutputVal</link></classname>
+                             linkend="Class-ArithmeticOutputVal">ArithmeticOutputVal</link></classname>
               subclasses describe outputs that can be manipulated
               numerically and statistically, such as the components of
               &Fields; and &Fluxes;, or values that can be computed
@@ -191,7 +191,7 @@ from ooflib.SWIG.engine import outputval </programlisting>
           <listitem>
             <simpara>
               <classname><link
-              linkend="Class-NonArithmeticOutputVal">NonArithmeticOutputVal</link></classname>
+                             linkend="Class-NonArithmeticOutputVal">NonArithmeticOutputVal</link></classname>
               subclasses describe all outputs that don't fit in other
               class.  This includes things like the values of an
               modulus, or components of color.  It is technically
@@ -207,21 +207,21 @@ from ooflib.SWIG.engine import outputval </programlisting>
 	      <listitem>
 	        <simpara>
 	          <classname><link
-	          linkend="Class-ScalarOutputVal">ScalarOutputVal</link></classname>
+	                         linkend="Class-ScalarOutputVal">ScalarOutputVal</link></classname>
 	          for scalar quantities.
 	        </simpara>
 	      </listitem>
 	      <listitem>
 	        <simpara>
 	          <classname><link
-	          linkend="Class-VectorOutputVal">VectorOutputVal</link></classname>
+	                         linkend="Class-VectorOutputVal">VectorOutputVal</link></classname>
 	          for vector quantities.
 	        </simpara>
 	      </listitem>
 	      <listitem>
 	        <simpara>
 	          <link
-	          linkend="Class-SymmMatrix3"><classname>SymmMatrix3</classname></link>
+	              linkend="Class-SymmMatrix3"><classname>SymmMatrix3</classname></link>
 	          for symmetric 3&times;3 tensor quantities.
 	        </simpara>
 	      </listitem>
@@ -229,12 +229,11 @@ from ooflib.SWIG.engine import outputval </programlisting>
       </para>
     </refsection>               <!-- Description -->
     <refsection>
-      <title>Methods</title>
-
+      <title>OutputVal Methods</title>
       <refsection id="Class-OutputVal-assign">
         <title>Assignment operator</title>
         <programlisting language="cpp">
-virtual const OutputVal&amp; operator=(const OutputVal&amp; other); </programlisting>
+        virtual const OutputVal&amp; operator=(const OutputVal&amp; other); </programlisting>
         <para>
           The assignment operator copies the value of
           <varname>other</varname> to the current object.  It is an
@@ -272,27 +271,14 @@ virtual const OutputVal&amp; operator=(const OutputVal&amp; other); </programlis
       
       <refsection id="Class-OutputVal-getIndex">
         <title>Index</title>
-	    <programlisting language="cpp">IndexP getIndex(const std::string&amp; str)</programlisting>
+	    <programlisting language="cpp">FieldIndex* getIndex(const std::string&amp; indexname)</programlisting>
 	    <para>
 	      <methodname>getIndex</methodname> converts the standard
 	      string representation of the name of a component to an <link
-	      linkend="Class-IndexP"><classname>IndexP</classname></link>
+	      linkend="Class-FieldIndex"><classname>FieldIndex</classname></link>
 	      object, which can be used to access components.  The form of
 	      the string depends on the <classname>OutputVal</classname>
 	      subclass.
-	    </para>
-	    <para>
-          TODO: Move this paragraph to subclasses.
-	      For <classname>SymmMatrix3</classname> objects, the argument
-	      <varname>str</varname> must be a two character string made
-	      up of only <literal>'x'</literal>, <literal>'y'</literal>,
-	      and <literal>'z'</literal>.  For
-	      <classname>VectorOutputVals</classname>,
-	      <varname>str</varname> must be exactly
-	      <literal>"x"</literal>, <literal>"y"</literal>, or
-	      <literal>"z"</literal>.  For
-	      <classname>ScalarOutputVals</classname>,
-	      <varname>str</varname> is ignored.
 	    </para>
       </refsection>             <!-- OutputVal::getIndex -->
       
@@ -338,14 +324,15 @@ virtual const OutputVal&amp; operator=(const OutputVal&amp; other); </programlis
     <refnamediv>
       <refname>ArithmeticOutputVal</refname>
       <refpurpose>
-        An output quantity that supports arithmetic operations
+        Base class for outputs that support arithmetic operations
       </refpurpose>
     </refnamediv>
     <refsynopsisdiv>
       <title>Synopses</title>
       <para>
         These synopses only list methods that are not described in the
-        base class.  See &OutputVal; for the base class methods.
+        base class, or which need more explanation here.  See
+        &OutputVal; for the base class methods.
       </para>
       <refsect2>
         <title>C++ Synopsis</title>
@@ -533,7 +520,7 @@ from ooflib.SWIG.engine.outputval import OutputVal, ArithmeticOutputVal </progra
 		                    linkend="Class-OutputVal-arithmetic">__mul__</link></methodname>
 	        <methodparam>
 	          <parameter>other</parameter>
-	    </methodparam>
+	        </methodparam>
 	      </methodsynopsis>
 	      <methodsynopsis>
 	        <methodname><link
@@ -621,7 +608,7 @@ from ooflib.SWIG.engine.outputval import OutputVal, ArithmeticOutputVal </progra
           <listitem>
             <simpara>
               <link
-              linkend="Class-SymmMatrix3"><classname>SymmMatrix3</classname></link><footnote><simpara><classname>SymmMatrix3</classname>
+                  linkend="Class-SymmMatrix3"><classname>SymmMatrix3</classname></link><footnote><simpara><classname>SymmMatrix3</classname>
               does double duty elsewhere, so it doesn't have
               <quote>OutputVal</quote> in its
               name.</simpara></footnote>
@@ -644,7 +631,12 @@ from ooflib.SWIG.engine.outputval import OutputVal, ArithmeticOutputVal </progra
     </refsection>
     
     <refsection>
-      <title>Methods</title>
+      <title>ArithmeticOutputVal Methods</title>
+      <para>
+        Methods listed in the base classes are not described here.
+        Assume that the Python version of a method is the same as the
+        C++ version unless explicitly stated otherwise.
+      </para>
 
       <refsection id="Class-ArithmeticOV-getitem">
 	    <title>Direct component access</title>
@@ -653,7 +645,7 @@ double operator[](const <link linkend="Class-FieldIndex">FieldIndex&amp;</link> 
 double&amp; operator[](const <link linkend="Class-FieldIndex">FieldIndex&amp;</link> index); </programlisting>
         <programlisting language="python">
 def __getitem__(self, index) </programlisting>
-          
+        
 	    <para>
 	      <code>operator[]</code> (in C++) and
 	      <code>__getitem__</code> (in Python) retrieve a component of
@@ -671,8 +663,7 @@ def __getitem__(self, index) </programlisting>
         <programlisting language="cpp">
 ArithmeticOutputVal&amp; operator+=(const ArithmeticOutputVal&amp; other);
 ArithmeticOutputVal&amp; operator-=(const ArithmeticOutputVal&amp; other);
-ArithmeticOutputVal&amp; operator*=(double factor);
-ArithmeticOutputVal&amp; operator/=(double factor); </programlisting>
+ArithmeticOutputVal&amp; operator*=(double factor);ArithmeticOutputVal&amp; operator/=(double factor); </programlisting>
         <programlisting language="python">
 def __add__(self, other)
 def __sub__(self, other)
@@ -722,7 +713,6 @@ b *= 123.; </programlisting>
       <refsection id="Class-ArithmeticOV-component_ops">
 	    <title>Component by component operations</title>
         <programlisting language="cpp">
-void component_pow(int);
 void component_square();
 void component_sqrt(); </programlisting>
         <programlisting language="python">
@@ -839,6 +829,19 @@ ArithmeticOutputVal* one() const; </programlisting>
             </methodparam>
           </constructorsynopsis>
 
+          <!-- ScalarOutputVal::getIndex -->
+          <methodsynopsis>
+            <type><link linkend="Class-FieldIndex">FieldIndex*</link></type>
+            <methodname><link
+                            linkend="Class-ScalarOutputVal-getIndex">getIndex</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>std::string&amp;</type>
+              <parameter>indexname</parameter>
+            </methodparam>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          
           <!-- ScalarOutputVal assignment operators -->
           <methodsynopsis>
             <modifier>const</modifier>
@@ -859,19 +862,6 @@ ArithmeticOutputVal* one() const; </programlisting>
               <type>OutputVal&amp;</type>
               <parameter>other</parameter>
             </methodparam>
-          </methodsynopsis>
-
-          <!-- ScalarOutputVal::getIndex -->
-          <methodsynopsis>
-            <type><link linkend="Class-IndexP">IndexP</link></type>
-            <methodname><link
-                            linkend="Class-ScalarOutputVal-getIndex">getIndex</link></methodname>
-            <methodparam>
-              <modifier>const</modifier>
-              <type>std::string&amp;</type>
-              <parameter>str</parameter>
-            </methodparam>
-            <modifier>const</modifier>
           </methodsynopsis>
 
           <!-- ScalarOutput::value -->
@@ -908,7 +898,7 @@ ScalarOutputVal <link linkend="Class-ScalarOutputVal-arithmetic">operator-</link
 ScalarOutputVal <link linkend="Class-ScalarOutputVal-arithmetic">operator*</link>(const ScalarOutputVal&amp;, double);
 ScalarOutputVal <link linkend="Class-ScalarOutputVal-arithmetic">operator*</link>(double, const ScalarOutputVal&amp;);
 ScalarOutputVal <link
-linkend="Class-ScalarOutputVal-arithmetic">operator/</link>(ScalarOutputVal&amp;, double); </programlisting>
+          linkend="Class-ScalarOutputVal-arithmetic">operator/</link>(ScalarOutputVal&amp;, double); </programlisting>
       </refsect2>                   <!--C++ Synopsis-->
 
       <refsect2>
@@ -927,7 +917,7 @@ linkend="Class-ScalarOutputVal-arithmetic">operator/</link>(ScalarOutputVal&amp;
 	          <parameter>x</parameter>
 	        </methodparam>
 	      </constructorsynopsis>
-
+          
           <methodsynopsis>
             <methodname><link linkend="Class-ScalarOutputVal-getIndex">getIndex</link></methodname>
             <methodparam>
@@ -997,18 +987,23 @@ linkend="Class-ScalarOutputVal-arithmetic">operator/</link>(ScalarOutputVal&amp;
         operate on it.
       </para>
     </refsection>
-    
+      
     <refsection>
-      <title>Methods</title>
+      <title>ScalarOutputVal Methods</title>
+      <para>
+        Methods listed in the base classes are not described here.
+        Assume that the Python version of a method is the same as the
+        C++ version unless explicitly stated otherwise.
+      </para>
       <refsection id="Class-ScalarOutputVal-constructor">
         <title>Constructors</title>
         <programlisting language="cpp">
 ScalarOutputVal();
 ScalarOutputVal(double x);
 ScalarOutputVal(const ScalarOutputVal&amp; other); </programlisting>
-        <programlisting language="python">
+          <programlisting language="python">
 def __init__(self, x) </programlisting>
-	    <para>
+        <para>
           In Python, <classname>ScalarOutputVals</classname> are
           constructed from a single floating point number, its initial
           value.  In addition, in C++ the constructor with no
@@ -1018,11 +1013,32 @@ def __init__(self, x) </programlisting>
           <classname>ScalarOutputVal</classname>.
 	    </para>
       </refsection>
+      
+      <refsection id="Class-ScalarOutputVal-getIndex">
+        <title>getIndex</title>
+        <programlisting language="cpp">
+<link linkend="Class-FieldIndex">FieldIndex</link>* getIndex(const std::string&amp;) const; </programlisting>
+        <programlisting language="python">
+def getIndex(self, unused) </programlisting>
+
+        <para>
+          <methodname>getIndex</methodname> converts the name of a
+          component to a pointer to a new &FieldIndex; object, which
+          can be used to access components.  For a
+          <classname>ScalarOutputVal</classname>, the only
+          &FieldIndex; is <xref linkend="Class-ScalarFieldIndex"/> so
+          <methodname>getIndex</methodname> returns that and ignores
+          its argument.  The argument still needs to be provided,
+          though, and needs to a <type>std::string</type> in C++ or a
+          string in Python.
+        </para>
+      </refsection>
+
       <refsection id="Class-ScalarOutputVal-assign">
         <title>Assignment</title>
         <programlisting language="cpp">
 const ScalarOutputVal&amp; operator=(const ScalarOutputVal&amp; other);
-const ScalarOutputVal&amp; operator=(const OutputVal&amp; other); </programlisting>
+const ScalarOutputVal&amp; operator=(const OutputVal&amp; other);</programlisting>
         <para>
           The first form shown above, with a
           <classname>ScalarOutputVal</classname> argument, is a
@@ -1030,29 +1046,10 @@ const ScalarOutputVal&amp; operator=(const OutputVal&amp; other); </programlisti
           implementation of the virtual assignment operator declared
           in the &OutputVal; base class.  Both do what you would
           expect, copying the value from <varname>other</varname> to
-          <varname>*this</varname>. 
+          <varname>*this</varname>.
         </para>
       </refsection>
 
-      <refsection id="Class-ScalarOutputVal-getIndex">
-        <title>getIndex</title>
-        <programlisting language="cpp">
-<link linkend="Class-FieldIndex">FieldIndex</link>* getIndex(const std::string&amp;) const; </programlisting>
-        <programlisting language="python">
-def getIndex(dummy) </programlisting>
-        <para>
-          Generically, <methodname>getIndex</methodname> converts the
-          customary string representation of an index into a
-          &FieldIndex;.  For a <classname>ScalarOutputVal</classname>,
-          the only &FieldIndex; is <xref
-          linkend="Class-ScalarFieldIndex"/> so
-          <methodname>getIndex</methodname> return that and ignores
-          its argument.  The argument still needs to be provided,
-          though, and needs to a <type>std::string</type> in C++ or a
-          string in Python.
-        </para>
-      </refsection>
-      
       <refsection id="Class-ScalarOutputVal-value">
         <title>Value</title>
 	    <programlisting language="cpp">
@@ -1072,13 +1069,13 @@ def value(self)</programlisting>
           In C++, a new value can be assigned to an existing
           <classname>ScalarOutputVal</classname> like this:
           <programlisting language="cpp">
-ScalarOutputVal v;
-v.value() = 3; </programlisting>
+ScalarOutputVal val;
+val.value() = 3; </programlisting>
           In Python, the assignment operator can be used:
           <programlisting language="python">
-v = ScalarOutputVal(3) </programlisting>
+val = ScalarOutputVal(3) </programlisting>
           but beware that this doesn't change the value of whatever
-          <varname>c</varname> referred to before the assignment.
+          <varname>val</varname> referred to before the assignment.
         </para>
 
       </refsection>             <!-- ScalarOutputVal::value -->
@@ -1089,11 +1086,11 @@ v = ScalarOutputVal(3) </programlisting>
 bool operator&lt;(const ScalarOutputVal&amp; other) const; </programlisting>
         <programlisting language="python">
 def __lt__(self, other) </programlisting>
-          <para>
-            The less-than operator for
-            <classname>ScalarOutputVals</classname> compares their
-            values.
-          </para>
+        <para>
+          The less-than operator for
+          <classname>ScalarOutputVals</classname> compares their
+          values.
+        </para>
       </refsection>
 
       <refsection id="Class-ScalarOutputVal-arithmetic">
@@ -1114,8 +1111,9 @@ def __rtruediv__(self, factor) </programlisting>
         </para>
         <para>
           In Python, the binary operators are defined in the base
-          class, with the exception of <methodname>__rtruediv__</methodname>.
-          It's defined here so that
+          class, with the exception of
+          <methodname>__rtruediv__</methodname>.  It's defined here so
+          that
           <programlisting language="python">
 x = ScalarOutputVal(2.)
 y = 1/x </programlisting>
@@ -1123,8 +1121,8 @@ y = 1/x </programlisting>
           defined for any other subclasses of &ArithmeticOutputVal;.
         </para>
       </refsection>
-                  
-    </refsection>               <!-- ScalarOutputVal methods -->
+      
+    </refsection>             <!-- ScalarOutputVal methods -->
   </refentry>
 
   <!-- ================================ -->
@@ -1143,7 +1141,7 @@ y = 1/x </programlisting>
 	      </ooclass>
 	      <ooclass>
 	        <modifier>public</modifier>
-	        <classname>OutputVal</classname>
+	        <classname><link likend="Class-OutputVal">OutputVal</link></classname>
 	      </ooclass>
 	      <constructorsynopsis>
 	        <methodname><link
@@ -1153,7 +1151,18 @@ y = 1/x </programlisting>
 	          <parameter>n</parameter>
 	        </methodparam>
 	      </constructorsynopsis>
-	      <methodsynopsis>
+          <methodsynopsis>
+            <type>FieldIndex*</type>
+            <methodname><link
+                            linkend="Class-VectorOutputVal-getIndex">getIndex</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>std::string&amp;</type>
+              <parameter>indexname</parameter>
+            </methodparam>
+          </methodsynopsis>
+
+          <methodsynopsis>
 	        <type>int</type>
 	        <methodname><link linkend="Class-VectorOutputVal-size">size</link></methodname>
 	        <void/>
@@ -1166,6 +1175,7 @@ y = 1/x </programlisting>
             <void/>
 	        <modifier>const</modifier>
 	      </methodsynopsis>
+
 	    </classsynopsis>
         <programlisting language="cpp">
 VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator+</link>(const VectorOutputVal&amp;, const VectorOutputVal&amp;);
@@ -1191,25 +1201,22 @@ VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator/</link>(Vect
 	          <parameter>n</parameter>
 	        </methodparam>
 	      </constructorsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-VectorOutputVal-getIndex">getIndex</link></methodname>
+            <methodparam>
+              <parameter>indexname</parameter>
+            </methodparam>
+          </methodsynopsis>
 	      <methodsynopsis>
 	        <methodname><link linkend="Class-VectorOutputVal-size">size</link></methodname>
 	        <void/>
 	      </methodsynopsis>
 	      <methodsynopsis>
-	        <type>double</type>
 	        <methodname><link linkend="Class-VectorOutputVal-getitem">operator[]</link></methodname>
 	        <methodparam>
-	          <type>int</type>
 	          <parameter>i</parameter>
 	          <modifier>const</modifier>
-	        </methodparam>
-	      </methodsynopsis>
-	      <methodsynopsis>
-	        <type>double&amp;</type>
-	        <methodname><link linkend="Class-VectorOutputVal-getitem">operator[]</link></methodname>
-	        <methodparam>
-	          <type>int</type>
-	          <parameter>i</parameter>
 	        </methodparam>
 	      </methodsynopsis>
 	    </classsynopsis>
@@ -1249,7 +1256,7 @@ VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator/</link>(Vect
       <para>
         <classname>VectorOutputVal</classname> is a concrete subclass
         of &OutputVal; and &ArithmeticOutputVal; that is used by <link
-        linkend="Class-Output"><classname>Outputs</classname></link>;
+        linkend="Class-Output"><classname>Outputs</classname></link>
         that compute floating-point vector quantities.  The size of
         the vector is variable.  Each
         <classname>VectorOutputVal</classname> wraps a single vector
@@ -1257,15 +1264,15 @@ VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator/</link>(Vect
       </para>
     </refsection>
     <refsection>
-      <title>Methods</title>
+      <title>VectorOutputVal Methods</title>
       <para>
-	    Methods that <classname>VectorOutputVal</classname> has in
-	    common with other <classname>OutputVals</classname> are
-	    discussed in &OutputVal; and &ArithmeticOutputVal;.
+        Methods listed in the base classes are not described here.
+        Assume that the Python version of a method is the same as the
+        C++ version unless explicitly stated otherwise.
       </para>
       <refsection id="Class-VectorOutputVal-constructor">
         <title>Constructor</title>
-	    <programlisting language="cpp"><code>VectorOutputVal(int n);</code></programlisting>
+	    <programlisting language="cpp">VectorOutputVal(int n);</programlisting>
 	    <para>
 	      The integer argument to the
 	      <classname>VectorOutputVal</classname> constructor specifies
@@ -1273,6 +1280,20 @@ VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator/</link>(Vect
 	      initialized to zero.
 	    </para>
       </refsection>
+      <refsection id="Class-VectorOutputVal-getIndex">
+        <title>getIndex</title>
+        <programlisting language="cpp">
+FieldIndex* getIndex(const std::string&amp; indexname) const; </programlisting>
+
+        <para>
+          <methodname>getIndex</methodname> returns a pointer to a new
+          <link
+          linkend="Class-VectorFieldIndex"><classname>VectorFieldIndex</classname></link>
+          corresponding to the given index name.  The name must be
+          <literal>"x"</literal>, <literal>"y"</literal>, or
+          <literal>"z"</literal>.
+        </para>
+      </refsection>             <!-- VectorOutputVal::getIndex-->
       <refsection id="Class-VectorOutputVal-size">
         <title>Size</title>
 	    <programlisting language="cpp">int size() const;</programlisting>
@@ -1280,7 +1301,7 @@ VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator/</link>(Vect
 	      <methodname>size()</methodname> returns the length (number
 	      of components) of the vector.
 	    </para>
-      </refsection><!-- VectorOutputVal::size -->
+      </refsection>             <!-- VectorOutputVal::size -->
       <refsection id="Class-VectorOutputVal-magnitude">
         <title>Magnitude</title>
 	    <programlisting language="cpp">double magnitude() const;</programlisting>
@@ -1288,7 +1309,8 @@ VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator/</link>(Vect
 	      <methodname>magnitude</methodname> returns the length
 	      (L<subscript>2</subscript> norm) of the vector.
 	    </para>
-      </refsection><!-- VectorOutputVal:magnitude -->
+      </refsection>             <!-- VectorOutputVal::magnitude -->
+
       <refsection id="Class-VectorOutputVal-getitem">
         <title>Direct component access</title>
 	    <programlisting language="cpp">
@@ -1297,19 +1319,14 @@ double&amp; operator[](int i);</programlisting>
 	    <para>
 	      <methodname>VectorOutputVal::operator[](int)</methodname> is
 	      a shortcut for the generic function
-	      <methodname>OutputVal::operator[](IndexP&amp;)</methodname>.
+	      <methodname>OutputVal::operator[](FieldIndex&amp;)</methodname>.
 	    </para>
       </refsection>
     </refsection>
   </refentry>                     <!--VectorOutputVal-->
 
   <!-- ================================ -->
-
-  <!-- TODO: Should SymmMatrix3 be documented elsewhere?
-       Also used to represent stress and strain internally and as a
-       modulus for HeatConductivity et al.
-  -->
-
+  
   <refentry id="Class-SymmMatrix3">
     <refnamediv>
       <refname>SymmMatrix3</refname>
@@ -1321,15 +1338,14 @@ double&amp; operator[](int i);</programlisting>
       <refsect2>
         <title>C++ Synopsis</title>
         <programlisting language="cpp">
-#include "engine/symmmatrix.h"
-        </programlisting>
-	    <classsynopsis language="cpp">
+#include "engine/symmmatrix.h" </programlisting>
+        <classsynopsis language="cpp">
 	      <ooclass>
 	        <classname>SymmMatrix3</classname>
 	      </ooclass>
 	      <ooclass>
 	        <modifier>public</modifier>
-	        <classname>OutputVal</classname>
+	        <classname><link linkend="Class-OutputVal">OutputVal</link></classname>
 	      </ooclass>
 	      <ooclass>
 	        <modifier>public</modifier>
@@ -1366,6 +1382,17 @@ double&amp; operator[](int i);</programlisting>
 	          <parameter>xy</parameter>
 	        </methodparam>
 	      </constructorsynopsis>
+          <methodsynopsis>
+            <type>FieldIndex*</type>
+            <methodname><link
+                            linkend="Class-SymmMatrix3-getIndex">getIndex</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>std::string&amp;</type>
+              <parameter>indexname</parameter>
+            </methodparam>
+            <modifier>const</modifier>
+          </methodsynopsis>
 	      <methodsynopsis>
 	        <type>double</type>
 	        <methodname><link linkend="Class-SymmMatrix3-getitem">operator[]</link></methodname>
@@ -1402,6 +1429,20 @@ double&amp; operator[](int i);</programlisting>
 	        <void/>
 	        <modifier>const</modifier>
 	      </methodsynopsis>
+          <methodsynopsis>
+            <type>double</type>
+            <methodname><link
+                            linkend="Class-SymmMatrix3-deviator">deviator</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>double</type>
+            <methodname><link
+                            linkend="Class-SymmMatrix3-vonMises">vonMises</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
 	      <methodsynopsis>
 	        <type>double</type>
 	        <methodname><link linkend="Class-SymmMatrix3-eigenvalues">maxEigenvalue</link></methodname>
@@ -1420,164 +1461,267 @@ double&amp; operator[](int i);</programlisting>
 	        <void/>
 	        <modifier>const</modifier>
 	      </methodsynopsis>
+
+          <methodsynopsis>
+            <type>double</type>
+            <methodname><link
+                            linkend="Class-SymmMatrix3-contract">contract</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>SymmMatrix3&amp;</type>
+              <parameter>other</parameter>
+            </methodparam>
+            <modifier>const</modifier>
+          </methodsynopsis>
 	    </classsynopsis>        <!-- SymmMatrix3 C++ Synopsis-->
-        
+          
 	    <programlisting language="cpp">
 SymmMatrix3 <link linkend="Class-OutputVal-arithmetic">operator+</link>(const SymmMatrix3&amp;, const SymmMatrix3&amp;);
 SymmMatrix3 <link linkend="Class-OutputVal-arithmetic">operator-</link>(const SymmMatrix3&amp;, const SymmMatrix3&amp;);
 SymmMatrix3 <link linkend="Class-OutputVal-arithmetic">operator*</link>(const SymmMatrix3&amp;, double);
 SymmMatrix3 <link linkend="Class-OutputVal-arithmetic">operator*</link>(double, const SymmMatrix3&amp;);
 SymmMatrix3 <link
-	    linkend="Class-OutputVal-arithmetic">operator/</link>(SymmMatrix3&amp;, double); </programlisting>
-        </refsect2>
-        <refsect2>
-          <title>Python Synopsis</title>
-          	<programlisting language="python">
+	        linkend="Class-OutputVal-arithmetic">operator/</link>(SymmMatrix3&amp;, double); </programlisting>
+      </refsect2>
+      <refsect2>
+        <title>Python Synopsis</title>
+        <programlisting language="python">
 from ooflib.SWIG.engine import symmmatrix </programlisting>
 
-          <classsynopsis language="python">
-	        <ooclass>
-	          <classname>SymmMatrix3</classname>
-	        </ooclass>
-	        <ooclass>
-	          <classname>OutputVal</classname>
-	        </ooclass>
-	        <ooclass>
-	          <classname>SymmMatrix</classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodname><link linkend="Class-SymmMatrix3-constructor">__init__</link></methodname>
-	          <methodparam>
-	            <parameter>xx</parameter>
-	          </methodparam>
-	          <methodparam>
-	            <parameter>yy</parameter>
-	          </methodparam>
-	          <methodparam>
-	            <parameter>zz</parameter>
-	          </methodparam>
-	          <methodparam>
-	            <parameter>yz</parameter>
-	          </methodparam>
-	          <methodparam>
-	            <parameter>xz</parameter>
-	          </methodparam>
-	          <methodparam>
-	            <parameter>xy</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
+        <classsynopsis language="python">
+	      <ooclass>
+	        <classname>SymmMatrix3</classname>
+	      </ooclass>
+	      <ooclass>
+	        <classname>OutputVal</classname>
+	      </ooclass>
+	      <ooclass>
+	        <classname>SymmMatrix</classname>
+	      </ooclass>
+	      <constructorsynopsis>
+	        <methodname><link linkend="Class-SymmMatrix3-constructor">__init__</link></methodname>
+	        <methodparam>
+	          <parameter>xx</parameter>
+	        </methodparam>
+	        <methodparam>
+	          <parameter>yy</parameter>
+	        </methodparam>
+	        <methodparam>
+	          <parameter>zz</parameter>
+	        </methodparam>
+	        <methodparam>
+	          <parameter>yz</parameter>
+	        </methodparam>
+	        <methodparam>
+	          <parameter>xz</parameter>
+	        </methodparam>
+	        <methodparam>
+	          <parameter>xy</parameter>
+	        </methodparam>
+	      </constructorsynopsis>
 
-	        <methodsynopsis>
-	          <methodname><link linkend="Class-SymmMatrix3-trace">trace</link></methodname>
-	          <void/>
-	        </methodsynopsis>
-	        <methodsynopsis>
-	          <methodname><link linkend="Class-SymmMatrix3-determinant">determinant</link></methodname>
-	          <void/>
-	        </methodsynopsis>
-	        <methodsynopsis>
-	          <methodname><link
-		                      linkend="Class-SymmMatrix3-secondInvariant">secondInvariant</link></methodname>
-	          <void/>
-	        </methodsynopsis>
-	        <methodsynopsis>
-	          <methodname><link linkend="Class-SymmMatrix3-eigenvalues">maxEigenvalue</link></methodname>
-	          <void/>
-	        </methodsynopsis>
-	        <methodsynopsis>
-	          <methodname><link linkend="Class-SymmMatrix3-eigenvalues">midEigenvalue</link></methodname>
-	          <void/>
-	        </methodsynopsis>
-	        <methodsynopsis>
-	          <methodname><link linkend="Class-SymmMatrix3-eigenvalues">minEigenvalue</link></methodname>
-	          <void/>
-	        </methodsynopsis>
-	      </classsynopsis>
-        </refsect2>
-      </refsynopsisdiv>
-      <refsection>
-        <title>Description</title>
-        <para>
-          TODO
-        </para>
-      </refsection>
-      <refsection>
-        <title>SymmMatrix3 Methods</title>
-        <para>
-	      Methods that <classname>SymmMatrix3</classname> has in
-	      common with other <classname>OutputVals</classname> are
-	      discussed in <xref linkend="Class-ArithmeticOV"/> and <xref
-	      linkend="Class-OutputVal"/>.
-        </para>
-        <refsection id="Class-SymmMatrix3-constructor">
-          <title>Constructors</title>
-	      <programlisting language="cpp">
+          <methodsynopsis>
+            <methodname><link linkend="Class-SymmMatrix3-getIndex">getIndex</link></methodname>
+            <methodparam>
+              <parameter>indexname</parameter>
+            </methodparam>
+          </methodsynopsis>
+
+	      <methodsynopsis>
+	        <methodname><link linkend="Class-SymmMatrix3-trace">trace</link></methodname>
+	        <void/>
+	      </methodsynopsis>
+	      <methodsynopsis>
+	        <methodname><link linkend="Class-SymmMatrix3-determinant">determinant</link></methodname>
+	        <void/>
+	      </methodsynopsis>
+	      <methodsynopsis>
+	        <methodname><link
+		                    linkend="Class-SymmMatrix3-secondInvariant">secondInvariant</link></methodname>
+	        <void/>
+	      </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-SymmMatrix3-deviator">deviator</link></methodname>
+            <void/>
+          </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-SymmMatrix3-vonMises">vonMises</link></methodname>
+            <void/>
+          </methodsynopsis>
+
+	      <methodsynopsis>
+	        <methodname><link linkend="Class-SymmMatrix3-eigenvalues">maxEigenvalue</link></methodname>
+	        <void/>
+	      </methodsynopsis>
+	      <methodsynopsis>
+	        <methodname><link linkend="Class-SymmMatrix3-eigenvalues">midEigenvalue</link></methodname>
+	        <void/>
+	      </methodsynopsis>
+	      <methodsynopsis>
+	        <methodname><link linkend="Class-SymmMatrix3-eigenvalues">minEigenvalue</link></methodname>
+	        <void/>
+	      </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-SymmMatrix3-contract">contract</link></methodname>
+            <methodparam>
+              <parameter>other</parameter>
+            </methodparam>
+          </methodsynopsis>
+	    </classsynopsis>      <!-- Python synopsis-->
+      </refsect2>
+      <refsect2>
+	    <title>Source Files</title>
+	    <itemizedlist spacing="compact">
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/symmmatrix.C</filename>: C++ source
+	          code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/symmmatrix.h</filename>: C++ header
+	          files
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/symmmatrix.swg</filename>: SWIG
+	          source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/symmmatrix.spy</filename>: Python
+	          code included in the SWIG output
+	        </simpara>
+	      </listitem>
+	    </itemizedlist>
+      </refsect2>      
+    </refsynopsisdiv>
+    <refsection>
+      <title>Description</title>
+      <para>
+        <classname>SymmMatrix3</classname> is a concrete subclass of
+        &OutputVal; and
+        &ArithmeticOutputVal;<footnote><simpara><classname>SymmMatrix3</classname>
+        is not called <classname>SymmMatrix3OutputVal</classname>
+        because it's used elsehere in &oof2; as a simple symmetric
+        matrix.  Unlike the other &OutputVals;, it isn't a wrapper for
+        a more basic data type.</simpara></footnote> that is used by
+        <classname><link
+        linkend="Class-Output">Outputs</link></classname> that compute
+        symmetric 3&times;3 matrix quantities.  It is also used
+        internally in various other parts of &oof2; that need such a
+        matrix.
+      </para>
+      <para>
+        <classname>SymmMatrix3</classname> is derived from a
+        <classname>SymmMatrix</classname> base class, which can
+        represent a symmetric matrix of any size.
+        <classname>SymmMatrix</classname> is <emphasis>not</emphasis>
+        an &ArithmeticOutputVal;. For details, see
+        <filename>SRC/engine/symmmatrix.h</filename> in the &oof2;
+        source directory.
+      </para>
+    </refsection>
+    <refsection>
+      <title>SymmMatrix3 Methods</title>
+      <para>
+	    Methods that <classname>VectorOutputVal</classname> has in
+	    common with other <classname>OutputVals</classname> are
+	    discussed in &OutputVal; and &ArithmeticOutputVal;.
+      </para>
+
+      <refsection id="Class-SymmMatrix3-constructor">
+        <title>Constructors</title>
+	    <programlisting language="cpp">
 SymmMatrix3();
 SymmMatrix3(double xx, double yy, double zz, double yz, double xz, double xy); </programlisting>
-          <programlisting language="python">
+        <programlisting language="python">
 def __init__(self, xx, yy, zz, yz, xz, xy) </programlisting>
-	      <para>
-	        In C++, there are two constructors for the
-	        <classname>SymmMatrix3</classname> class.  The version
-	        with no arguments creates a
-	        <classname>SymmMatrix3</classname> with all components set
-	        to zero.  In the second version, all of the components are
-	        specified by the arguments, in <link
-	        linkend="table-voigt">Voigt</link> order.
-	      </para>
-	      <para>
-	        In Python, all of the arguments to the
-	        <classname>SymmMatrix3</classname> constructor are
-	        optional, with the missing ones defaulting to zero.  It's
-	        best to use keyword arguments, like this:
+	    <para>
+	      In C++, there are two constructors for the
+	      <classname>SymmMatrix3</classname> class.  The version with
+	      no arguments creates a <classname>SymmMatrix3</classname>
+	      with all components set to zero.  In the second version, all
+	      of the components are specified by the arguments, in <link
+	      linkend="table-voigt">Voigt</link> order.
+	    </para>
+	    <para>
+	      In Python, all of the arguments to the
+	      <classname>SymmMatrix3</classname> constructor are optional,
+	      with the missing ones defaulting to zero.  It's best to use
+	      keyword arguments, like this:
 	        <programlisting language="python">
 tensor = SymmMatrix3(xy=1.23, xz=4.56) </programlisting>
-	        If keywords aren't used, then the arguments must be in <link
-	        linkend="table-voigt">Voigt</link> order.
-	      </para>
-        </refsection>
-        <refsection id="Class-SymmMatrix3-getitem">
-          <title>Direct component access</title>
-	      <programlisting language="cpp">
+	      If keywords aren't used, then the arguments must be in <link
+	      linkend="table-voigt">Voigt</link> order.
+	    </para>
+      </refsection>
+        
+      <refsection id="Class-SymmMatrix3-getitem">
+        <title>Direct component access</title>
+	    <programlisting language="cpp">
 double operator[](const SymTensorIndex&amp;) const;
 double&amp; operator[](const SymTensorIndex&amp;);</programlisting>
           <programlisting language="python">
 def __getitem__(self, ij) </programlisting>
-	      <para>
-	        <methodname>SymmMatrix3::operator[](const
-	        SymTensorIndex&amp;)</methodname> is a shortcut for the
-	        generic function
-	        <methodname>OutputVal::operator[](IndexP&amp;)</methodname>.
-	      </para>
-          <para>
-            In Python, the <varname>ij</varname> argument is a <link
-            linkend="Class-SymTensorIndex"><classname>SymTensorIndex</classname></link>.
-          </para>
-        </refsection>           <!-- SymmMatrix3::getitem -->
-        <refsection id="Class-SymmMatrix3-trace">
-          <title>Trace</title>
-	      <programlisting language="cpp">double trace() const;</programlisting>
-	      <para>
-	        <methodname>trace</methodname> returns the sum of the
-	        diagonal entries of the <classname>SymmMatrix3</classname>
-	        object.
-	      </para>
-        </refsection>           <!-- SymmMatrix3::trace -->
-        <refsection id="Class-SymmMatrix3-determinant">
-	      <title>Determinant</title>
-	      <programlisting language="cpp">double determinant() const;</programlisting>
-	      <para>
-	        <methodname>determinant</methodname> returns the determinant
-	        of the <classname>SymmMatrix3</classname> object.
-	      </para>
-        </refsection>           <!-- SymmMatrix3:determinant -->
-        <refsection id="Class-SymmMatrix3-secondInvariant">
-	      <title>Second invariant</title>
-	      <programlisting language="cpp">double secondInvariant() const;</programlisting>
-	      <para>
-	        The <methodname>secondInvariant</methodname> of a
-	        <classname>SymmMatrix3</classname> <inlineequation>
-	        <alt role="tex">\(\sigma\)</alt></inlineequation> is
+	    <para>
+	      <methodname>SymmMatrix3::operator[](const
+	      SymTensorIndex&amp;)</methodname> is a shortcut for the
+	      generic function
+	      <methodname>OutputVal::operator[](FieldIndex&amp;)</methodname>.
+	    </para>
+        <para>
+          In Python, the <varname>ij</varname> argument is a <link
+          linkend="Class-SymTensorIndex"><classname>SymTensorIndex</classname></link>.
+        </para>
+      </refsection>           <!-- SymmMatrix3::getitem -->
+
+      <refsection id="Class-SymmMatrix3-getIndex">
+        <title>getIndex</title>
+        <programlisting language="cpp">
+FieldIndex* getIndex(const std::string&amp; component) const; </programlisting>
+        <para>
+          <methodname>getIndex</methodname> returns a pointer to a new
+          <link
+          linkend="Class-SymTensorIndex"><classname>SymTensorIndex</classname></link>
+          corresponding to the given component.  The component must be
+          <literal>"xx"</literal>, <literal>"yy"</literal>, 
+          <literal>"zz"</literal>, <literal>"yz"</literal>,
+          <literal>"xz"</literal>, or <literal>"xy"</literal>.
+        </para>
+      </refsection>             <!-- SymmMatrix3::getIndex -->
+            
+      <refsection id="Class-SymmMatrix3-trace">
+        <title>Trace</title>
+	    <programlisting language="cpp">double trace() const;</programlisting>
+	    <para>
+	      <methodname>trace</methodname> returns the sum of the
+	      diagonal entries of the <classname>SymmMatrix3</classname>
+	      object.
+	    </para>
+      </refsection>           <!-- SymmMatrix3::trace -->
+      
+      <refsection id="Class-SymmMatrix3-determinant">
+	    <title>Determinant</title>
+	    <programlisting language="cpp">double determinant() const;</programlisting>
+	    <para>
+	      <methodname>determinant</methodname> returns the determinant
+	      of the <classname>SymmMatrix3</classname> object.
+	    </para>
+      </refsection>           <!-- SymmMatrix3:determinant -->
+      
+      <refsection id="Class-SymmMatrix3-secondInvariant">
+	    <title>Second invariant</title>
+	    <programlisting language="cpp">double secondInvariant() const;</programlisting>
+	    <para>
+	      The <methodname>secondInvariant</methodname> of a
+	      <classname>SymmMatrix3</classname> &sigma; is
 	        <informalequation>
 	          <alt role="tex">\[
 	          \sigma_{xx}\sigma_{zz} + \sigma_{xx}\sigma_{yy} +
@@ -1585,39 +1729,398 @@ def __getitem__(self, ij) </programlisting>
 	          \sigma_{yz}^2
 	          \]</alt>
 	        </informalequation>
-	      </para>
-        </refsection>           <!-- SymmMatrix3::secondInvariant -->
-        <refsection id="Class-SymmMatrix3-eigenvalues">
-          <title>Eigenvalues</title>
-	      <programlisting language="cpp">
+	    </para>
+      </refsection>           <!-- SymmMatrix3::secondInvariant -->
+
+      <refsection id="Class-SymmMatrix3-deviator">
+	    <title>Deviator</title>
+	    <programlisting language="cpp">double deviator() const;</programlisting>
+	    <para>
+	      The <methodname>deviator</methodname> of a
+	      <classname>SymmMatrix3</classname> &sigma; is the square
+	      root of the sum of the squares of the traceless part of the
+	      matrix:
+	      <informalequation>
+	        <alt role="tex">\[
+            \sqrt{\sigma_{xx}^2 + \sigma_{yy}^2 + \sigma_{zz}^2
+            + (\sigma_{xy}^2 + \sigma_{xz}^2 + \sigma_{yz}^2)
+            - \mathrm{Tr}(\sigma)^2/3}
+	        \]</alt>
+	      </informalequation>
+	    </para>
+      </refsection>           <!-- SymmMatrix3::deviator -->
+
+      <refsection id="Class-SymmMatrix3-vonMises">
+	    <title>von Mises stress</title>
+	    <programlisting language="cpp">double vonMises() const;</programlisting>
+	    <para>
+          If &sigma; is a <xref linkend="Flux-Stress"/>, the von Mises
+          stress is
+          <informalequation>
+	        <alt role="tex">\[
+            \sqrt{\frac32 \sigma_{ij} \sigma_{ij} - \frac12 (\sigma_{kk})^2}
+            }
+	        \]</alt>
+	      </informalequation>
+          where repeated indices are summed.
+	    </para>
+      </refsection>           <!-- SymmMatrix3::deviator -->
+        
+      <refsection id="Class-SymmMatrix3-eigenvalues">
+        <title>Eigenvalues</title>
+	    <programlisting language="cpp">
 double minEigenvalue() const;
 double midEigenvalue() const;
 double maxEigenvalue() const; </programlisting>
-	      <para>
-	        These functions return the eigenvalues of the
-	        <classname>SymmMatrix3</classname> object. It's guaranteed
-	        that <code>minEigenvalue() &lt;= midEigenvalue() &lt;=
-	        maxEigenvalue()</code>.
-	      </para>
-        </refsection>           <!-- SymmMatrix3::eigenvalues -->
-      </refsection>
-    </refentry>                 <!-- Symmmatrix3 -->
+	    <para>
+	      These functions return the eigenvalues of the
+	      <classname>SymmMatrix3</classname> object. It's guaranteed
+	      that <code>minEigenvalue() &lt;= midEigenvalue() &lt;=
+	      maxEigenvalue()</code>.
+	    </para>
+      </refsection>           <!-- SymmMatrix3::eigenvalues -->
 
-  <!-- ================================ -->
+      <refsection id="Class-SymmMatrix3-contract">
+        <title>Contraction</title>
+        <programlisting language="cpp">
+double contract(const SymmMatrix3&amp; other) const; </programlisting>
+        <para>
+          The contraction of two
+          <classname>SymmMatrix3s</classname>, &sigma0; and &sigma1;
+          is
+          <informalequation>
+            <alt role="tex">\[
+            \sigma^0\colon\sigma^1 = \sum_{ij} \sigma^0_{ij} \sigma^1_{ij}
+            \]</alt>
+          </informalequation>
+        </para>
+      </refsection>
+    </refsection>             <!-- SymmMatrix3 methods -->
+  </refentry>                 <!-- Symmmatrix3 -->
+
+
+  <!-- =============================================================== -->
+    
   
   <refentry id="Class-NonArithmeticOutputVal">
     <refnamediv>
       <refname>NonArithmeticOutputVal</refname>
       <refpurpose>
-        An output quantity that does not support arithmetic operations.
+        Base class for outputs that do not support arithmetic operations
       </refpurpose>
     </refnamediv>
+    <refsynopsisdiv>
+      <refsect2>
+        <title>Synopsis</title>
+        <para>
+          <classname>NonArithmeticOutputVal</classname> does not add
+          any methods to the base &OutputVal; class.
+        </para>
+      </refsect2>
+      <refsect2>
+	    <title>Source Files</title>
+	    <itemizedlist spacing="compact">
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.C</filename>: C++ source
+	          code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.h</filename>: C++ header
+	          files
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.swg</filename>: SWIG
+	          source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.spy</filename>: Python
+	          code included in the SWIG output
+	        </simpara>
+	      </listitem>
+	    </itemizedlist>
+      </refsect2>
+      <refsect2>
+        <title>Derived Classes</title>
+        <itemizedlist spacing="compact">
+          <listitem>
+            <simpara>
+              <link
+                  linkend="Class-ListOutputVal"><classname>ListOutputVal</classname></link>:
+              a list of values.
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              Material Constants.  See the <link
+              linkend="Section-Output-Aggregate">Aggregate
+              Outputs</link> section of the <link
+              linkend="Section-Tasks-Analysis-OutputPane"><guilabel>Output</guilabel></link>
+              pane in the <link
+              linkend="Section-Talks-Analysis">Analysis Page</link>.
+            </simpara>
+          </listitem>
+        </itemizedlist>
+      </refsect2>
+      <refsect2>
+	    <title>Source Files</title>
+	    <itemizedlist spacing="compact">
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.C</filename>: C++ source
+	          code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.h</filename>: C++ header
+	          files
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.swg</filename>: SWIG
+	          source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.spy</filename>: Python
+	          code included in the SWIG output
+	        </simpara>
+	      </listitem>
+	    </itemizedlist>
+      </refsect2>
+    </refsynopsisdiv>           <!-- Source Files -->
     <refsection>
-      <title>TODO</title>
-      <para>TODO</para>
+      <title>Description</title>
+      <para>
+        <classname>NonArithmeticOutputVal</classname> is an abstract
+        subclass of &OutputVal;.  Its subclasses describe quantities
+        that can appear in output files but which should not be
+        subject to statistics or other numerical operations.
+      </para>
+      <para>
+        <classname>NonArithmeticOutputVal</classname> adds no methods
+        or data to its base class. It's basically just a taxonomic
+        class, to help distinguish its subclasses from
+        &ArithmeticOutputVal; subclasses.  New derived classes must
+        define all of the virtual methods in &OutputVal;.
+      </para>
+
     </refsection>
   </refentry>                   <!-- NonArithmeticOutputVal -->
 
+  <!-- =============================================================== -->
+  
+  <refentry id="Class-ListOutputVal">
+    <refnamediv>
+      <refname>ListOutputVal</refname>
+      <refpurpose>An OutputVal containing a list of labelled floating
+      point numbers</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+      <title>Synopses</title>
+      <para>
+        These synopses only list methods that are not described in the
+        base classes, or need additional explanation here.  See
+        &OutputVal; and <classname><link
+        linkend="Class-NonArithmeticOutputVal">-NonArithmeticOutputVal</link></classname>
+        for the base class methods.
+      </para>
+      <refsect2>
+        <title>C++ Synopsis</title>
+        <programlisting language="cpp">
+#include "engine/outputval.h"</programlisting>
+        <classsynopsis language="cpp">
+
+          <ooclass>
+            <classname>ListOutputVal</classname>
+          </ooclass>
+          <ooclass>
+            <modifier>public</modifier>
+            <classname><link linkend="Class-NonArithmeticOutputVal">NonArithmeticOutputVal</link></classname>
+          </ooclass>
+
+          <constructorsynopsis>
+            <methodname><link linkend="Class-ListOutputVal-ctor">ListOutputVal</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>std::vector&lt;std::string&gt;*</type>
+              <parameter>labels</parameter>
+            </methodparam>
+          </constructorsynopsis>
+
+          <constructorsynopsis>
+            <methodname><link linkend="Class-ListOutputVal-ctor">ListOutputVal</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>std::vector&lt;std::string&gt;*</type>
+              <parameter>labels</parameter>
+            </methodparam>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>std::vector&lt;double&gt;&amp;</type>
+              <parameter>vals</parameter>
+            </methodparam>
+          </constructorsynopsis>
+
+          <methodsynopsis>
+            <type>FieldIndex*</type>
+            <methodname><link
+                            linkend="Class-ListOutputVal-getIndex">getIndex</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>std::string&amp;</type>
+              <parameter>label</parameter>
+            </methodparam>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          
+          <methodsynopsis>
+            <type>double&amp;</type>
+            <methodname><link
+                            linkend="Class-ListOutputVal-getitem">operator[]</link></methodname>
+            <methodparam>
+              <type>int</type>
+              <parameter>index</parameter>
+            </methodparam>
+          </methodsynopsis>
+
+          <methodsynopsis>
+            <type>double</type>
+            <methodname><link
+                            linkend="Class-ListOutputVal-getitem">operator[]</link></methodname>
+            <methodparam>
+              <type>int</type>
+              <parameter>index</parameter>
+            </methodparam>
+            <modifier>const</modifier>
+          </methodsynopsis>
+        </classsynopsis>
+      </refsect2>               <!-- ListOutputVal C++ synopsis-->
+      <refsect2>
+        <title>Python Synopsis</title>
+        <programlisting language="python">
+from ooflib.SWIG.engine import outputval</programlisting>
+        <classsynopsis language="python">
+          <ooclass>
+            <classname>ListOutputVal</classname>
+          </ooclass>
+          <ooclass>
+            <classname><link linkend="Class-NonArithmeticOutputVal">NonArithmeticOutputVal</link></classname>
+          </ooclass>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-ListOutputVal-getIndex">getIndex</link></methodname>
+            <methodparam>
+              <parameter>label</parameter>
+            </methodparam>
+          </methodsynopsis>
+        </classsynopsis>
+      </refsect2>               <!-- ListOutputVal Python synopsis-->
+      <refsect2>
+	    <title>Source Files</title>
+	    <itemizedlist spacing="compact">
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.C</filename>: C++ source
+	          code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.h</filename>: C++ header
+	          files
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.swg</filename>: SWIG
+	          source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.spy</filename>: Python
+	          code included in the SWIG output
+	        </simpara>
+	      </listitem>
+	    </itemizedlist>
+      </refsect2>               <!-- Source Files -->
+    </refsynopsisdiv>
+
+    <refsection>
+      <title>Description</title>
+      <para>
+        <classname>ListOutputVal</classname> is a concrete subclass of
+        <link
+        linkend="Class-NonArithmeticOutputVal"><classname>NonArithmeticOutputVal</classname></link>.
+        It contains some number of floating point values, which can be
+        referred to by name.  <classname>ListOutputVal</classname> is
+        used, for example, when returning a &Property;'s list of
+        parameters.
+      </para>
+    </refsection>
+
+    <refsection>
+      <title>ListOutputVal Methods</title>
+      <para>
+        Methods listed in the base classes are not described here.
+        Assume that the Python version of a method is the same as the
+        C++ version unless explicitly stated otherwise.
+      </para>
+      <refsection id="Class-ListOutputVal-ctor">
+        <title>Constructors</title>
+        <programlisting language="cpp">
+ListOutputVal(const std::vector&lt;std::string&gt;* labels);
+ListOutputVal(const std::vector&lt;std::string&gt;* labels, const std::vector&lt;double&gt;&amp; values); </programlisting>
+        <para>
+          A <classname>ListOutputVal</classname> can be constructed by
+          providing a list of labels (strings), or a list of a labels
+          and a list of corresponding values (doubles).  The data will
+          be copied out of each list.
+        </para>
+        <para>
+          If the values aren't provided, they will be set to zero.
+        </para>
+      </refsection>             <!-- ListOutputVal constructors -->
+      <refsection id="Class-ListOutputVal-getIndex">
+        <title>getIndex</title>
+        <programlisting language="cpp">
+FieldIndex* getIndex(const std::string&amp; label) const; </programlisting>
+        <para>
+          <methodname>getIndex</methodname> returns a new &FieldIndex;
+          that can be used to retrieve the entry with the given
+          <varname>label</varname>.
+        </para>
+      </refsection>             <!-- ListOutputVal::getIndex -->
+      <refsection id="Class-ListOutputVal-getitem">
+        <title>Direct component access</title>
+        <programlisting language="cpp">
+double&amp; operator[](int index);
+double operator[](int index) const;</programlisting>
+        <para>
+          In addition to the method <link
+          linkend="Class-ArithmeticOV-getitem"><code>operator[](const
+          FieldIndex&amp;)</code></link> defined in the base class
+          &ArithmeticOutputVal;, list items can be retrieved using an
+          integer index.  This method is available only in C++.
+        </para>
+      </refsection>             <!-- ListOutputVal getItem -->
+    </refsection>               <!-- ListOutputVal Methods -->
+  </refentry>
+
+  
+  <!-- =============================================================== -->
+
+  
   <refentry id="Class-OutputValue">
     <refnamediv>
       <refname>OutputValue</refname>
@@ -1626,229 +2129,429 @@ double maxEigenvalue() const; </programlisting>
     <refsynopsisdiv>
       <title>Synopses</title>
       <refsect2>
-	<title>C++ Synopsis</title>
-	<programlisting language="cpp">
+	    <title>C++ Synopsis</title>
+	    <programlisting language="cpp">
 #include "engine/outputval.h"</programlisting>
-	<classsynopsis language="cpp">
-	  <ooclass>
-	    <classname>OutputValue</classname>
-	  </ooclass>
-	  <methodsynopsis>
-	    <type>const OutputVal&amp;</type>
-	    <methodname><link linkend="Class-OutputValue-valueRef">valueRef</link></methodname>
-	    <void/>
-	    <modifier>const</modifier>
-	  </methodsynopsis>
-	  <methodsynopsis>
-	    <type>const OutputVal*</type>
-	    <methodname><link linkend="Class-OutputValue-valuePtr">valuePtr</link></methodname>
-	    <void/>
-	    <modifier>const</modifier>
-	  </methodsynopsis>
-	  <methodsynopsis>
-	    <type>OutputValue*</type>
-	    <methodname><link
-		linkend="Class-OutputValue-valueClone">valueClone</link></methodname>
-	    <void/>
-	    <modifier>const</modifier>
-	  </methodsynopsis>
-	  <methodsynopsis>
-	    <type>const OutputValue&amp;</type>
-	    <methodname><link linkend="Class-OutputValue-arithmetic">operator+=</link></methodname>
-	    <methodparam>
-	      <type>const OutputValue&amp;</type>
-	      <parameter>other</parameter>
-	    </methodparam>
-	  </methodsynopsis>
-	  <methodsynopsis>
-	    <type>const OutputValue&amp;</type>
-	    <methodname><link linkend="Class-OutputValue-arithmetic">operator-=</link></methodname>
-	    <methodparam>
-	      <type>const OutputValue&amp;</type>
-	      <parameter>other</parameter>
-	    </methodparam>
-	  </methodsynopsis>
-	  <methodsynopsis>
-	    <type>const OutputValue&amp;</type>
-	    <methodname><link linkend="Class-OutputValue-arithmetic">operator*=</link></methodname>
-	    <methodparam>
-	      <type>double</type>
-	      <parameter>x</parameter>
-	    </methodparam>
-	  </methodsynopsis>
-	  <methodsynopsis>
-	    <type>double</type>
-	    <methodname><link
-		linkend="Class-OutputValue-getitem">operator[]</link></methodname>
-	    <methodparam>
-	      <type>const <link
-		  linkend="Class-IndexP">IndexP&amp;</link></type>
-	      <parameter>index</parameter>
-	    </methodparam>
-	    <modifier>const</modifier>
-	  </methodsynopsis>
-	  <methodsynopsis>
-	    <type>double&amp;</type>
-	    <methodname><link
-		linkend="Class-OutputValue-getitem">operator[]</link></methodname>
-	    <methodparam>
-	      <type>const <link
-		  linkend="Class-IndexP">IndexP&amp;</link></type>
-	      <parameter>index</parameter>
-	    </methodparam>
-	  </methodsynopsis>
-	</classsynopsis>
-	<programlisting language="cpp">
-OutputValue <link linkend="Class-OutputValue-arithmetic">operator+</link>(const OutputValue &amp;a, const OutputValue &amp;b);
-OutputValue <link linkend="Class-OutputValue-arithmetic">operator-</link>(const OutputValue &amp;a, const OutputValue &amp;b);
-OutputValue <link linkend="Class-OutputValue-arithmetic">operator*</link>(double x, const OutputValue &amp;ov);
-OutputValue <link linkend="Class-OutputValue-arithmetic">operator*</link>(const OutputValue &amp;ov, double x);
-OutputValue <link linkend="Class-OutputValue-arithmetic">operator/</link>(const OutputValue &amp;ov, double x); </programlisting>
-      </refsect2><!-- C++ Synopsis -->
+    	<classsynopsis language="cpp">
+	      <ooclass>
+	        <classname>OutputValue</classname>
+	      </ooclass>
+          <constructorsynopsis>
+            <methodname><link
+                            linkend="Class-OutputValue-ctor">OutputValue</link></methodname>
+            <methodparam>
+              <type>OutputVal*</type>
+              <parameter>val</parameter>
+            </methodparam>
+          </constructorsynopsis>
+	      <methodsynopsis>
+	        <type>const OutputVal&amp;</type>
+	        <methodname><link linkend="Class-OutputValue-valueRef">valueRef</link></methodname>
+	        <void/>
+	        <modifier>const</modifier>
+	      </methodsynopsis>
+	      <methodsynopsis>
+	        <type>const OutputVal*</type>
+	        <methodname><link linkend="Class-OutputValue-valuePtr">valuePtr</link></methodname>
+	        <void/>
+	        <modifier>const</modifier>
+	      </methodsynopsis>
+	      <methodsynopsis>
+	        <type>OutputValue*</type>
+	        <methodname><link
+		                    linkend="Class-OutputValue-valueClone">valueClone</link></methodname>
+	        <void/>
+	        <modifier>const</modifier>
+	      </methodsynopsis>
+	    </classsynopsis>
+      </refsect2>               <!-- C++ Synopsis -->
       <refsect2>
-	<title>Python Synopsis</title>
-	<programlisting language="python">
+	    <title>Python Synopsis</title>
+	    <programlisting language="python">
 from ooflib.SWIG.engine import outputval</programlisting>
-	<classsynopsis language="python">
-	  <ooclass>
-	    <classname>OutputValue</classname>
-	  </ooclass>
-	  <methodsynopsis>
-	    <methodname><link
-		linkend="Class-OutputValue-valuePtr">valuePtr</link></methodname>
-	    <void/>
-	  </methodsynopsis>
-	  <methodsynopsis>
-	    <methodname><link
-		linkend="Class-OutputValue-valueClone">valueClone</link></methodname>
-	    <void/>
-	  </methodsynopsis>
-	  <methodsynopsis>
-	    <methodname><link
-		linkend="Class-OutputValue-getitem">__getitem__</link></methodname>
-	    <methodparam>
-	      <parameter>index</parameter>
-	    </methodparam>
-	  </methodsynopsis>
-	</classsynopsis>
-      </refsect2><!-- Python Synopsis -->
+	    <classsynopsis language="python">
+	      <ooclass>
+	        <classname>OutputValue</classname>
+	      </ooclass>
+	      <methodsynopsis>
+	        <methodname><link
+		                    linkend="Class-OutputValue-valuePtr">valuePtr</link></methodname>
+	        <void/>
+	      </methodsynopsis>
+	      <methodsynopsis>
+	        <methodname><link
+		                    linkend="Class-OutputValue-valueClone">valueClone</link></methodname>
+	        <void/>
+	      </methodsynopsis>
+	    </classsynopsis>
+      </refsect2>               <!-- Python Synopsis -->
       <refsect2>
-	<title>Source Files</title>
-	<itemizedlist spacing="compact">
-	  <listitem>
-	    <simpara>
-	      <filename>SRC/engine/outputval.C</filename>: C++ source
-	      code
-	    </simpara>
-	  </listitem>
-	  <listitem>
-	    <simpara>
-	      <filename>SRC/engine/outputval.h</filename>: C++ header
-	      file
-	    </simpara>
-	  </listitem>
-	  <listitem>
-	    <simpara>
-	      <filename>SRC/engine/outputval.swg</filename>: SWIG
-	      source code
-	    </simpara>
-	  </listitem>
-	</itemizedlist>
-      </refsect2><!-- Source Files -->
+	    <title>Source Files</title>
+	    <itemizedlist spacing="compact">
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.C</filename>: C++ source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.h</filename>: C++ header file
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.swg</filename>: SWIG
+	          source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.spy</filename>: Python code
+              inserted into SWIG output
+	        </simpara>
+	      </listitem>
+	    </itemizedlist>
+      </refsect2>               <!-- Source Files -->
     </refsynopsisdiv>
     <refsection>
       <title>Description</title>
       <para>
-	The <classname>OutputValue</classname> class is a reference
-	counting wrapper for the various <link
-	linkend="Class-OutputVal"><classname>OutputVal</classname></link>
-	classes.  That means that an
-	<classname>OutputValue</classname> contains a pointer to an
-	<link
-	linkend="Class-OutputVal"><classname>OutputVal</classname></link>,
-	and takes care of deleting the
-	<classname>OutputVal</classname> when no more
-	<classname>OutputValues</classname> are using it.
+	    The <classname>OutputValue</classname> class is a reference
+	    counting wrapper for the various <link
+	    linkend="Class-OutputVal"><classname>OutputVal</classname></link>
+	    classes.  That means that an
+	    <classname>OutputValue</classname> contains a pointer to an
+	    <link
+	    linkend="Class-OutputVal"><classname>OutputVal</classname></link>,
+	    and takes care of deleting the
+	    <classname>OutputVal</classname> when no more
+	    <classname>OutputValues</classname> are using it.
       </para>
       <para>
-	<classname>OutputValues</classname> should not be created
-	explicitly, except by functions like <link
-	linkend="Class-Field-output"><classname>Field::output</classname></link>.
-	They should never be created in Python at all, since that
-	confuses the reference counting.
+	    <classname>OutputValues</classname> should not be created
+	    explicitly, except by functions like <link
+	    linkend="Class-Field-output"><classname>Field::output</classname></link>.
+	    They should never be created in Python at all, since that
+	    confuses the reference counting.
       </para>
-    </refsection><!-- Description -->
+    </refsection>               <!-- Description -->
     <refsection>
-      <title>Methods</title>
-      <refsection id="Class-OutputValue-valueRef">
-	<title><code>const OutputVal&amp; valueRef() const</code></title>
-	<para>
-	  <methodname>valueRef</methodname> returns a reference to the
-	  <link
-	  linkend="Class-OutputVal"><classname>OutputVal</classname></link>
-	  wrapped inside the <classname>OutputValue</classname>.  This
-	  call does <emphasis>not</emphasis> increment the reference
-	  count of the <classname>OutputVal</classname>, so the
-	  programmer must ensure that the returned
-	  <classname>OutputVal</classname> reference does not outlive
-	  the <classname>OutputValue</classname> object.
-	</para>
-      </refsection><!-- valueRef -->
-      <refsection id="Class-OutputValue-valuePtr">
-	<title><code>const OutputVal* valuePtr() const</code></title>
-	<para>
-	  <methodname>valuePtr</methodname> is just like <link
-	  linkend="Class-OutputValue-valueRef">valueRef</link>, except
-	  that it returns a pointer instead of a reference. This can
-	  be more convenient in some situations.
-	</para>
-      </refsection><!-- valuePtr -->
-      <refsection id="Class-OutputValue-valueClone">
-	<title><code>OutputVal *valueClone() const</code></title>
-	<para>
-	  <methodname>valueClone</methodname> is like <link
-	  linkend="Class-OutputValue-valuePtr"><methodname>valuePtr</methodname></link>
-	  and <link
-	  linkend="Class-OutputValue-valueRef"><methodname>valueRef</methodname></link>,
-	  except that it returns a pointer to a new
-	  <emphasis>copy</emphasis> of the underlying <link
-	  linkend="Class-OutputVal"><classname>OutputVal</classname></link>.
-	  It is the programmers responsibility to ensure that the
-	  pointer is eventually deallocated.
-	  <methodname>valueClone</methodname> should be use in
-	  situations in which the <classname>OutputValue</classname>
-	  might be deallocated before the program is finished with the
-	  <classname>OutputVal</classname>.
-	</para>
+      <title>OutputValue Methods</title>
+      <refsection id="Class-OutputValue-ctor">
+        <title>Constructor</title>
+        <programlisting language="cpp">OutputValue(<link linkend="Class-OutputVal">OutputVal</link>* val);</programlisting>
+        <para>
+          The constructor argument is a pointer to an existing
+          &OutputVal;.  When all &OutputValues; that refer to an
+          &OutputVal; are deleted, the &OutputValue; will be deleted.
+        </para>
       </refsection>
-      <refsection id="Class-OutputValue-arithmetic">
-	<title><code>const OutputValue&amp; operator+=(const OutputValue&amp;)</code>
-	  <foreignphrase>etc.</foreignphrase></title>
-	<para>
-	  The majority of the arithmetic operators available for <link
-	  linkend="Class-OutputVal"><classname>OutputVals</classname></link>
-	  are also available for <classname>OutputValues</classname>,
-	  but only in C++.  (The restriction to C++ is because
-	  <classname>OutputValues</classname> are converted to
-	  <classname>OutputVals</classname> by
-	  <application>swig</application> typemaps when being passed
-	  from C++ to Python, at least in all of the cases in which
-	  they're used in <link
-	  linkend="Class-Output"><classname>Outputs</classname></link>.)
-	</para>
-      </refsection><!-- arithmetic -->
-      <refsection id="Class-OutputValue-getitem">
-	<title><code>double operator[](IndexP&amp;), __getitem__(i)</code></title>
-	<para>
-	  The C++ <methodname>operator[]</methodname> and the Python
-	  <methodname>__getitem__</methodname> return a component of
-	  the <classname>OutputValue</classname>'s underlying <link
-	  linkend="Class-OutputVal"><classname>OutputVal</classname></link>,
-	  given an <link
-	  linkend="Class-IndexP"><classname>IndexP</classname></link>
-	  of the right variety.
-	</para>
-      </refsection><!-- getitem -->
+      <refsection id="Class-OutputValue-valueRef">
+        <title>valueRef</title>
+	    <programlisting language="cpp">const OutputVal&amp; valueRef() const;</programlisting>
+	    <para>
+	      <methodname>valueRef</methodname> returns a reference to the
+	      <link
+	      linkend="Class-OutputVal"><classname>OutputVal</classname></link>
+	      wrapped inside the <classname>OutputValue</classname>.  This
+	      call does <emphasis>not</emphasis> increment the reference
+	      count of the <classname>OutputVal</classname>, so the
+	      programmer must ensure that the returned
+	      <classname>OutputVal</classname> reference does not outlive
+	      the <classname>OutputValue</classname> object.
+	    </para>
+        <para>
+          <methodname>valueRef</methodname> is not available in
+          Python.
+        </para>
+      </refsection>             <!-- valueRef -->
+      <refsection id="Class-OutputValue-valuePtr">
+        <title>valuePtr</title>
+	    <programlisting language="cpp">const OutputVal* valuePtr() const;</programlisting>
+	    <para>
+	      <methodname>valuePtr</methodname> is just like <link
+	      linkend="Class-OutputValue-valueRef">valueRef</link>, except
+	      that it returns a pointer instead of a reference. This can
+	      be more convenient in some situations.
+	    </para>
+      </refsection>             <!-- valuePtr -->
+      <refsection id="Class-OutputValue-valueClone">
+        <title>valueClone</title>
+	    <programlisting language="cpp">OutputVal *valueClone() const;</programlisting>
+	    <para>
+	      <methodname>valueClone</methodname> is like <link
+	      linkend="Class-OutputValue-valuePtr"><methodname>valuePtr</methodname></link>
+	      and <link
+	      linkend="Class-OutputValue-valueRef"><methodname>valueRef</methodname></link>,
+	      except that it returns a pointer to a new
+	      <emphasis>copy</emphasis> of the underlying <link
+	      linkend="Class-OutputVal"><classname>OutputVal</classname></link>.
+	      It is the programmer's responsibility to ensure that the
+	      pointer is eventually deallocated.
+	      <methodname>valueClone</methodname> should be use in
+	      situations in which the <classname>OutputValue</classname>
+	      might be deallocated before the program is finished with the
+	      <classname>OutputVal</classname>.
+	    </para>
+      </refsection>             <!-- valueClone -->
+      
     </refsection><!-- Methods -->
-  </refentry>    <!-- OutputValue -->  
+  </refentry>    <!-- OutputValue -->
+
+  <!-- =============================== -->
+
+  <refentry id="Class-ArithmeticOutputValue">
+    <refnamediv>
+      <refname>ArithmeticOutputValue</refname>
+      <refpurpose>
+        Wrapper for ArithmeticOutputVal classes.
+      </refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+      <title>Synopses</title>
+      <para>
+        These synopses only list methods that are not described in the
+        base classes, or need additional explanation here.  See
+        &OutputValue; for the base class methods.
+      </para>
+      <refsect2>
+        <title>C++ Synopsis</title>
+        <programlisting language="cpp">
+ #include "engine/outputval.h </programlisting>
+        <classsynopsis language="cpp">
+          <ooclass>
+            <classname>ArithmeticOutputValue</classname>
+          </ooclass>
+          <ooclass>
+            <modifier>public</modifier>
+            <classname>OutputValue</classname>
+          </ooclass>
+          
+          <constructorsynopsis>
+            <methodname><link
+                            linkend="Class-ArithmeticOutputValue-ctor">ArithmeticOutputValue</link></methodname>
+            <methodparam>
+              <type>ArithmeticOutputVal*</type>
+              <parameter>val</parameter>
+            </methodparam>
+          </constructorsynopsis>
+
+          <methodsynopsis>
+            <type>double</type>
+            <methodname><link
+                            linkend="Class-ArithmeticOutputValue-getitem">operator[]</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>FieldIndex&amp;</type>
+              <parameter>i</parameter>
+            </methodparam>
+            <modifier>const</modifier>
+          </methodsynopsis>
+
+          <methodsynopsis>
+            <type>double&amp;</type>
+            <methodname><link
+                            linkend="Class-ArithmeticOutputValue-getitem">operator[]</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>FieldIndex&amp;</type>
+              <parameter>i</parameter>
+            </methodparam>
+          </methodsynopsis>
+
+	      <methodsynopsis>
+	        <type>const ArithmeticOutputValue&amp;</type>
+	        <methodname><link linkend="Class-AOV-arithmetic">operator+=</link></methodname>
+	        <methodparam>
+	          <type>const ArithmeticOutputValue&amp;</type>
+	          <parameter>other</parameter>
+	        </methodparam>
+	      </methodsynopsis>
+
+	      <methodsynopsis>
+	        <type>const ArithmeticOutputValue&amp;</type>
+	        <methodname><link linkend="Class-AOV-arithmetic">operator-=</link></methodname>
+	        <methodparam>
+	          <type>const ArithmeticOutputValue&amp;</type>
+	          <parameter>other</parameter>
+	        </methodparam>
+	      </methodsynopsis>
+          
+	      <methodsynopsis>
+	        <type>const ArithmeticOutputValue&amp;</type>
+	        <methodname><link linkend="Class-AOV-arithmetic">operator*=</link></methodname>
+	        <methodparam>
+	          <type>double</type>
+	          <parameter>factor</parameter>
+	        </methodparam>
+	      </methodsynopsis>
+          
+	      <methodsynopsis>
+	        <type>const ArithmeticOutputValue&amp;</type>
+	        <methodname><link linkend="Class-AOV-arithmetic">operator/=</link></methodname>
+	        <methodparam>
+	          <type>double</type>
+	          <parameter>factor</parameter>
+	        </methodparam>
+	      </methodsynopsis>
+          
+        </classsynopsis>   <!-- ArithmeticOutputValue C++ synopsis -->
+
+	    <programlisting language="cpp">
+ArithmeticOutputValue <link linkend="Class-AOV-arithmetic">operator+</link>(const ArithmeticOutputValue &amp;a, const ArithmeticOutputValue &amp;b);
+ArithmeticOutputValue <link linkend="Class-AOV-arithmetic">operator-</link>(const ArithmeticOutputValue &amp;a, const ArithmeticOutputValue &amp;b);
+ArithmeticOutputValue <link linkend="Class-AOV-arithmetic">operator*</link>(double factor, const ArithmeticOutputValue &amp;ov);
+ArithmeticOutputValue <link linkend="Class-AOV-arithmetic">operator*</link>(const ArithmeticOutputValue &amp;ov, double factor);
+ArithmeticOutputValue <link linkend="Class-AOV-arithmetic">operator/</link>(const OutputValue &amp;ov, double factor); </programlisting>        
+      </refsect2>
+      <refsect2>
+        <title>Python Synopsis</title>
+        <programlisting language="python">
+from ooflib.SWIG.engine import outputval </programlisting>
+        
+        <classsynopsis language="python">
+          <ooclass>
+            <classname>ArithmeticOutputValue</classname>
+          </ooclass>
+          <ooclass>
+            <classname>OutputValue</classname>
+          </ooclass>
+          
+	      <methodsynopsis>
+	        <methodname><link
+		                    linkend="Class-ArithmeticOutputValue-getitem">__getitem__</link></methodname>
+	        <methodparam>
+	          <parameter>index</parameter>
+	        </methodparam>
+	      </methodsynopsis>
+          
+        </classsynopsis> <!-- ArithmeticOutputValue Python synopsis -->
+      </refsect2>
+
+      <refsect2>
+	    <title>Source Files</title>
+	    <itemizedlist spacing="compact">
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.C</filename>: C++ source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.h</filename>: C++ header file
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.swg</filename>: SWIG
+	          source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.spy</filename>: Python code
+              inserted into SWIG output
+	        </simpara>
+	      </listitem>
+	    </itemizedlist>
+      </refsect2>
+
+    </refsynopsisdiv>
+    <refsection>
+      <title>Discussion</title>
+      <para>
+        An &ArithmeticOutputValue; is a wrapper for an
+        &ArithmeticOutputVal; that supports arithmetic operations.
+      </para>
+    </refsection>
+    
+    <refsection>
+      <title>ArithemeticOutputValue Methods</title>
+      <refsection id="Class-AOV-arithmetic">
+        <title>In-situ arithmetic operations</title>
+	    <programlisting language="cpp">
+const ArithmeticOutputValue&amp; operator+=(const OutputValue&amp; other)
+const ArithmeticOutputValue&amp; operator-=(const OutputValue&amp; other)
+const ArithmeticOutputValue&amp; operator*=(double factor);
+const ArithmeticOutputValue&amp; operator/=(double factor); </programlisting>
+	    <para>
+	      The arithmetic operators available for &ArithmeticOutputVal;
+	      are also available for
+	      <classname>ArithmeticOutputValue</classname>, but only in
+	      C++.  For efficiency,
+	      <classname>ArithmeticOutputValues</classname> generally
+	      should not be manipulated in Python.
+	    </para>
+      </refsection>             <!-- arithmetic -->
+      
+      <refsection id="Class-AOV-getitem">
+        <title>Direct component access</title>
+	    <programlisting language="cpp">
+double operator[](FieldIndex&amp; index) const;
+double&amp; operator[](const FieldIndex&amp; index); </programlisting>
+        <programlisting language="python">
+__getitem__(self, index) </programlisting>
+	    <para>
+	      The C++ <methodname>operator[]</methodname> and the Python
+	      <methodname>__getitem__</methodname> return a component of
+	      the <classname>OutputValue</classname>'s underlying <link
+	      linkend="Class-OutputVal"><classname>OutputVal</classname></link>,
+	      given a &FieldIndex; argument of the right variety.
+	    </para>
+      </refsection><!-- getitem -->
+      
+    </refsection>
+    
+  </refentry>
+
+  <refentry id="Class-NonArithmeticOutputValue">
+    <refnamediv>
+      <refname>NonArithmeticOutputValue</refname>
+      <refpurpose>
+        Wrapper for NonArithmeticOutputVal classes
+      </refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+      <title>Synopsis</title>
+      <refsect2>
+        <title>C++ Synopsis</title>
+	    <programlisting language="cpp">
+#include "engine/outputval.h"</programlisting>
+        <classsynopsis language="cpp">
+          <ooclass>
+            <classname>NonArithmeticOutputValue</classname>
+          </ooclass>
+          <ooclass>
+            <modifier>public</modifier>
+            <classname><link
+                           linkend="Class-OutputValue">OutputValue</link></classname>
+          </ooclass>
+        </classsynopsis>
+      </refsect2>
+      <refsect2>
+        <title>Python Synopsis</title>
+	    <programlisting language="python">
+        from ooflib.SWIG.engine import outputval </programlisting>
+        <classsynopsis language="python">
+          <ooclass>
+            <classname>NonArithmeticOutputValue</classname>
+          </ooclass>
+          <ooclass>
+            <classname><link
+                           linkend="Class-OutputValue">OutputValue</link></classname>
+          </ooclass>
+        </classsynopsis>
+      </refsect2>
+    </refsynopsisdiv>
+    <refsection>
+      <title>Description</title>
+      <para>
+        <classname>NonArithmeticOutputValue</classname> provides a
+        reference counted wrapper for <classname><link
+        linkend="Class-NonArithmeticOutputVal">NonArithmeticOutputVal</link></classname>,
+        just as &ArithmeticOutputValue; wraps &ArithmeticOutputVal;.
+        It  provides no methods not defined in &OutputValue;.
+      </para>
+    </refsection>
+  </refentry>
 </section>
