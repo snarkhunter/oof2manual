@@ -107,12 +107,13 @@ else:
 dataOrig['TITLE'] = '<h1 id="projectTitle">%s</h1>' % projectTitle
 
 ## Regular expressions used to search for something to use as the page
-## title.  Each entry in the list is a tuple.  The first is a regular
-## expression that contains at least one group [such as (.*?)].  The
-## second is an integer which indicates which group contains the
-## title.
+## title.  Each entry in the list is a tuple, the first part of which
+## is a regular expression that contains at least one group [such as
+## (.*?)].  The second part is an integer which indicates which group
+## contains the title.
 exprs = [
-    ('<h([1-6])\s*class="title"\s*.*?>(.*?)</h\\1>', 2), # <h1 class="title">...
+     #<hX class="title">...</hX>  for X in [1-6]
+    (r'<h([1-6])\s*class="title"\s*.*?>(.*?)</h\\1>', 2),
     ('<th.*?>(.*?)</th>', 1)
     ]
 
