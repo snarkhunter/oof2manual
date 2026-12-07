@@ -1231,7 +1231,7 @@ the ID is not unique.</para>
 
     <xsl:if test="count($targets)>1">
       <xsl:message>
-        <xsl:text>Warning: multiple "IDs" for constraint linkend: </xsl:text>
+        <xsl:text>DOCBOOK: Warning: multiple "IDs" for constraint linkend: </xsl:text>
         <xsl:value-of select="$linkend"/>
         <xsl:text>.</xsl:text>
       </xsl:message>

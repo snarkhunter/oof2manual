@@ -42,7 +42,28 @@
        Change the typography for xrefs to various things.  For each
        target, an insert.title.markup template must be provided, and the
        xref.xreflabel template must be modified.
-   -->
+
+       I'm not sure which is used in which situation, but both seem to
+       be necessary.
+  -->
+  
+  <xsl:template match="refentry[@role='OOFClass']" mode="insert.title.markup">
+    <xsl:param name="purpose"/>
+    <xsl:param name="xrefstyle"/>
+    <xsl:param name="title"/>
+    <xsl:choose>
+      <xsl:when test="$purpose = 'xref'">
+        <xsl:call-template name="inline.monoseq">
+          <xsl:with-param name="content">
+            <xsl:copy-of select="$title"/>
+          </xsl:with-param>
+        </xsl:call-template>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:copy-of select="$title"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
 
   <xsl:template match="refentry[@role='Registration']"
     mode="insert.title.markup">
@@ -75,10 +96,13 @@
     <xsl:param name="title"/>
     <b><xsl:copy-of select="$title"/></b>
   </xsl:template>
-
+  
   <xsl:template name="xref.xreflabel">
     <xsl:param name="target" select="."/>
     <xsl:choose>
+      <xsl:when test="$target/@role='OOFClass'">
+        <code class="classname"><xsl:value-of select="$target/@xreflabel"/></code>
+      </xsl:when>
       <xsl:when test="$target/@role='Registration'">
         <code class="classname"><xsl:value-of select="$target/@xreflabel"/></code>      
       </xsl:when>
