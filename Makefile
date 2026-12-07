@@ -157,8 +157,15 @@ texify_mathml: saxonize.web
 oof2: always
 	(cd $(OOF_BUILD_DIR); make -j 10 DESTDIR=$(OOF_STOW_SUBDIR) install; cd $(OOF_STOW_DIR); $(OOF_INSTALL) $(OOF_DEST_DIR))
 
+## TODO: oof2 used to be run with --autoload here.  I'm not sure why
+## that was necessary.  With --autoload, all of the extensions in
+## SRC/EXTENSIONS are documented, which they probably shouldn't be.
+## The "no_doc" in their Property registrations isn't working, and
+## there's no equivalent to no_doc for Fields and Equations.
+
 oof2_api.xml: oof2 xmlfilelist
-	$(OOF_BIN_DIR)/oof2 --autoload --script xmldump.py --unthreaded --quiet --debug
+	$(OOF_BIN_DIR)/oof2 --script xmldump.py --unthreaded --quiet --debug
+#	$(OOF_BIN_DIR)/oof2 --autoload --script xmldump.py --unthreaded --quiet --debug
 	sed s/Graphics_1/Graphics_n/g oof2_api.xml > tmp
 	sed s/Messages_1/Messages_n/g tmp > oof2_api.xml
 	-rm -f tmp
