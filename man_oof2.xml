@@ -187,6 +187,7 @@ links to the general discussions in CH_concepts.xml.
 <!ENTITY FuncNode "<link linkend='Class-FuncNode'><classname>FuncNode</classname></link>">
 <!ENTITY IndexP "<link linkend='Class-IndexP'><classname>IndexP</classname></link>">
 <!ENTITY Node "<link linkend='Class-Node'><classname>Node</classname></link>">
+<!ENTITY Nodes "<link linkend='Class-Node'><classname>Nodes</classname></link>">
 <!ENTITY OutputVal "<link linkend='Class-OutputVal'><classname>OutputVal</classname></link>">
 <!ENTITY OutputVals "<link linkend='Class-OutputVal'><classname>OutputVals</classname></link>">
 <!ENTITY OutputValue "<link linkend='Class-OutputValue'><classname>OutputValue</classname></link>">

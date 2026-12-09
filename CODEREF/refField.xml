@@ -8,7 +8,7 @@
   the authors at oof_manager@nist.gov.
 -->
 
-<refentry id="Class-Field">
+<refentry id="Class-Field" role="OOFClass">
   <refnamediv>
     <refname>Field</refname>
     <refpurpose>Base class for fields</refpurpose>

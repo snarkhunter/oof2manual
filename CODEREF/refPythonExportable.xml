@@ -14,7 +14,7 @@
     <refpurpose>C++ base classes for objects exported to Python</refpurpose>
   </refnamediv>
   <refsynopsisdiv>
-    <programlisting>
+    <programlisting language="cpp">
 #include "common/pythonexportable.h
 
 template &lt;class TYPE&gt; class PythonExportable;

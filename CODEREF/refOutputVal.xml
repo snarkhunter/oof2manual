@@ -18,7 +18,7 @@
     reference counting for <classname>OutputVals</classname>.
   </para>
 
-  <refentry id="Class-OutputVal">
+  <refentry id="Class-OutputVal" role="OOFClass">
     <refnamediv>
       <refname>OutputVal</refname>
       <refpurpose>Base class for output data</refpurpose>
@@ -233,7 +233,7 @@ from ooflib.SWIG.engine import outputval </programlisting>
       <refsection id="Class-OutputVal-assign">
         <title>Assignment operator</title>
         <programlisting language="cpp">
-        virtual const OutputVal&amp; operator=(const OutputVal&amp; other); </programlisting>
+virtual const OutputVal&amp; operator=(const OutputVal&amp; other); </programlisting>
         <para>
           The assignment operator copies the value of
           <varname>other</varname> to the current object.  It is an
@@ -320,7 +320,7 @@ from ooflib.SWIG.engine import outputval </programlisting>
 
   <!-- ================================ -->
 
-  <refentry id="Class-ArithmeticOutputVal">
+  <refentry role="OOFClass" id="Class-ArithmeticOutputVal">
     <refnamediv>
       <refname>ArithmeticOutputVal</refname>
       <refpurpose>
@@ -780,7 +780,7 @@ ArithmeticOutputVal* one() const; </programlisting>
 
   <!-- ================================ -->
 
-  <refentry id="Class-ScalarOutputVal">
+  <refentry role="OOFClass" id="Class-ScalarOutputVal">
     <refnamediv>
       <refname>ScalarOutputVal</refname>
       <refpurpose>Wrapper for scalar Output data</refpurpose>
@@ -1127,7 +1127,7 @@ y = 1/x </programlisting>
 
   <!-- ================================ -->
 
-  <refentry id="Class-VectorOutputVal">
+  <refentry role="OOFClass" id="Class-VectorOutputVal">
     <refnamediv>
       <refname>VectorOutputVal</refname>
       <refpurpose>Wrapper for vector Output data</refpurpose>
@@ -1327,7 +1327,7 @@ double&amp; operator[](int i);</programlisting>
 
   <!-- ================================ -->
   
-  <refentry id="Class-SymmMatrix3">
+  <refentry role="OOFClass" id="Class-SymmMatrix3">
     <refnamediv>
       <refname>SymmMatrix3</refname>
       <refpurpose>
@@ -1802,7 +1802,7 @@ double contract(const SymmMatrix3&amp; other) const; </programlisting>
   <!-- =============================================================== -->
     
   
-  <refentry id="Class-NonArithmeticOutputVal">
+  <refentry role="OOFClass" id="Class-NonArithmeticOutputVal">
     <refnamediv>
       <refname>NonArithmeticOutputVal</refname>
       <refpurpose>
@@ -1919,7 +1919,7 @@ double contract(const SymmMatrix3&amp; other) const; </programlisting>
 
   <!-- =============================================================== -->
   
-  <refentry id="Class-ListOutputVal">
+  <refentry id="Class-ListOutputVal" role="OOFClass">
     <refnamediv>
       <refname>ListOutputVal</refname>
       <refpurpose>An OutputVal containing a list of labelled floating
@@ -2121,7 +2121,7 @@ double operator[](int index) const;</programlisting>
   <!-- =============================================================== -->
 
   
-  <refentry id="Class-OutputValue">
+  <refentry role="OOFClass" id="Class-OutputValue">
     <refnamediv>
       <refname>OutputValue</refname>
       <refpurpose>Wrapper for OutputVal classes</refpurpose>
@@ -2300,7 +2300,7 @@ from ooflib.SWIG.engine import outputval</programlisting>
 
   <!-- =============================== -->
 
-  <refentry id="Class-ArithmeticOutputValue">
+  <refentry role="OOFClass" id="Class-ArithmeticOutputValue">
     <refnamediv>
       <refname>ArithmeticOutputValue</refname>
       <refpurpose>
@@ -2504,7 +2504,7 @@ __getitem__(self, index) </programlisting>
     
   </refentry>
 
-  <refentry id="Class-NonArithmeticOutputValue">
+  <refentry role="OOFClass" id="Class-NonArithmeticOutputValue">
     <refnamediv>
       <refname>NonArithmeticOutputValue</refname>
       <refpurpose>

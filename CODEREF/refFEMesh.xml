@@ -16,13 +16,13 @@
     element &mesh;.
   </para>
  
-  <refentry id="Class-FEMesh">
+  <refentry role="OOFClass" id="Class-FEMesh">
     <refnamediv>
       <refname>FEMesh</refname>
       <refpurpose>C++ FE mesh class</refpurpose>
     </refnamediv>
     <refsynopsisdiv>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/femesh.h"</programlisting>
 
       <classsynopsis language="cpp">
@@ -44,13 +44,13 @@
     </refsection>
   </refentry>                   <!-- FEMesh -->
 
-  <refentry id="Class-CSubProblem">
+  <refentry role="OOFClass" id="Class-CSubProblem">
     <refnamediv>
       <refname>CSubProblem</refname>
       <refpurpose>C++ subproblem class</refpurpose>
     </refnamediv>
     <refsynopsisdiv>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/csubproblem.h"</programlisting>
 
       <classsynopsis language="cpp">
@@ -73,7 +73,7 @@
     </refsection>
   </refentry>                   <!-- CSubProblem -->
 
-  <refentry id="Class-Element">
+  <refentry role="OOFClass" id="Class-Element">
     <refnamediv>
       <refname>Element</refname>
       <refpurpose>Element class for finite element meshes</refpurpose>
@@ -82,7 +82,7 @@
       <title>Synopses</title>
       <refsect2>
 	<title>C++ Synopsis</title>
-	<programlisting>
+	<programlisting language="cpp">
 #include "engine/element.h"</programlisting>
 	<classsynopsis language="cpp">
 	  <ooclass>
@@ -330,7 +330,7 @@
       </refsect2><!-- C++ Synopsis -->
       <refsect2>
 	<title>Python Synopsis</title>
-	<programlisting>
+	<programlisting language="python">
 from ooflib.SWIG.engine import element</programlisting>
 	<classsynopsis language="python">
 	  <ooclass>
@@ -481,8 +481,8 @@ from ooflib.SWIG.engine import element</programlisting>
     <refsection>
       <title>Description</title>
       <para>
-	<classname>Element</classname> is a swigged C++ class for
-	describing a finite element.  It is a generic class: each
+	    <classname>Element</classname> is a swigged C++ class for
+	    describing a finite element.  It is a generic class: each
 	<classname>Element</classname> contains a pointer to a
 	<classname>MasterElement</classname> object that contains all
 	of the geometry-specific details.
@@ -579,9 +579,7 @@ from ooflib.SWIG.engine import element</programlisting>
 	  linkend="Class-Node"><classname>FuncNodes</classname></link>.
 	  <classname>FuncNodes</classname> are <link
 	  linkend="Class-Node"><classname>Nodes</classname></link>
-	  which store <link
-	  linkend="Class-Field"><classname>Field</classname></link>
-	  values.
+	  which store <xref linkend="Class-Field"/> values.
 	</para>
       </refsection><!-- funcnode_iterator -->
       <refsection id="Class-Element-cornernode_iterator">
@@ -651,19 +649,16 @@ from ooflib.SWIG.engine import element</programlisting>
 	const MasterPosition&amp; position) const</code></title>
 	<para>
 	  <methodname>outputField</methodname> uses finite element
-	  interpolation to evaluate a given <link
-	  linkend="Class-Field"><classname>Field</classname></link> at
+	  interpolation to evaluate a given <xref linkend="Class-Field"/> at
 	  a given <varname>position</varname> within the
 	  <classname>Element</classname>.  The position must be
 	  specified in the <classname>Element</classname>'s <link
 	  linkend="Class-MasterCoord">master coordinate space</link>.
-	  The value of the <classname>Field</classname> is returned
-	  inside a generic <link
-	  linkend="Class-OutputValue"><classname>OutputValue</classname></link>
-	  wrapper, allowing it to be used in the <link
-	  linkend="Class-Output"><classname>Outputs</classname></link>.
+	  The value of the <xref linkend="Class-Field"/> is returned
+	  inside a generic <xref linkend="Class-OutputValue"/> wrapper,
+      allowing it to be used in the <xref linkend="Class-Output"/>s.
 	</para>
-  </refsection><!-- outputField -->
+  </refsection>                 <!-- outputField -->
   <refsection id="Class-Element-outputFieldDeriv">
 	<title>
 	  <code>OutputValue outputFieldDeriv(const Field&amp; field,
@@ -673,8 +668,7 @@ from ooflib.SWIG.engine import element</programlisting>
 	<para>
 	  <methodname>outputFieldDeriv</methodname> is just like <link
 	  linkend="Class-Element-outputField"><methodname>outputField</methodname></link>,
-	  but it computes a derivative of the <link
-	  linkend='Class-Field'><classname>Field</classname></link>.
+	  but it computes a derivative of the <xref linkend="Class-Field"/>.
 	</para>
 	<para>
 	  The <varname>derivative</varname> argument is a
@@ -852,7 +846,7 @@ from ooflib.SWIG.engine import element</programlisting>
 
 </refentry><!-- Element -->
 
-  <refentry id="Class-ElementData">
+  <refentry role="OOFClass" id="Class-ElementData">
     <refnamediv>
       <refname>ElementData</refname>
       <refpurpose>Additional data that can be assigned to an
@@ -862,11 +856,15 @@ from ooflib.SWIG.engine import element</programlisting>
       <title>Synopses</title>
       <refsect2>
         <title>C++ Synopsis</title>
-        <programlisting>
+        <programlisting language="cpp">
 #include "engine/element.h" </programlisting>
         <classsynopsis language="cpp">
           <ooclass>
             <classname>ElementData</classname>
+          </ooclass>
+          <ooclass>
+            <modifier>public</modifier>
+            <classname><link linkend="Class-PythonExportable">PythonExportable&lt;ElementData&gt;</link></classname>
           </ooclass>
           <constructorsynopsis>
             <methodname><link linkend="Class-ElementData-ctor">ElementData</link></methodname>
@@ -881,7 +879,7 @@ from ooflib.SWIG.engine import element</programlisting>
             <modifier>const</modifier>
             <type>std::string&amp;</type>
             <methodname><link
-                            linkend="Class-PythonExportable-classname">classname</link></methodname>
+                            linkend="Class-PythonExportable">classname</link></methodname>
             <modifier>= 0</modifier>
           </methodsynopsis>
           <methodsynopsis>
@@ -896,12 +894,13 @@ from ooflib.SWIG.engine import element</programlisting>
       </refsect2>               <!-- C++ Synopsis -->
       <refsect2>
         <title>Python Synopsis</title>
-        <programlisting>
+        <programlisting language="python">
 from ooflib.SWIG.engine.element import ElementData</programlisting>
         <classsynopsis language="python">
           <ooclass>
             <classname>ElementData</classname>
           </ooclass>
+
           <methodsynopsis>
             <methodname><link linkend="Class-ElementData-name">name</link></methodname>
             <void/>
@@ -1031,40 +1030,63 @@ from ooflib.SWIG.engine.element import ElementData</programlisting>
         retain a reference to all instances of it in Python.
       </para>
     </refsection>               <!-- Description -->
+    <refsection>
+      <title>Methods</title>
+      <refsection id="Class-ElementData-ctor">
+        <title>Constructor</title>
+        <programlisting language="cpp">
+ElementData(const std::string&amp; name); </programlisting>
+        <para>
+          The argument is the name by which the data can be retrieved
+          using <link
+          linkend="Class-Element-getDataByName"><methodname>Element::getDataByName</methodname></link>.
+        </para>
+      </refsection>             <!-- ElementData::ctor -->
+      <refsection id="Class-ElementData-name">
+        <title>Name</title>
+        <programlisting language="cpp">
+const std::string&amp; name() const; </programlisting>
+        <para>
+          This just returns the name by given to the constructor.
+        </para>
+      </refsection>             <!-- ElementData::name -->
+    </refsection>               <!-- Methods -->
   </refentry>                   <!-- ElementData -->
 
-  <refentry id="Class-Node">
-    <refnamediv id="Class-FuncNode">
+  <refentry role="OOFClass" id="Class-Node" xreflabel="Node">
+    <!-- Because Node and FuncNode share a refentry, the xref labels
+         need to be given explicitly. -->
+    <refnamediv id="Class-FuncNode" xreflabel="FuncNode" role="OOFClass">
       <refname>Node, FuncNode</refname>
       <refpurpose>Node classes for finite element meshes</refpurpose>
     </refnamediv>
     <refsection>
       <title>Description</title>
       <para>
-	The <classname>Node</classname> and
-	<classname>FuncNode</classname> classes represent nodes of the
-	finite element mesh.  Authors of &oof2; extensions should not
-	have much need to use the classes directly.  The <link
-	linkend="Class-ElementNodeIterator"><classname>ElementNodeIterator</classname></link>
-	classes are generally more useful, because what one usually
-	wants is not the <classname>Node</classname>, but information
-	(such as shape function values) that is indexed by the <link
-	linkend="Class-Element"><classname>Element</classname></link>
-	<emphasis>and</emphasis> the node number.
+	    The <classname>Node</classname> and
+	    <classname>FuncNode</classname> classes represent nodes of the
+	    finite element mesh.  Authors of &oof2; extensions should not
+	    have much need to use the classes directly.  The <link
+	    linkend="Class-ElementNodeIterator"><classname>ElementNodeIterator</classname></link>
+	    classes are generally more useful, because what one usually
+	    wants is not the <classname>Node</classname>, but information
+	    (such as shape function values) that is indexed by the <link
+	    linkend="Class-Element"><classname>Element</classname></link>
+	    <emphasis>and</emphasis> the node number.
       </para>
       <para>
-	<classname>FuncNodes</classname> are nodes that store <link
-	linkend="Class-Field"><classname>Field</classname></link>
-	values.  <classname>FuncNode</classname> is derived from
-	<classname>Node</classname>.
+	    <classname>FuncNodes</classname> are nodes that store
+        <xref linkend="Class-Field"/>
+	    values.  <classname>FuncNode</classname> is derived from
+	    <classname>Node</classname>.
       </para>
       <para>
-	See <filename>SRC/engine/node.*</filename> for the details.
+	    See <filename>SRC/engine/node.*</filename> for the details.
       </para>
     </refsection>
-  </refentry><!-- Node -->
+  </refentry>                   <!-- Node -->
 
-  <refentry id="Class-ElementNodeIterator">
+  <refentry role="OOFClass" id="Class-ElementNodeIterator">
     <refnamediv>
       <refname>ElementNodeIterator</refname>
       <refpurpose>Iterate over Nodes in an Element</refpurpose>
@@ -1073,7 +1095,7 @@ from ooflib.SWIG.engine.element import ElementData</programlisting>
       <title>Synopses</title>
       <refsect2>
 	<title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/elementnodeiterator.h"</programlisting>
       <classsynopsis language="cpp">
 	  <ooclass>
@@ -1118,7 +1140,7 @@ from ooflib.SWIG.engine.element import ElementData</programlisting>
       </refsect2><!-- C++ Synopsis -->
       <refsect2>
 	<title>Python Synopsis</title>
-	<programlisting>
+	<programlisting language="python">
 from ooflib.SWIG.engine import elementnodeiterator</programlisting>
 	<classsynopsis language="python">
 	  <ooclass>
@@ -1184,22 +1206,21 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
     <refsection>
       <title>Description</title>
       <para>
-	An <classname>ElementNodeIterator</classname> is used to loop
-	over all of the <link
-	linkend="Class-Node"><classname>Nodes</classname></link> of an
-	<link
-	linkend="Class-Element"><classname>Element</classname></link>.
-	<classname>ElementNodeIterators</classname> should be
-	created by calling <link
-	linkend="Class-Element-node_iterator"><methodname>Element::node_iterator</methodname></link>,
-	rather than calling the
-	<classname>ElementNodeIterator</classname> constructor
-	directly.
+	    An <classname>ElementNodeIterator</classname> is used to loop
+	    over all of the <link
+	    linkend="Class-Node"><classname>Nodes</classname></link> of an
+	    &Element;.  <classname>ElementNodeIterators</classname> should
+	    be created by calling <link
+	    linkend="Class-Element-node_iterator"><methodname>Element::node_iterator</methodname></link>,
+	    rather than calling the
+	    <classname>ElementNodeIterator</classname> constructor
+	    directly.
       </para>
       <para>
-	Here's how to iterate over <classname>Nodes</classname> in C++:
+	    Here's how to iterate over <classname>Nodes</classname> in
+	    C++:
 
-	<programlisting>
+	<programlisting language="cpp">
 Element *element; // assume this has been set
 for(ElementNodeIterator iter=element->node_iterator(); !iter.end(); ++iter) {
   Node *node = iter.node();
@@ -1208,7 +1229,7 @@ for(ElementNodeIterator iter=element->node_iterator(); !iter.end(); ++iter) {
 
 	and here's one way to do it in Python:
 
-	<programlisting>
+	<programlisting language="python">
 for nodeiter in element.node_iterator():
    node = nodeiter.node()
    // do something with node </programlisting>
@@ -1217,7 +1238,7 @@ for nodeiter in element.node_iterator():
       Here's an uglier way to do it in Python, which might be useful
       in some circumstances:
 
-      <programlisting>
+      <programlisting language="python">
 nodeiter = element.node_iterator()
 while not nodeiter.end():
     node = nodeiter.node()
@@ -1229,16 +1250,16 @@ while not nodeiter.end():
     <refsection>
       <title>Methods</title>
       <para>
-	Only those methods useful to authors of &oof2; extensions are
-	discussed here.  
+	    Only those methods useful to authors of &oof2; extensions are
+	    discussed here.  
       </para>
       <refsection id="Class-ElementNodeIterator-node">
-	<title><code>Node* node() const</code></title>
-	<para>
-	  <methodname>node</methodname> returns a pointer to the
-	  iterator's current <link
-	  linkend="Class-Node"><classname>Node</classname></link>.
-	</para>
+	    <title><code>Node* node() const</code></title>
+	    <para>
+	      <methodname>node</methodname> returns a pointer to the
+	      iterator's current <link
+	      linkend="Class-Node"><classname>Node</classname></link>.
+	    </para>
       </refsection><!-- node -->
       <refsection id="Class-ElementNodeIterator-operatorplusplus">
 	<title><code>ElementNodeIterator&amp; operator++(), increment()</code></title>
@@ -1256,59 +1277,49 @@ while not nodeiter.end():
 	</para>
       </refsection><!-- operator++ -->
       <refsection id="Class-ElementNodeIterator-end">
-	<title><code>bool end() const</code></title>
-	<para>
-	  <methodname>end</methodname> returns <literal>true</literal>
-	  if the iterator has visited all of the
-	  <classname>Nodes</classname> of the
-	  <classname>Element</classname>.
-	</para>
+	    <title><code>bool end() const</code></title>
+	    <para>
+	      <methodname>end</methodname> returns <literal>true</literal>
+	      if the iterator has visited all of the &Nodes; of the &Element;.
+	    </para>
       </refsection><!-- end -->
       <refsection id="Class-ElementNodeIterator-set_start">
-	<title><code>void set_start()</code></title>
-	<para>
-	  Sometimes it's useful to look for a particular <link
-	  linkend="Class-Node"><classname>Node</classname></link> in
-	  an <link
-	  linkend="Class-Element"><classname>Element</classname></link>and
-	  then to loop over all of the other
-	  <classname>Nodes</classname>.  This can be done by iterating
-	  until the desired <classname>Node</classname> is found, and
-	  then calling the iterator's
-	  <methodname>set_start</methodname> method.  This
-	  reinitializes the iterator without changing its current
-	  position.  The <link
-	  linkend="Class-ElementNodeIterator-end"><methodname>end</methodname></link>
-	  flag won't be set until the iterator returns to its current
-	  position.
-	</para>
+	    <title><code>void set_start()</code></title>
+	    <para>
+	      Sometimes it's useful to look for a particular &Node; in an
+	      &Element; and then to loop over all of the other &Nodes;.
+	      This can be done by iterating until the desired &Node; is
+	      found, and then calling the iterator's
+	      <methodname>set_start</methodname> method.  This
+	      reinitializes the iterator without changing its current
+	      position.  The <link
+	      linkend="Class-ElementNodeIterator-end"><methodname>end</methodname></link>
+	      flag won't be set until the iterator returns to its current
+	      position.
+	    </para>
       </refsection><!-- set_start -->
       <refsection id="Class-ElementNodeIterator-mastercoord">
-	<title><code>const MasterCoord&amp; mastercoord() const</code></title>
-	<para>
-	  <methodname>mastercoord</methodname> returns the <link
-	  linkend="Class-MasterCoord">master coordinate space
-	  position</link> of the <link
-	  linkend="Class-Node"><classname>Node</classname></link> that
-	  the iterator currently points to.  It's not possible to get
-	  this information directly from the
-	  <classname>Node</classname>, because a single
-	  <classname>Node</classname> can be in many <link
-	  linkend="Class-Element"><classname>Elements</classname></link>,
-	  and have a different master space position in each.
-	  <classname>ElementNodeIterators</classname> don't have this
-	  problem, because they know which
-	  <classname>Element</classname> they're looping over.
-	</para>
+	    <title><code>const MasterCoord&amp; mastercoord() const</code></title>
+	    <para>
+	      <methodname>mastercoord</methodname> returns the <link
+	      linkend="Class-MasterCoord">master coordinate space
+	      position</link> of the &Node; that the iterator currently
+	      points to.  It's not possible to get this information
+	      directly from the &Node;, because a single &Node; can be in
+	      many &Elements;, and have a different master space position
+	      in each.  <classname>ElementNodeIterators</classname> don't
+	      have this problem, because they know which &Element; they're
+	      looping over.
+	    </para>
       </refsection><!-- mastercoord -->
       <refsection id="Class-ElementNodeIterator-getitem">
-	<title><code>__getitem__(dummy)</code></title>
-	<para>
-	  <varname>__getitem__</varname> is defined for the Python
-	  verison of <classname>ElementNodeIterator</classname> so
-	  that it's possible to use the syntax
+	    <title><code>__getitem__(dummy)</code></title>
+	    <para>
+	      <varname>__getitem__</varname> is defined for the Python
+	      verison of <classname>ElementNodeIterator</classname> so
+	      that it's possible to use the syntax
 
-	  <programlisting>
+	  <programlisting language="python">
 for node in element.node_iterator():</programlisting>
 	  
 	  to loop over the nodes in an <link
@@ -1319,12 +1330,12 @@ for node in element.node_iterator():</programlisting>
 	      be rewritten using Python generators.
 	    </para>
 	  </footnote>
-	</para>
+	    </para>
       </refsection>
     </refsection><!-- Methods -->
-  </refentry><!-- ElementNodeIterator -->
+  </refentry>    <!-- ElementNodeIterator -->
 
-  <refentry id="Class-ElementShapeFuncIterator">
+  <refentry role="OOFClass" id="Class-ElementShapeFuncIterator">
     <refnamediv>
       <refname>ElementShapeFuncIterator</refname>
       <refpurpose>Base class for other Node iterators</refpurpose>
@@ -1333,7 +1344,7 @@ for node in element.node_iterator():</programlisting>
       <title>Synopses</title>
       <refsect2>
 	<title>C++ Synopsis</title>
-	<programlisting>
+	<programlisting language="cpp">
 #include "engine/elementnodeiterator.h"</programlisting>
 	<classsynopsis language="cpp">
 	  <ooclass>
@@ -1388,7 +1399,7 @@ for node in element.node_iterator():</programlisting>
       </refsect2><!-- C++ Synopsis -->
       <refsect2>
 	<title>Python Synopsis</title>
-	<programlisting>
+	<programlisting language="python">
 from ooflib.SWIG.engine import elementnodeiterator</programlisting>
 	<classsynopsis language="python">
 	  <ooclass>
@@ -1511,7 +1522,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
     </refsection><!-- Methods -->
   </refentry><!-- ElementShapeFuncIterator -->
 
-  <refentry id="Class-ElementMapNodeIterator">
+  <refentry role="OOFClass" id="Class-ElementMapNodeIterator">
     <refnamediv>
       <refname>ElementMapNodeIterator</refname>
       <refpurpose>Iterate over mapping nodes in an Element</refpurpose>
@@ -1520,7 +1531,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
       <title>Synopses</title>
       <refsect2>
 	<title>C++ Synopsis</title>
-	<programlisting>
+	<programlisting language="cpp">
 #include "engine/elementnodeiterator.h"</programlisting>
 	<classsynopsis language="cpp">
 	  <ooclass>
@@ -1534,7 +1545,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
       </refsect2><!-- C++ Synopsis -->
       <refsect2>
 	<title>Python Synopsis</title>
-	<programlisting>
+	<programlisting language="python">
 from ooflib.SWIG.engine import elementnodeiterator</programlisting>
 	<classsynopsis language="python">
 	  <ooclass>
@@ -1594,7 +1605,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
     </refsection>
   </refentry><!-- ElementMapNodeIterator -->
 
-  <refentry id="Class-ElementFuncNodeIterator">
+  <refentry role="OOFClass" id="Class-ElementFuncNodeIterator">
     <refnamediv>
       <refname>ElementFuncNodeIterator</refname>
       <refpurpose>Iterate over function nodes in an Element</refpurpose>
@@ -1603,7 +1614,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
       <title>Synopses</title>
       <refsect2>
 	<title>C++ Synopsis</title>
-	<programlisting>
+	<programlisting language="cpp">
 #include "engine/elementnodeiterator.h"</programlisting>
 	<classsynopsis language="cpp">
 	  <ooclass>
@@ -1624,7 +1635,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
       </refsect2><!-- C++ Synopsis -->
       <refsect2>
 	<title>Python Synopsis</title>
-	<programlisting>
+	<programlisting language="python">
 from ooflib.SWIG.engine import elementnodeiterator</programlisting>
 	<classsynopsis language="python">
 	  <ooclass>
@@ -1666,56 +1677,51 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
     <refsection>
       <title>Description</title>
       <para>
-	An <classname>ElementFuncNodeIterator</classname> loops over
-	the <link
-	linkend="Class-Node"><classname>Nodes</classname></link> of an <link
-	linkend="Class-Element"><classname>Element</classname></link>
-	that are used to store <link
-	  linkend="Class-Field"><classname>Field</classname></link>
-	values and whose shape functions are used for functional
-	interpolation within the <classname>Element</classname>.
+	    An <classname>ElementFuncNodeIterator</classname> loops over
+	    the <link
+	    linkend="Class-Node"><classname>Nodes</classname></link> of an
+	    <link
+	    linkend="Class-Element"><classname>Element</classname></link>
+	    that are used to store <xref linkend="Class-Field"/> values
+	    and whose shape functions are used for functional
+	    interpolation within the <classname>Element</classname>.
       </para>
       <para>
-	<classname>ElementFuncNodeIterators</classname> should not be
-	created explicitly.  Call <link
-	linkend="Class-Element-mapnode_iterator"><methodname>Element::funcnode_iterator()</methodname></link>
-	instead.
+	    <classname>ElementFuncNodeIterators</classname> should not be
+	    created explicitly.  Call <link
+	    linkend="Class-Element-mapnode_iterator"><methodname>Element::funcnode_iterator()</methodname></link>
+	    instead.
       </para>
-    </refsection><!-- Description -->
+    </refsection>               <!-- Description -->
     <refsection>
       <title>Methods</title>
       <para>
-	Most of the <classname>ElementFuncNodeIterator</classname>
-	methods are described in its base classes' documentation,
-	<link
-	linkend="Class-ElementShapeFuncIterator"><classname>ElementShapeFuncIterator</classname></link>
-	and <link
-	linkend="Class-ElementNodeIterator"><classname>ElementNodeIterator</classname></link>.
+	    Most of the <classname>ElementFuncNodeIterator</classname>
+	    methods are described in its base classes' documentation,
+        <xref linkend="Class-ElementShapeFuncIterator"/>
+        and <xref linkend="Class-ElementNodeIterator"/>.
       </para>
       <refsection id="Class-ElementFuncNodeIterator-funcnode">
-	<title><code>FuncNode *funcnode() const</code></title>
-	<para>
-	  <methodname>funcnode</methodname> returns a pointer to the
-	  <link
-	  linkend="Class-Node"><classname>FuncNode</classname></link>
-	  that the iterator is currently referring to.  The only
-	  difference between
-	  <methodname>ElementFuncNodeIterator::funcnode</methodname>
-	  and the base class function, <link
-	  linkend="Class-ElementNodeIterator-node"><methodname>ElementNodeIterator::node</methodname></link>,
-	  is in the return type.  Both calls return the same object,
-	  but <methodname>funcnode</methodname> returns a pointer to
-	  the derived class, <link
-	  linkend="Class-Node"><classname>FuncNode</classname></link>
-	  while <methodname>node</methodname> returns a pointer to the
-	  base class, <link
-	  linkend="Class-Node"><classname>Node</classname></link>.
-	</para>
+	    <title><code>FuncNode *funcnode() const</code></title>
+	    <para>
+	      <methodname>funcnode</methodname> returns a pointer to the
+          <xref linkend="Class-Node"/>
+	      that the iterator is currently referring to.  The only
+	      difference between
+	      <methodname>ElementFuncNodeIterator::funcnode</methodname>
+	      and the base class function, <link
+	      linkend="Class-ElementNodeIterator-node"><methodname>ElementNodeIterator::node</methodname></link>,
+	      is in the return type.  Both calls return the same object,
+	      but <methodname>funcnode</methodname> returns a pointer to
+	      the derived class, <xref linkend="Class-FuncNode"/>,
+	      while <methodname>node</methodname> returns a pointer to the
+	      base class, <xref linkend="Class-Node"/>.
+	    </para>
       </refsection><!-- funcnode -->
     </refsection><!-- Methods -->
   </refentry><!-- ElementFuncNodeIterator -->
 
-  <refentry id="Class-ElementCornerNodeIterator">
+  <refentry role="OOFClass" id="Class-ElementCornerNodeIterator">
     <refnamediv>
       <refname>ElementCornerNodeIterator</refname>
       <refpurpose>Iterate over the corner Nodes of an Element</refpurpose>
@@ -1724,7 +1730,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
       <title>Synopses</title>
       <refsect2>
 	<title>C++ Synopsis</title>
-	<programlisting>
+	<programlisting language="cpp">
 #include "engine/elementnodeiterator.h"</programlisting>
 	<classsynopsis language="cpp">
 	  <ooclass>
@@ -1759,7 +1765,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
       </refsect2><!-- C++ Synopsis -->
       <refsect2>
 	<title>Python Synopsis</title>
-	<programlisting>
+	<programlisting language="python">
 from ooflib.SWIG.engine import elementnodeiterator</programlisting>
 	<classsynopsis language="python">
 	  <ooclass>
@@ -1867,7 +1873,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
     </refsection><!-- Methods -->
   </refentry><!-- ElementCornerNodeIterator -->
 
-  <refentry id="Class-DegreeOfFreedom">
+  <refentry role="OOFClass" id="Class-DegreeOfFreedom">
     <refnamediv>
       <refname>DegreeOfFreedom</refname>
       <refpurpose>Degree of freedom at a Node</refpurpose>
@@ -1876,7 +1882,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
       <title>Synopses</title>
       <refsect2>
 	<title>C++ Synopsis</title>
-	<programlisting>
+	<programlisting language="cpp">
 #include "engine/freedom.h"</programlisting>
 	<classsynopsis language="cpp">
 	  <ooclass>
@@ -1897,7 +1903,7 @@ from ooflib.SWIG.engine import elementnodeiterator</programlisting>
       </refsect2><!-- C++ Synopsis -->
       <refsect2>
 	<title>Python Synopsis</title>
-	<programlisting>
+	<programlisting language="python">
 from ooflib.SWIG.engine import freedom</programlisting>
 	<classsynopsis language="python">
 	  <ooclass>
@@ -1936,11 +1942,11 @@ from ooflib.SWIG.engine import freedom</programlisting>
       <para>
 	The <classname>DegreeOfFreedom</classname> class holds the
 	value of a degree of freedom
-	(<foreignphrase>i.e,</foreignphrase> <link
-	linkend="Class-Field"><classname>Field</classname></link>
+	(<foreignphrase>i.e,</foreignphrase>
+    <xref linkend="Class-Field"/>
 	value) at a node (specifically a <link
 	linkend="Class-Node"><classname>FuncNode</classname></link>)
-	of a <link
+	of an <link
 	linkend="Class-FEMesh"><classname>FEMesh</classname></link>.
 	It also holds some other bookkeeping data, which isn't
 	described here because it isn't directly useful to authors of
@@ -1957,21 +1963,20 @@ from ooflib.SWIG.engine import freedom</programlisting>
 	<para>
 	  <methodname>value</methodname> simply returns the numerical
 	  value of the degree of freedom.  Usually this is a component
-	  of a <link
-	  linkend="Class-Field"><classname>Field</classname></link>.
+	  of a <xref linkend="Class-Field"/>.
 	</para>
       </refsection>
     </refsection>
   </refentry><!-- DegreeOfFreedom -->
 
-  <refentry id="Function-conjugatePair">
+  <refentry role="OOFFunction" id="Function-conjugatePair">
     <refnamediv>
 	  <refname>conjugatePair</refname>
 	  <refpurpose>Establish conjugacy relations</refpurpose>
     </refnamediv>
     <refsynopsisdiv>
 	  <title>Synopsis</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.SWIG.engine.conjugate import conjugatePair
       
 conjugatePair(name, equation, eqncomp, field, fieldcomp) </programlisting>
@@ -2066,7 +2071,7 @@ conjugatePair(name, equation, eqncomp, field, fieldcomp) </programlisting>
         linkend="Equation-Force_Balance"/> equation and <xref
         linkend="Field-Displacement"/> field are made conjugate like
         this:
-        <programlisting>
+        <programlisting language="python">
 ForceBalanceEquation = equation.DivergenceEquation('Force_Balance', Stress, 2)
 Displacement = field.TwoVectorField('Displacement')
 conjugatePair("Elasticity",
@@ -2081,7 +2086,7 @@ conjugatePair("Elasticity",
         not match the order in which they're returned by
         <code>Equation.components()</code>.  Consider the <xref
         linkend="Equation-Plane_Stress"/> equation:
-        <programlisting>
+        <programlisting language="python">
 ForcesOutOfPlane = equation.PlaneFluxEquation('Plane_Stress', Stress, 3) </programlisting>
 
         The components of a <link
@@ -2119,7 +2124,7 @@ ForcesOutOfPlane = equation.PlaneFluxEquation('Plane_Stress', Stress, 3) </progr
         the <xref linkend="Field-Displacement"/> derivatives.  But
         invoking <function>conjugatePair</function> naively, like
         this:
-        <programlisting>
+        <programlisting language="python">
 conjugatePair("Elasticity",
               ForcesOutOfPlane,
               ForcesOutOfPlane.components(),
@@ -2136,7 +2141,7 @@ conjugatePair("Elasticity",
         <code>VectorFieldIndex(2)</code>.  To get the correct
         conjugacy relations, it's necessary to reverse the order of
         one of the sets of components:
-        <programlisting>
+        <programlisting language="python">
 conjugatePair("Elasticity",
               ForcesOutOfPlane,
               ForcesOutOfPlane.components(),

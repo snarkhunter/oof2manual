@@ -9,7 +9,7 @@
 -->
 
   
-  <refentry id="Class-Material">
+  <refentry id="Class-Material" role="OOFClass">
     <refnamediv>
       <refname>Material</refname>
       <refpurpose>Collection of Properties</refpurpose>

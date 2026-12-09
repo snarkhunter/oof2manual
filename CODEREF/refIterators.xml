@@ -8,6 +8,30 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!-- TODO: Include PythonExportable links -->
+<!--
+    TODO: Reorder the <refentry>s sensibly.  Maybe group by field
+    type:
+     
+     FieldIndex
+     IndexP
+     Components
+     ComponentIterator
+     ComponentIteratorP
+
+     EmptyFieldIterator
+
+     ScalarFieldIndex
+     ScalarFieldItearator
+
+     VectorFieldIndex
+     VectorFieldIterator
+
+     etc.
+-->
+
+<!-- TODO: Fix indentation -->
+
 <section role="toc-always" id="Ref-Section-Iterators">
   <title>Indices and Iterators</title>
   <para>
@@ -27,7 +51,7 @@
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -42,8 +66,7 @@
           <modifier>const</modifier>
         </methodsynopsis>
         <methodsynopsis>
-          <methodname><link linkend="Class-FieldIndex-intconversion">operator
-          int</link></methodname>
+          <methodname><link linkend="Class-FieldIndex-intconversion">operator int</link></methodname>
           <void/>
           <modifier>const</modifier>
         </methodsynopsis>
@@ -66,7 +89,7 @@
     </refsect2>                 <!-- C++ Synopsis -->
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import FieldIndex</programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -187,7 +210,7 @@ from ooflib.SWIG.engine.fieldindex import FieldIndex</programlisting>
         &IndexP; objects, for whatever reason.
       </para>
     </refsection>
-    <refsection>
+    <refsection id="Class-FieldIndex-intconversion">
       <title><code>operator int() const</code></title>
       <para>
         <methodname>operator int</methodname> converts a &FieldIndex;
@@ -233,7 +256,7 @@ from ooflib.SWIG.engine.fieldindex import FieldIndex</programlisting>
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -420,7 +443,7 @@ from ooflib.SWIG.engine.fieldindex import FieldIndex</programlisting>
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -438,7 +461,7 @@ from ooflib.SWIG.engine.fieldindex import FieldIndex</programlisting>
     </refsect2>                 <!-- C++ Synopsis -->
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import ScalarFieldIndex</programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -511,7 +534,7 @@ from ooflib.SWIG.engine.fieldindex import ScalarFieldIndex</programlisting>
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -536,7 +559,7 @@ from ooflib.SWIG.engine.fieldindex import ScalarFieldIndex</programlisting>
     </refsect2>                 <!-- C++ Synopsis -->
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import VectorFieldIndex</programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -623,7 +646,7 @@ from ooflib.SWIG.engine.fieldindex import VectorFieldIndex</programlisting>
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -648,7 +671,7 @@ from ooflib.SWIG.engine.fieldindex import VectorFieldIndex</programlisting>
     </refsect2>                 <!-- C++ Synopsis -->
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import OutOfPlaneVectorFieldIndex</programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -736,7 +759,7 @@ from ooflib.SWIG.engine.fieldindex import OutOfPlaneVectorFieldIndex</programlis
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -817,7 +840,7 @@ from ooflib.SWIG.engine.fieldindex import OutOfPlaneVectorFieldIndex</programlis
     </refsect2>                 <!-- C++ Synopsis -->
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import SymTensorIndex</programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -955,14 +978,14 @@ from ooflib.SWIG.engine.fieldindex import SymTensorIndex</programlisting>
     <title>Constructors</title>
     <refsection>
       <title>C++</title>
-      <programlisting>
+      <programlisting language="cpp">
 SymTensorIndex();
 SymTensorIndex(int i);
 SymTensorIndex(int i, int j);</programlisting>
     </refsection>
     <refsection>
       <title>Python</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 SymTensorIndex.__init__(self, i, j) </programlisting>
     </refsection>
     <para>
@@ -1039,7 +1062,7 @@ SymTensorIndex.__init__(self, i, j) </programlisting>
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -1075,7 +1098,7 @@ SymTensorIndex.__init__(self, i, j) </programlisting>
     </refsect2>                 <!-- C++ Synopsis -->
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import OutOfPlaneSymTensorIndex</programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -1172,6 +1195,177 @@ from ooflib.SWIG.engine.fieldindex import OutOfPlaneSymTensorIndex</programlisti
   </refsection>
 </refentry>                     <!-- OutOfPlaneSymTensorIndex -->
 
+<refentry id="Class-ListOutputValIndex" role="OOFClass">
+  <refnamediv>
+    <refname>ListOutputValIndex</refname>
+    <refpurpose>Index the components of a ListOutputVal</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <refsect2>
+      <title>C++ Synopsis</title>
+      <programlisting language="cpp">
+#include "engine/outputval.h" </programlisting>
+      <classsynopsis language="cpp">
+        <ooclass>
+          <classname>ListOutputValIndex</classname>
+        </ooclass>
+        <ooclass>
+          <modifier>public</modifier>
+          <classname><link
+                         linkend="Class-NonArithmeticOutputVal">NonArithmeticOutputVal</link></classname>
+        </ooclass>
+        <constructorsynopsis>
+          <methodname><link
+                          linkend="Class-ListOutputValIndex-ctor">ListOutputValIndex</link></methodname>
+          <methodparam>
+            <type>ListOutputVal*</type>
+            <parameter>outputval</parameter>
+          </methodparam>
+        </constructorsynopsis>
+        <constructorsynopsis>
+          <methodname><link
+                          linkend="Class-ListOutputValIndex-ctor">ListOutputValIndex</link></methodname>
+          <methodparam>
+            <type>ListOutputVal*</type>
+            <parameter>outputval</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>index</parameter>
+          </methodparam>
+        </constructorsynopsis>
+      </classsynopsis>
+    </refsect2>               <!-- ListOutputValIndex C++ Synopsis -->
+    <refsect2>
+      <title>Python Synopsis</title>
+      <programlisting language="python">
+from ooflib.SWIG.engine.outputval import ListOutputValIndex </programlisting>
+      <classsynopsis language="python">
+        <ooclass>
+          <classname>ListOutputValIndex</classname>
+        </ooclass>
+        <ooclass>
+          <classname><link linkend="Class-FieldIndex">FieldIndex</link></classname>
+        </ooclass>
+        <constructorsynopsis>
+          <methodparam>
+            <parameter>index</parameter>
+          </methodparam>
+        </constructorsynopsis>
+      </classsynopsis>
+    </refsect2>            <!-- ListOutputValIndex Python Synopsis -->
+    <refsect2>
+	  <title>Source Files</title>
+	  <itemizedlist spacing="compact">
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/outputval.C</filename>: C++ source
+	        code
+	      </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/outputval.h</filename>: C++ header
+	        files
+	      </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/outputval.swg</filename>: SWIG
+	        source code
+	      </simpara>
+	    </listitem>
+	  </itemizedlist>
+    </refsect2>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Description</title>
+    <para>
+      <classname>ListOutputValIndex</classname> is used to refer to
+      the components of a <link
+      linkend="Class-ListOutputVal"><classname>ListOutputVal</classname></link>,
+      which is an &OutputVal; that is a simple list of objects.
+      <classname>ListOutputValIndex</classname> is not used for &Fields;,
+      &Fluxes;, or &Equations;.  It is basically an integer, but
+      wrapped so that it can be used in situations where the type of
+      an &OutputVal; is unknown.
+    </para>
+  </refsection>                 <!-- Description -->
+  <refsection>
+    <title>Constructors</title>
+    <programlisting language="cpp">
+ListOutputValIndex(const ListOutputVal *outputval);
+ListOutputValIndex(const ListOutputVal *outputval, int index); </programlisting>
+    <para>
+      The C++ constructors create a
+      <classname>ListOutputValIndex</classname> pointing to a
+      component of the given <link
+      linkend="Class-ListOutputVal"><classname>ListOutputVal</classname></link>.
+      The first form listed points to the first component.  The second
+      points to the component at the given <varname>index</varname>.
+    </para>
+    <para>
+      There is no constructor available in
+      Python.<footnote><simpara>The question is "Why do other
+      &FieldIndex; subclasses have Python constructors?", not "Why
+      doesn't <classname>ListOutputValIndex</classname> have
+      one?"</simpara></footnote>
+    </para>
+  </refsection>
+</refentry>                     <!-- ListOutputValIndex -->
+
+<refentry id="Class-ListOutputValIterator">
+  <refnamediv>
+    <refname>ListOutputValIterator</refname>
+    <refpurpose>Iterate over the components of a <link linkend="Class-ListOutputVal">ListOutputVal</link></refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>C++ Synopsis</title>
+    <programlisting language="cpp">
+#include "engine/outputval.h" </programlisting>
+    <classsynopsis language="cpp">
+      <ooclass>
+        <classname>ListOutputValIterator</classname>
+      </ooclass>
+      <ooclass>
+        <modifier>public</modifier>
+        <classname><link
+                       linkend="Class-ComponentIterator">ComponentIteratorP</link></classname>
+      </ooclass>
+      <constructorsynopsis>
+        <methodname><link
+                        linkend="Class-ListOutputValIterator-ctor">ListOutputValIterator</link></methodname>
+        <methodparam>
+          <modifier>const</modifier>
+          <type><link
+                    linkend="Class-ListOutputVal">ListOutputVal*</link></type>
+          <parameter>outputval</parameter>
+        </methodparam>
+        <methodparam>
+          <type>int</type>
+          <parameter>index</parameter>
+        </methodparam>
+      </constructorsynopsis>
+    </classsynopsis>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Description</title>
+    <para>
+      <classname>ListOutputValIterator</classname> is the
+      &ComponentIterator; for
+      <xref linkend="Class-ListOutputValComponents"/>.
+      It is used when looping over the components of a <xref
+      linkend="Class-ListOutputVal"/>.
+    </para>
+    <para>
+      Dereferencing the iterator produces an &IndexP; wrapping a <xref
+      linkend="Class-ListOutputValIndex"/>.
+    </para>
+  </refsection>
+  
+</refentry>                     <!-- ListOutputValIterator -->
+
 <!-- ============================================================ -->
 
 <refentry id="Class-Components">
@@ -1185,7 +1379,7 @@ from ooflib.SWIG.engine.fieldindex import OutOfPlaneSymTensorIndex</programlisti
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -1209,7 +1403,7 @@ from ooflib.SWIG.engine.fieldindex import OutOfPlaneSymTensorIndex</programlisti
     </refsect2>                 <!-- C++ Synopsis -->
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import Components</programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -1261,14 +1455,14 @@ from ooflib.SWIG.engine.fieldindex import Components</programlisting>
       simulate them for the purposes of iteration.  In C++ they have
       <function>begin()</function> and <function>end()</function>
       methods that can be used as STL iterators:
-      <programlisting>
+      <programlisting language="cpp">
 for(ComponentIteratorP i = field.components()-><emphasis role="bold">begin()</emphasis>; i != field.components()-><emphasis role="bold">end()</emphasis>; i++) {
     IndexP index = *i;
     ...
 } </programlisting>
 
       or
-      <programlisting>
+      <programlisting language="cpp">
 for(IndexP index : *field.components()) {
     ...
 } </programlisting>
@@ -1280,7 +1474,7 @@ for(IndexP index : *field.components()) {
       using the <classname>Components</classname> class and its
       <function>begin()</function> and <function>end()</function>
       methods under the hood.  When used like this
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 for index in field.components():
     ...    <lineannotation>index is a FieldIndex object</lineannotation> </programlisting>
       the <classname>Components</classname> object and its iterators
@@ -1483,7 +1677,7 @@ for index in field.components():
             is that this version is appropriate for looping over a
             list or array containing only the out-of-plane components.
             Iterating produces <link
-            linkend="OutOfPlaneSymTensorIndex"><classname>OutOfPlaneSymTensorIndex</classname></link>
+            linkend="Class-OutOfPlaneSymTensorIndex"><classname>OutOfPlaneSymTensorIndex</classname></link>
             objects with <link linkend="table-voigt">Voigt</link>
             indices 2, 3, and 4, and <link
             linkend="Class-FieldIndex-integer"><function>FieldIndex::integer()</function></link>
@@ -1493,6 +1687,17 @@ for index in field.components():
             and <link
             linkend="Class-OutOfPlaneSymTensorIterator"><classname>OutOfPlaneSymTensorIterator</classname></link><footnoteref
             linkend="footnote-symtensor"/>.
+          </para>
+        </formalpara>
+      </listitem>
+      <listitem>
+        <formalpara id="Class-ListOutputValComponents">
+          <title><classname>ListOutputValComponents</classname></title>
+          <para>
+            The indices of the individual entries in a <xref
+            linkend="Class-ListOutputVal"/>.  This class is different
+            from the others above because it's only used for
+            &OutputVals;, not &Fields;, &Fluxes;, or &Equations;.
           </para>
         </formalpara>
       </listitem>
@@ -1513,7 +1718,7 @@ for index in field.components():
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h" </programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -1701,7 +1906,7 @@ for index in field.components():
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -1757,7 +1962,7 @@ for index in field.components():
     </refsect2>                 <!-- C++ Synopsis -->
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import ComponentIteratorP</programlisting>
 
       <classsynopsis language="python">
@@ -1816,7 +2021,7 @@ from ooflib.SWIG.engine.fieldindex import ComponentIteratorP</programlisting>
       subclasses return <classname>ComponentIteratorP</classname>s
       that wrap the appropriate iterator for the &Components;
       subclass.  This allows code like this:
-      <programlisting>
+      <programlisting language="cpp">
 for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end(); cp++)  {
    IndexP idx = *cp;
    ...
@@ -1912,7 +2117,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
   </refnamediv>
   <refsynopsisdiv>
     <title>C++ Synopsis</title>
-    <programlisting>
+    <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
     <classsynopsis language="cpp">
       <ooclass>
@@ -1978,7 +2183,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
   </refnamediv>
   <refsynopsisdiv>
     <title>C++ Synopsis</title>
-    <programlisting>
+    <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
     <classsynopsis language="cpp">
       <ooclass>
@@ -2061,7 +2266,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
   </refnamediv>
   <refsynopsisdiv>
     <title>C++ Synopsis</title>
-    <programlisting>
+    <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
     <classsynopsis language="cpp">
       <ooclass>
@@ -2139,7 +2344,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
   </refnamediv>
   <refsynopsisdiv>
     <title>C++ Synopsis</title>
-    <programlisting>
+    <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
     <classsynopsis language="cpp">
       <ooclass>
@@ -2223,7 +2428,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
   </refnamediv>
   <refsynopsisdiv>
     <title>C++ Synopsis</title>
-    <programlisting>
+    <programlisting language="cpp">
 #include "engine/fieldindex.h"</programlisting>
     <classsynopsis language="cpp">
       <ooclass>
@@ -2425,7 +2630,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h"
 extern const SymTensorIJComponents symTensorIJComponents; </programlisting>
       <classsynopsis language="cpp">
@@ -2448,7 +2653,7 @@ extern const SymTensorIJComponents symTensorIJComponents; </programlisting>
     </refsect2>
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import symTensorIJComponents
       </programlisting>
       <classsynopsis language="python">
@@ -2513,13 +2718,13 @@ from ooflib.SWIG.engine.fieldindex import symTensorIJComponents
       linkend="Class-SymTensorIJIterator"><classname>SymTensorIJIterator</classname></link>
       objects.  This allows an instance of the class to be iterated
       over like an STL container, either like this:
-      <programlisting>
+      <programlisting language="cpp">
 for(SymTensorIndex ij : <emphasis role="bold">symTensorIJComponents</emphasis>)
 {
     ...
 } </programlisting>
         or like this:
-        <programlisting>
+        <programlisting language="cpp">
 for(SymTensorIJIterator iter=<emphasis role="bold">symTensorIJComponents</emphasis>.begin();
     iter != symTensorIJComponents.end(); ++iter)
 {
@@ -2530,7 +2735,7 @@ for(SymTensorIJIterator iter=<emphasis role="bold">symTensorIJComponents</emphas
     <para>
       In Python, <classname>SymTensorIJComponents</classname> can be
       iterated over like a normal Python iterable object:
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine.fieldindex import symTensorIJComponents
 
 for ij in <emphasis role="bold">symTensorIJComponents</emphasis>:
@@ -2538,7 +2743,7 @@ for ij in <emphasis role="bold">symTensorIJComponents</emphasis>:
     ... </programlisting>
 
     For example,
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 >>> for s in symTensorIJComponents:
 >>>    print(s)
 SymTensorIndex(0,0)
@@ -2560,7 +2765,7 @@ SymTensorIndex(0,1) </programlisting>
     <title>Synopsis</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/fieldindex.h </programlisting>
       <classsynopsis language="cpp">
         <ooclass>
@@ -2613,7 +2818,7 @@ SymTensorIndex(0,1) </programlisting>
     </refsect2>                 <!-- C++ Synopsis -->
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine fieldindex import SymTensorIJIterator</programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -2675,7 +2880,7 @@ from ooflib.SWIG.engine fieldindex import SymTensorIJIterator</programlisting>
       It should not be necessary to explicitly refer to any members of
       the class other than those illustrated there.  In particular, if
       you loop over the components of a tensor using
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 for ij in symTensorComponents:
     ... </programlisting>
       you will be using a <classname>SymTensorIJIterator</classname>
@@ -2684,7 +2889,7 @@ for ij in symTensorComponents:
   </refsection>                 <!-- SymTensorIJIterator Discussion -->
   <refsection id="Class-SymTensorIJIterator-ctor">
     <title>Constructors</title>
-    <programlisting>
+    <programlisting language="cpp">
 SymTensorIJIterator::SymTensorIJIterator();
 SymTensorIJIterator::SymTensorIJIterator(int v); </programlisting>
     <para>
@@ -2750,14 +2955,14 @@ SymTensorIJIterator::SymTensorIJIterator(int v); </programlisting>
   <refsynopsisdiv>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/planarity.h"
 
 enum Planarity {IN_PLANE, OUT_OF_PLANE, ALL_INDICES}; </programlisting>
     </refsect2>
     <refsect2>
       <title>Python Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp"> language="python">
 from ooflib.SWIG.engine import planarity
 
 planarity.IN_PLANE

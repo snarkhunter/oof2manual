@@ -504,8 +504,7 @@ VectorFieldIndex(1)    <lineannotation>[The second component of Displacement]</l
       an elasticity problem asymmetric.
     </para>
     <para>
-      The function <link
-      linkend="Function-conjugatePair"><function>conjugatePair()</function></link>
+      The function <xref linkend="Function-conjugatePair"/> 
       in the <code>ooflib.SWIG.engine.conjugate</code> module
       establishes the correspondence between &Field; and &Equation;
       components that is necessary to build a symmetric matrix.  After
@@ -1642,6 +1641,7 @@ output.definePositionOutput('enhanced', enhancedPosition) </programlisting>
     </section><!-- Output Examples -->
 
     <section id="Section-Coding-PropertyOutputs">
+      <!-- TODO: Check for changes req'd by ArithmeticOutput class -->
       <title><classname>PropertyOutputs</classname></title>
       <para>
 	Output quantities that need to use information from the
