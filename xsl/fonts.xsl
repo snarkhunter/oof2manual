@@ -40,63 +40,58 @@
 
   <!-- 
        Change the typography for xrefs to various things.  For each
-       target, an insert.title.markup template must be provided, and the
-       xref.xreflabel template must be modified.
+       target, an xref-to template must be provided.
+       If the target has an xreflabel attribute, then 
+       xreflabel template must be modified.
 
-       I'm not sure which is used in which situation, but both seem to
-       be necessary.
+       TODO: Add role to all <refentry>s.
+       TODO: Change <link>s to <xref>s where possible.
   -->
   
-  <xsl:template match="refentry[@role='OOFClass']" mode="insert.title.markup">
-    <xsl:param name="purpose"/>
+  <xsl:template match="refentry[@role='OOFClass']" mode="xref-to">
+    <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="title"/>
-    <xsl:choose>
-      <xsl:when test="$purpose = 'xref'">
-        <xsl:call-template name="inline.monoseq">
-          <xsl:with-param name="content">
-            <xsl:copy-of select="$title"/>
-          </xsl:with-param>
-        </xsl:call-template>
-      </xsl:when>
-      <xsl:otherwise>
-        <xsl:copy-of select="$title"/>
-      </xsl:otherwise>
-    </xsl:choose>
+    <xsl:param name="verbose" select="0"/>
+    <code class="classname"><xsl:apply-imports/></code>
   </xsl:template>
 
-  <xsl:template match="refentry[@role='Registration']"
-    mode="insert.title.markup">
-    <xsl:param name="purpose"/>
+  <xsl:template match="refentry[@role='OOFFunction']" mode="xref-to">
+    <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="title"/>
-    <code class="classname"><xsl:copy-of select="$title"/></code>
+    <xsl:param name="verbose" select="0"/>
+    <code class="function"><xsl:apply-imports/></code>
   </xsl:template>
 
-  <xsl:template match="refentry[@role='RegisteredClass']"
-    mode="insert.title.markup">
-    <xsl:param name="purpose"/>
+  <xsl:template match="refentry[@role='Registration']" mode="xref-to">
+    <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="title"/>
-    <code class="classname"><xsl:copy-of select="$title"/></code>
+    <xsl:param name="verbose" select="0"/>
+    <code class="classname"><xsl:apply-imports/></code>
   </xsl:template>
 
-  <xsl:template match="refentry[@role='MenuItem']"
-    mode="insert.title.markup">
-    <xsl:param name="purpose"/>
+  <xsl:template match="refentry[@role='RegisteredClass']" mode="xref-to">
+    <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="title"/>
-    <b><xsl:copy-of select="$title"/></b>
+    <xsl:param name="verbose" select="0"/>
+    <code class="classname"><xsl:apply-imports/></code>
   </xsl:template>
 
-  <xsl:template match="section[@role='Menu']"
-    mode="insert.title.markup">
-    <xsl:param name="purpose"/>
+  <xsl:template match="refentry[@role='MenuItem']" mode="xref-to">
+    <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="title"/>
-    <b><xsl:copy-of select="$title"/></b>
+    <xsl:param name="verbose" select="0"/>
+    <b><xsl:apply-imports/></b>
   </xsl:template>
   
+  <xsl:template match="refentry[@role='Menu']" mode="xref-to">
+    <xsl:param name="referrer"/>
+    <xsl:param name="xrefstyle"/>
+    <xsl:param name="verbose" select="0"/>
+    <b><xsl:apply-imports/></b>
+  </xsl:template>
+  
+  <!-- xref.xreflabel is used to extract an object's xreflabel
+       attribute, if it has one.  -->
   <xsl:template name="xref.xreflabel">
     <xsl:param name="target" select="."/>
     <xsl:choose>
@@ -108,6 +103,9 @@
       </xsl:when>
       <xsl:when test="$target/@role='RegisteredClass'">
         <code class="classname"><xsl:value-of select="$target/@xreflabel"/></code>      
+      </xsl:when>
+      <xsl:when test="$target/@role='OOFFunction'">
+        <code class="functionXX"><xsl:value-of select="$target/@xreflabel"/></code>
       </xsl:when>
       <xsl:when test="$target/@role='MenuItem'">
         <b><xsl:value-of select="$target/@xreflabel"/></b>      
