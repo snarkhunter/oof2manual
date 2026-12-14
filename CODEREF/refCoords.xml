@@ -14,7 +14,7 @@
     Classes that describe positions in space in various coordinate
     systems.
   </para>
-  <refentry id="Class-Coord">
+  <refentry role="OOFClass" id="Class-Coord">
     <refnamediv>
       <refname>Coord</refname>
       <refpurpose>Position in space</refpurpose>
@@ -328,7 +328,7 @@ from ooflib.SWIG.common import coord</programlisting>
     </refsection><!-- Methods -->
   </refentry><!-- Coord -->
 
-  <refentry id="Class-MasterCoord">
+  <refentry id="Class-MasterCoord" role="OOFClass">
     <anchor id="Class-MasterPosition" xreflabel="MasterPosition"/>
     <refnamediv>
       <refname>MasterPosition and MasterCoord</refname>
@@ -661,7 +661,7 @@ from ooflib.SWIG.engine import mastercoord</programlisting>
     </refsection><!-- Methods -->
   </refentry><!-- MasterCoord -->
 
-  <refentry id="Class-Point">
+  <refentry role="OOFClass" id="Class-Point">
     <refnamediv>
       <refname>Point</refname>
       <refpurpose>Python point class</refpurpose>

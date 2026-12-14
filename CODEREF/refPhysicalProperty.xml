@@ -29,7 +29,7 @@
     </para>
     <refsect2>
       <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/property.h"</programlisting>
 
       <classsynopsis language="cpp">
@@ -112,7 +112,7 @@
         <classname>PyPhysicalPropertyMethods</classname> in some
         ways.</simpara></footnote>
       </para>
-      <programlisting>
+      <programlisting language="python">
 from ooflib.SWIG.engine import pypropertywrapper </programlisting>
       <classsynopsis language="python">      
         <ooclass>
@@ -180,10 +180,9 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
   <refsection>
     <title>Methods</title>
     <refsection id="Class-PhysicalProperty-integration_order">
-	  <title>
-        <code>int <emphasis role="bold">integration_order</emphasis>(const CSubProblem *subproblem, const Element
-	    *element) const</code>
-      </title>
+      <title>Integration order</title>
+	  <programlisting language="cpp">
+int integration_order(const CSubProblem* subproblem, const Element* element) const</programlisting>
       <para>
         When &oof2; converts an equation like <xref
         linkend="Eqn-Divergence"/> or <xref

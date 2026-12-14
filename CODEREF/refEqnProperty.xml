@@ -8,7 +8,7 @@
   the authors at oof_manager@nist.gov.
 -->
 
-<refentry id="Class-EqnProperty">
+<refentry id="Class-EqnProperty" role="OOFClass">
   <refnamediv>
     <refname>EqnProperty</refname>
     <refpurpose>A &Property; that contributes to an &Equation;</refpurpose>
@@ -16,8 +16,8 @@
   <refsynopsisdiv>
     <refsect2>
       <title>C++ Synopsis</title>
-      <literallayout class="monospaced">
-#include "engine/property.h" </literallayout>
+      <programlisting language="cpp">
+#include "engine/property.h" </programlisting>
 
       <classsynopsis language="cpp">
         <ooclass>
@@ -183,7 +183,7 @@
           <modifier>virtual</modifier>
           <void/>
           <methodname><link
-                          linkend="Class-EqnProperty-force_deriv_mtx">force_deriv_matrix</link></methodname>
+                          linkend="Class-EqnProperty-force_deriv_matrix">force_deriv_matrix</link></methodname>
           <methodparam>
             <modifier>const</modifier>
             <type><xref linkend="Class-FEMesh"/>*</type>
@@ -342,7 +342,7 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
         </methodsynopsis>       <!-- force_value -->
 
         <methodsynopsis>
-          <methodname><link linkend="Class-EqnProperty-force_deriv_mtx">force_deriv_matrix</link></methodname>
+          <methodname><link linkend="Class-EqnProperty-force_deriv_matrix">force_deriv_matrix</link></methodname>
           <methodparam>
             <parameter>mesh</parameter>
           </methodparam>
@@ -473,7 +473,7 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
         <listitem>
           <para>
             <link
-                linkend="Class-EqnProperty-force_deriv_mtx"><code>EqnPropertry::force_deriv_matrix()</code></link> 
+                linkend="Class-EqnProperty-force_deriv_matrix"><code>EqnPropertry::force_deriv_matrix()</code></link> 
             computes the derivative of <code>force_value()</code> with
             respect to the &field; components.
           </para>
@@ -482,14 +482,13 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
 
       The functions listed above all have a <xref
       linkend="Class-SmallSystem"/>* argument, which represents a
-      small part of the <link
-      linkend="Class-LinearizedSystem"><classname>LinearizedSystem</classname></link>
-      that is currently being built.
-      <classname>SmallSystem</classname> methods handle all of the
-      issues related to matrix indexing, element order, and so forth.
-      The derived <classname>EqnProperty</classname> methods (and the
-      developer) do not need to know anything about what equations are
-      being solved or how they are discretized by the finite element
+      small part of the system of linearized equations that is
+      currently being built.  <classname>SmallSystem</classname>
+      methods handle all of the issues related to matrix indexing,
+      element order, and so forth.  The derived
+      <classname>EqnProperty</classname> methods (and the developer)
+      do not need to know anything about what equations are being
+      solved or how they are discretized by the finite element
       machinery.  Details on all of the functions are provided below.
     </para>
     <para>
@@ -533,7 +532,7 @@ void *begin_point(const <xref linkend="Class-FEMesh"/>* mesh,
         <link
         linkend="Class-EqnProperty-time_deriv_matrices"><function>time_deriv_matrices()</function></link>,
         <link
-        linkend="Class-EqnProperty-force_deriv_mtx"><function>force_deriv_matrix()</function></link>
+        linkend="Class-EqnProperty-force_deriv_matrix"><function>force_deriv_matrix()</function></link>
         (for nonlinear properties), and finally <link
         linkend="Class-EqnProperty-force_value"><function>force_value()</function></link>.
         To avoid recomputing quantities that are required by more than
@@ -1299,7 +1298,7 @@ displacement = dynamic_cast&lt;TwoVectorField*&gt;(Field::getField("Displacement
                 the point at which the derivatives are being
                 evaluated. <link
                 linkend="Class-Element-from_master"><function>Element::from_master()</function></link>
-                converts the given <xref linkend="Class-MasterPostion"/> to
+                converts the given <xref linkend="Class-MasterPosition"/> to
                 laboratory coordinates.
               </para>
             </callout>

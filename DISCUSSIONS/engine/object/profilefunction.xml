@@ -18,27 +18,41 @@
     </refpurpose>
   </refnamediv>
   <refsynopsisdiv>
-    <simpara>
-      <classname>ProfileFunctionX</classname>(<varname>function</varname>)
-    </simpara>
-    <simpara>
-      <classname>ProfileFunctionXT</classname>(<varname>function</varname>)
-    </simpara>
+    <classsynopsis language="python">
+      <ooclass>
+        <classname>ProfileFunctionX</classname>
+      </ooclass>
+      <constructorsynopsis>
+        <methodparam>
+          <parameter>function</parameter>
+        </methodparam>
+      </constructorsynopsis>
+    </classsynopsis>
+    <classsynopsis language="python">
+      <ooclass>
+        <classname>ProfileFunctionXT</classname>
+      </ooclass>
+      <constructorsynopsis>
+        <methodparam>
+          <parameter>function</parameter>
+        </methodparam>
+      </constructorsynopsis>
+    </classsynopsis>
   </refsynopsisdiv>
   <refsection>
     <title>Parameters</title>
     <variablelist>
       <varlistentry>
-	<term><varname>function</varname></term>
-	<listitem>
-	  <simpara>
-	    A string representing a function of any or all of the
-	    variables <varname>x</varname>, <varname>y</varname>,
-            <varname>nx</varname>, <varname>ny</varname>,
-	    <varname>s</varname>, <varname>alpha</varname>, and
-	    <varname>i</varname>.
-	  </simpara>
-	</listitem>
+	    <term><varname>function</varname></term>
+	    <listitem>
+	      <simpara>
+	        A string representing a function of any or all of the
+	        variables <varname>x</varname>, <varname>y</varname>,
+	        <varname>nx</varname>, <varname>ny</varname>,
+	        <varname>s</varname>, <varname>alpha</varname>, and
+	        <varname>i</varname>.
+	      </simpara>
+	    </listitem>
       </varlistentry>
     </variablelist>
   </refsection>
@@ -173,11 +187,11 @@
       required.  However, it's permissable to assign the function
       string <emphasis>directly</emphasis> to the
       <classname>ProfileFunction</classname> parameter.  That is,
-      <literallayout class="monospaced">
-	ContinuumProfile(function=ProfileFunctionX('x+y'))</literallayout>
+      <programlisting language="python">
+ContinuumProfile(function=ProfileFunctionX('x+y')) </programlisting>
       is equivalent to 
-      <literallayout class="monospaced">
-	ContinuumProfile(function='x+y').</literallayout>
+      <programlisting language="python">
+ContinuumProfile(function='x+y'). </programlisting>
     </para>
   </refsection>
 </refentry>

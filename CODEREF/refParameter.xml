@@ -10,7 +10,13 @@
 
 <!-- TODO: Remake figures for the Parameter widgets. -->
 
-<refentry id="Class-Parameter">
+<!-- All Parameter subclasses should have a <refsection> here.  The
+     refsection's "role" should be "OOFParameter", and its "id"
+     should be "Class-name", eg, "Class-FloatParameter".  <xref>s to
+     Class-name will be generated automatically.  See STYLE/fonts.xsl.
+-->
+
+<refentry id="Class-Parameter" role="OOFClass">
   <refnamediv>
     <refname>Parameter</refname>
     <refpurpose>
@@ -22,7 +28,7 @@
     <title>Python Synopsis</title>
     <refsect2>
 	  <title>Basic Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.common.IO.parameter import *
 
 <link linkend="Class-BooleanParameter">BooleanParameter</link>(name, value, default=0, tip=None)
@@ -37,7 +43,7 @@ from ooflib.common.enum import EnumParameter
     </refsect2><!-- Basic Parameters -->
     <refsect2>
 	  <title>Range Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.common.IO.parameter import *
 
 <link linkend="Class-IntRangeParameter">IntRangeParameter</link>(name, range, value=None, default=None, tip=None)
@@ -46,7 +52,7 @@ from ooflib.common.IO.parameter import *
 
     <refsect2>
 	  <title>RegisteredClass Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.common.IO.parameter import *
 
 <link linkend="Class-RegisteredParameter">RegisteredParameter</link>(name, reg, value=None, default=None, tip=None)
@@ -56,7 +62,7 @@ from ooflib.common.IO.parameter import *
 
     <refsect2>
 	  <title>Automatic Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.common.IO.parameter import *
 
 <link linkend="Class-AutoNumericParameter">AutoNumericParameter</link>(name, value=None, default=None, tip=None)
@@ -66,7 +72,7 @@ from ooflib.common.IO.parameter import *
 
     <refsect2>
 	  <title>Who Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.common.IO.whoville import *
 
 <link linkend="Class-WhoParameter">WhoParameter</link>(name, whoclass, value=None, default=None, tip=None)
@@ -77,7 +83,7 @@ from ooflib.common.IO.whoville import *
 
     <refsect2>
 	  <title>Mesh Object Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.engine.IO.meshparameters import *
 
 <link linkend="Class-FieldParameter">FieldParameter</link>(name, value=None, default=None, tip=None, outofplane=0)
@@ -87,15 +93,14 @@ from ooflib.engine.IO.meshparameters import *
         </programlisting>
     </refsect2><!-- Mesh Object Parameters -->
 
-    <refsect2>
+    <refsect2 id="Class-Parameter-Tensor4">
 	  <title>Rank 4 Tensor Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.engine.IO.isocijkl import IsotropicCijklParameter
 
 <link linkend="Class-CijklParameter">IsotropicCijklParameter</link>(name, value=None, default=None, tip=None) 
 
 from ooflib.engine.IO.anisocijkl import *
-
 <link linkend="Class-CijklParameter">CubicCijklParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-CijklParameter">HexagonalCijklParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-CijklParameter">TetragonalCijklParameter</link>(name, value=None, default=None, tip=None)
@@ -103,12 +108,13 @@ from ooflib.engine.IO.anisocijkl import *
 <link linkend="Class-CijklParameter">TrigonalBCijklParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-CijklParameter">OrthorhombicCijklParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-CijklParameter">MonoclinicCijklParameter</link>(name, value=None, default=None, tip=None)
-<link linkend="Class-CijklParameter">TriclinicCijklParameter</link>(name, value=None, default=None, tip=None) </programlisting>
+<link linkend="Class-CijklParameter">TriclinicCijklParameter</link>(name, value=None, default=None, tip=None)
+      </programlisting>
     </refsect2><!-- Rank 4 Tensor Parameters -->
 
-    <refsect2>
+    <refsect2 id="Class-Parameter-Tensor3">
 	  <title>Rank 3 Tensor Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.SWIG.engine.rank3tensor import *
 
 <link linkend="Class-Rank3TensorParameter">C1Rank3TensorParameter</link>(name, value=None, default=None, tip=None)
@@ -131,23 +137,25 @@ from ooflib.SWIG.engine.rank3tensor import *
 <link linkend="Class-Rank3TensorParameter">D3hRank3TensorParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-Rank3TensorParameter">TdRank3TensorParameter</link>(name, value=None, default=None, tip=None) </programlisting>
     </refsect2><!-- Rank 3 Tensor Parameters -->
-    <refsect2>
+
+    <refsect2 id="Class-Parameter-Tensor2">
 	  <title>Rank 2 Tensor Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.SWIG.engine.symmmatrix import *
 
 <link linkend="Class-Rank2TensorParameter">SymmMatrix3Parameter</link>(name, value=None, default=None, tip=None)
+<link linkend="Class-Rank2TensorParameter">CubicRank2TensorParameter</link>(name, value=None, default=None, tip=None)
+<link linkend="Class-Rank2TensorParameter">HexagonalRank2TensorParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-Rank2TensorParameter">MonoclinicRank2TensorParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-Rank2TensorParameter">OrthorhombicRank2TensorParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-Rank2TensorParameter">TetragonalRank2TensorParameter</link>(name, value=None, default=None, tip=None)
-<link linkend="Class-Rank2TensorParameter">TrigonalRank2TensorParameter</link>(name, value=None, default=None, tip=None)
-<link linkend="Class-Rank2TensorParameter">HexagonalRank2TensorParameter</link>(name, value=None, default=None, tip=None)
-<link linkend="Class-Rank2TensorParameter">CubicRank2TensorParameter</link>(name, value=None, default=None, tip=None) </programlisting>
+<link linkend="Class-Rank2TensorParameter">TriclinicRank2TensorParameter</link>(name, value=None, default=None, tip=None)
+<link linkend="Class-Rank2TensorParameter">TrigonalRank2TensorParameter</link>(name, value=None, default=None, tip=None) </programlisting>
     </refsect2><!-- Rank 2 Tensor Parameters -->
 
     <refsect2>
 	  <title>Miscellaneous Parameters</title>
-	  <programlisting>
+	  <programlisting language="python">
 from ooflib.SWIG.engine.outputval import *
 
 <link linkend="Class-OutputValParameter">OutputValParameter</link>(name, value=None, default=None, top=None)
@@ -192,7 +200,7 @@ from ooflib.SWIG.common.coord import *
 	  For example, a menu item that requires the user to enter two
 	  values, a file name and a floating point number, would be
 	  defined with a parameter list like this:
-	    <programlisting>
+	    <programlisting language="python">
 params=[StringParameter(name='filename', tip='Write to this file'),
         FloatParameter(name='threshold', value=3.0, tip='...')]</programlisting>
 
@@ -293,6 +301,7 @@ params=[StringParameter(name='filename', tip='Write to this file'),
       Additional arguments may be required in specific subclasses.
     </para>
   </refsection>               <!-- Description -->
+  
   <refsection>
     <title>Parameter Subclasses</title>
     <para>
@@ -315,7 +324,8 @@ params=[StringParameter(name='filename', tip='Write to this file'),
     <refsection>
 	  <title>Basic Parameters</title>
         
-	  <refsection id="Class-BooleanParameter">
+	  <refsection role="OOFParameter" id="Class-BooleanParameter"
+                  xreflabel="BooleanParameter">
 	    <title><code>BooleanParameter(name, value, default=0, tip=None)</code></title>
 	    <para>
 	      A <classname>BooleanParameter</classname>'s value is either
@@ -339,7 +349,7 @@ params=[StringParameter(name='filename', tip='Write to this file'),
 	    </para>
 	  </refsection>             <!-- BooleanParameter -->
       
-	  <refsection id="Class-FloatParameter">
+	  <refsection role="OOFParameter" id="Class-FloatParameter">
 	    <title><code>FloatParameter(name, value=None, default=0.0, tip=None)</code></title>
 	    <para>
 	      A <classname>FloatParameter</classname>'s value is a
@@ -350,7 +360,7 @@ params=[StringParameter(name='filename', tip='Write to this file'),
 	    </para>
 	  </refsection>           <!-- FloatParameter -->
 
-	  <refsection id="Class-IntParameter">
+	  <refsection role="OOFParameter" id="Class-IntParameter">
 	    <title><code>IntParameter(name, value=None, default=0.0, tip=None)</code></title>
 	    <para>
 	      An <classname>IntParameter</classname>'s value is an integer
@@ -360,7 +370,7 @@ params=[StringParameter(name='filename', tip='Write to this file'),
 	    </para>
 	  </refsection>             <!-- IntParameter -->
 
-	  <refsection id="Class-StringParameter">
+	  <refsection role="OOFParameter" id="Class-StringParameter">
 	    <title><code>StringParameter(name, value=None, default=None, tip=None)</code></title>
 	    <para>
 	      A <classname>StringParameter</classname>'s value is a
@@ -369,7 +379,7 @@ params=[StringParameter(name='filename', tip='Write to this file'),
 	      </para>
 	    </refsection>           <!-- StringParameter -->
 
-      <refsection id="Class-RestrictedStringParameter">
+      <refsection role="OOFParameter" id="Class-RestrictedStringParameter">
         <title><code>RestrictedStringParameter(name, pattern,
         value=None, default=None, tip=None)</code></title>
         <para>
@@ -385,7 +395,7 @@ params=[StringParameter(name='filename', tip='Write to this file'),
         </para>
       </refsection>             <!-- RestrictedStringParameter -->
       
-	  <refsection id="Class-EnumParameter">
+	  <refsection role="OOFParameter" id="Class-EnumParameter">
 	    <title><code>EnumParameter(name, enumclass, value=None,
 	    default=None, tip=None)</code></title>
 	    <para>
@@ -410,18 +420,18 @@ params=[StringParameter(name='filename', tip='Write to this file'),
 	      <xref linkend="RegisteredClass-TriSkeleton"/> class.  The
 	      <classname>Registration</classname> for that class sets its
 	      parameters like this:
-	      <programlisting>
+	      <programlisting language="python">
 params=[enum.EnumParameter('arrangement', enumclass=Arrangement)] </programlisting>
 
 	      A <classname>TriSkeleton</classname> can be created in a
 	      script like this:
-	        <programlisting>
+	        <programlisting language="python">
 TriSkeleton(arrangement=Arrangement('moderate')) </programlisting>
 
           using an actual <classname>Arrangement</classname> object as
           the parameter value, but it can also be created more
           compactly, like this:
-	      <programlisting>
+	      <programlisting language="python">
 TriSkeleton(arrangement='moderate') </programlisting>	    
 
           using a string instead.
@@ -450,7 +460,7 @@ TriSkeleton(arrangement='moderate') </programlisting>
     <refsection>
 	  <title>Range Parameters</title>
         
-	  <refsection id="Class-IntRangeParameter">
+	  <refsection role="OOFParameter" id="Class-IntRangeParameter">
 	    <title><code>IntRangeParameter(name, range, value=None,
 	    default=None, tip=None)</code></title>
 	    <para>
@@ -487,7 +497,7 @@ TriSkeleton(arrangement='moderate') </programlisting>
 	    </figure>
 	  </refsection>           <!-- IntRangeParameter -->
         
-	  <refsection id="Class-FloatRangeParameter">
+	  <refsection role="OOFParameter" id="Class-FloatRangeParameter">
 	    <title><code>FloatRangeParameter(name, range, value=None,
 	    default=None, tip=None)</code></title>
 	    <para>
@@ -536,7 +546,7 @@ TriSkeleton(arrangement='moderate') </programlisting>
 
     <refsection>
 	  <title>RegisteredClass Parameters</title>
-	  <refsection id="Class-RegisteredParameter">
+	  <refsection role="OOFParameter" id="Class-RegisteredParameter">
 	    <title><code>RegisteredParameter(name, reg, value=None,
 	    default=None, tip=None)</code></title>
 	    <para>
@@ -576,7 +586,7 @@ TriSkeleton(arrangement='moderate') </programlisting>
 	      whose value is an instance of the <link
 	      linkend="Class-SkeletonModifier"><classname>SkeletonModifier</classname></link>
 	      class would be created like this:
-	      <programlisting>
+	      <programlisting language="python">
 RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </programlisting>
 	    </para>
 	    <para>
@@ -609,7 +619,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </figure>
 	  </refsection> <!-- RegisteredParameter -->
         
-	  <refsection id="Class-ConvertibleRegisteredParameter">
+	  <refsection role="OOFParameter" id="Class-ConvertibleRegisteredParameter">
 	    <title><code>ConvertibleRegisteredParameter(name, reg,
 	    value=None, default=None, tip=None)</code></title>
 	    <para>
@@ -673,7 +683,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </figure>
 	  </refsection>          <!-- ConvertibleRegisteredParameter -->
         
-	  <refsection id="Class-RegisteredListParameter">
+	  <refsection role="OOFParameter" id="Class-RegisteredListParameter">
 	    <title><code>RegisteredListParameter(name, reg, value=None,
 	    default=[], tip=None)</code></title>
 	    <para>
@@ -739,9 +749,9 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
         <varname>automatic</varname></link> object.
 	  </para>
     
-	  <refsection id="Class-AutoFloatParameter">
+	  <refsection role="OOFParameter" id="Class-AutoFloatParameter">
 	    <title><code>AutoFloatParameter(name, value=None, default=None,
-	    tip=None</code></title>
+	    tip=None)</code></title>
 	    <para>
 	      The <classname>AutoFloatParameter</classname> can bet set to
 	      a floating point number, or to the special variable
@@ -749,7 +759,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </para>
 	  </refsection>           <!-- AutoFloatParameter -->
         
-	  <refsection id="Class-AutoIntParameter">
+	  <refsection role="OOFParameter" id="Class-AutoIntParameter">
 	    <title><code>AutoIntParameter(name, value=None,
 	    default=None, tip=None)</code></title>
 	    <para>
@@ -788,7 +798,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
         <filename>SRC/common/whoville.py</filename> in the &oof2;
         source code.
       </para>
-	  <refsection id="Class-WhoParameter">
+	  <refsection role="OOFParameter" id="Class-WhoParameter">
 	    <title><code>WhoParameter(name, whoclass, value=None,
 	    default=None, tip=None)</code></title>
 	    <para>
@@ -803,7 +813,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </para>
 	  </refsection>           <!-- WhoParameter -->
         
-	  <refsection id="Class-AnyWhoParameter">
+	  <refsection role="OOFParameter" id="Class-AnyWhoParameter">
 	    <title><code>AnyWhoParameter(name, value=None, default=None,
 	    tip=None)</code></title>
 	    <para>
@@ -813,7 +823,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </para>
 	  </refsection>           <!-- AnyWhoParameter -->
         
-	  <refsection id="Class-NewWhoParameter">
+	  <refsection role="OOFParameter" id="Class-NewWhoParameter">
 	    <title><code>NewWhoParameter(name, whoclass, value=None,
 	    default=None, tip=None)</code></title>
 	    <para>
@@ -829,7 +839,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </para>
 	  </refsection>           <!-- NewWhoParameter -->
       
-	  <refsection id="Class-WhoClassParameter">
+	  <refsection role="OOFParameter" id="Class-WhoClassParameter">
 	    <title><code>WhoClassParameter(name, value=None,
 	    default=None, condition=noSecretClasses, tip=None)</code></title>
 	    <para>
@@ -862,7 +872,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
         defined on &meshes; are defined in
         <filename>SRC/engine/IO/meshparameters.py</filename>.
       </para>
-	  <refsection id="Class-FieldParameter">
+	  <refsection role="OOFParameter" id="Class-FieldParameter">
 	    <title><code>FieldParameter(name, value=None, default=None,
 	    tip=None, outofplane=0)</code></title>
 	    <para>
@@ -886,7 +896,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </para>
 	  </refsection>           <!-- FieldParameter -->
         
-	  <refsection id="Class-FluxParameter">
+	  <refsection role="OOFParameter" id="Class-FluxParameter">
 	    <title><code>FluxParameter(name, value=None, default=None, tip=None)</code></title>
 	    <para>
 	      A <classname>FluxParameter</classname>'s value is a <link
@@ -897,7 +907,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </para>
 	  </refsection>           <!-- FluxParameter -->
         
-	  <refsection id="Class-EquationParameter">
+	  <refsection role="OOFParameter" id="Class-EquationParameter">
 	    <title><code>EquationParameter(name, value=None,
 	    default=None, tip=None)</code></title>
 	    <para>
@@ -909,7 +919,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	      &mesh;.<footnoteref linkend="footnote-askmesh"/>
 	    </para>
 	  </refsection>           <!-- EquationParameter -->
-	  <refsection id="Class-FieldIndexParameter">
+	  <refsection role="OOFParameter" id="Class-FieldIndexParameter">
 	    <title><code>Class:FieldIndexParameter</code></title>
 	    <para>
           <!-- TODO: Write this -->
@@ -917,7 +927,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	  </refsection>           <!-- FieldIndexParameter-->
     </refsection>             <!-- Mesh Object Parameters -->
     
-    <refsection>
+    <refsection role="OOFParameter">
 	  <title>Tensor Parameters</title>
         <para>
           The <classname>Parameter</classname> subclasses whose values
@@ -929,7 +939,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
           Sorry about the inconsistent file names.
         </para>
 
-	  <refsection id="Class-CijklParameter">
+	  <refsection role="OOFParameter" id="Class-CijklParameter">
 	    <title>Rank 4 Tensor Parameters</title>
 	    <para>
 	      The various rank 4 tensor <classname>Parameter</classname>
@@ -979,7 +989,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 
 	  </refsection>           <!-- Rank 4 Tensor Parameters -->
       
-	  <refsection id="Class-Rank3TensorParameter">
+	  <refsection role="OOFParameter" id="Class-Rank3TensorParameter">
 	    <title>Rank 3 Tensor Parameters</title>
 	    <para>
 	      The rank 3 tensor <classname>Parameter</classname> classes,
@@ -1014,7 +1024,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </figure>
 	  </refsection>           <!-- Rank 3 Tensor Parameters -->
       
-	  <refsection id="Class-Rank2TensorParameter">
+	  <refsection role="OOFParameter" id="Class-Rank2TensorParameter">
 	    <title>Rank 2 Tensor Parameters</title>
 	    <para>
 	      The rank 2 tensor <classname>Parameter</classname> classes
@@ -1059,7 +1069,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
     <refsection>
       <title>Miscellaneous Parameters</title>
       
-	  <refsection id="Class-OutputValParameter">
+	  <refsection role="OOFParameter" id="Class-OutputValParameter">
 	    <title><code>OutputValParameter(name, value=None,
 	    default=None, tip=None)</code></title>
 	    <para>
@@ -1073,7 +1083,7 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	    </para>
 	  </refsection>           <!-- OutputValParameter -->
       
-	  <refsection id="Class-CoordParameter">
+	  <refsection role="OOFParameter" id="Class-CoordParameter">
 	    <title><code>CoordParameter(name, value=None, default=None, tip=None)</code></title>
 	    <para>
 	      Despite its name, a

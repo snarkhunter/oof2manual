@@ -1410,6 +1410,31 @@ double&amp; operator[](int i);</programlisting>
 	          <parameter>index</parameter>
 	        </methodparam>
 	      </methodsynopsis>
+          <methodsynopsis>
+            <type>double&amp;</type>
+            <methodname><link linkend="Class-SymmMatrix3-call">operator()</link></methodname>
+            <methodparam>
+              <type>int</type>
+              <parameter>i</parameter>
+            </methodparam>
+            <methodparam>
+              <type>int</type>
+              <parameter>j</parameter>
+            </methodparam>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>double</type>
+            <methodname><link linkend="Class-SymmMatrix3-call">operator()</link></methodname>
+            <methodparam>
+              <type>int</type>
+              <parameter>i</parameter>
+            </methodparam>
+            <methodparam>
+              <type>int</type>
+              <parameter>j</parameter>
+            </methodparam>
+            <modifier>const</modifier>
+          </methodsynopsis>
 	      <methodsynopsis>
 	        <type>double</type>
 	        <methodname><link linkend="Class-SymmMatrix3-trace">trace</link></methodname>
@@ -1666,19 +1691,24 @@ tensor = SymmMatrix3(xy=1.23, xz=4.56) </programlisting>
       <refsection id="Class-SymmMatrix3-getitem">
         <title>Direct component access</title>
 	    <programlisting language="cpp">
-double operator[](const SymTensorIndex&amp;) const;
-double&amp; operator[](const SymTensorIndex&amp;);</programlisting>
+double operator[](const SymTensorIndex&amp; ij) const;
+double&amp; operator[](const SymTensorIndex&amp; ij);
+double operator()(int i, int j) const;
+double&amp; operator()(int i, int j); </programlisting>
           <programlisting language="python">
 def __getitem__(self, ij) </programlisting>
-	    <para>
-	      <methodname>SymmMatrix3::operator[](const
-	      SymTensorIndex&amp;)</methodname> is a shortcut for the
-	      generic function
-	      <methodname>OutputVal::operator[](FieldIndex&amp;)</methodname>.
+        <para>
+          These methods give access to the components of a
+          <classname>SymmMatrix3</classname>, specifying the index
+          either as a <xref linkend="Class-SymTensorIndex"/> or as a
+          pair of integers.
 	    </para>
         <para>
           In Python, the <varname>ij</varname> argument is a <link
           linkend="Class-SymTensorIndex"><classname>SymTensorIndex</classname></link>.
+          In C++, the argument to <methodname>operator[]</methodname>
+          can be either a <xref linkend="Class-SymTensorIndex"/> or a
+          <xref linkend="Class-FieldIndex"/>.
         </para>
       </refsection>           <!-- SymmMatrix3::getitem -->
 

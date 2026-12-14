@@ -46,52 +46,94 @@
 
        TODO: Add role to all <refentry>s.
        TODO: Change <link>s to <xref>s where possible.
+       TODO: Links to specific Fields, Fluxes, and equations aren't handled.
+
+       TODO: Merge this into oofhtml.xsl.  It's not entirely specific
+       to fonts anymore.
   -->
   
   <xsl:template match="refentry[@role='OOFClass']" mode="xref-to">
     <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="verbose" select="0"/>
+    <xsl:param name="verbose" select="1"/>
     <code class="classname"><xsl:apply-imports/></code>
   </xsl:template>
 
   <xsl:template match="refentry[@role='OOFFunction']" mode="xref-to">
     <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="verbose" select="0"/>
+    <xsl:param name="verbose" select="1"/>
     <code class="function"><xsl:apply-imports/></code>
   </xsl:template>
 
   <xsl:template match="refentry[@role='Registration']" mode="xref-to">
     <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="verbose" select="0"/>
+    <xsl:param name="verbose" select="1"/>
     <code class="classname"><xsl:apply-imports/></code>
   </xsl:template>
 
   <xsl:template match="refentry[@role='RegisteredClass']" mode="xref-to">
     <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="verbose" select="0"/>
+    <xsl:param name="verbose" select="1"/>
+    <code class="classname"><xsl:apply-imports/></code>
+  </xsl:template>
+
+  <xsl:template match="refentry[@role='Enum']" mode="xref-to">
+    <xsl:param name="referrer"/>
+    <xsl:param name="xrefstyle"/>
+    <xsl:param name="verbose" select="1"/>
     <code class="classname"><xsl:apply-imports/></code>
   </xsl:template>
 
   <xsl:template match="refentry[@role='MenuItem']" mode="xref-to">
     <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="verbose" select="0"/>
+    <xsl:param name="verbose" select="1"/>
     <b><xsl:apply-imports/></b>
   </xsl:template>
   
   <xsl:template match="refentry[@role='Menu']" mode="xref-to">
     <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
-    <xsl:param name="verbose" select="0"/>
+    <xsl:param name="verbose" select="1"/>
     <b><xsl:apply-imports/></b>
+  </xsl:template>
+
+  <!-- Parameter classes docuemnted in refParameter.xml are in
+       refsections, not refentrys.  -->
+  <xsl:template match="refsection[@role='OOFParameter']"
+                mode="xref-to">
+    <xsl:param name="referrer"/>
+    <xsl:param name="xrefstyle"/>
+    <xsl:param name="verbose" select="1"/>
+    <xsl:choose>
+      <!-- Use explicit xreflabel if one is manually set on the element -->
+      <xsl:when test="@xreflabel">
+        <code class="classname">
+          <xsl:value-of select="@xreflabel"/>
+        </code>
+      </xsl:when>
+      <!-- Otherwise, extract the part of @id after the prefix -->
+      <xsl:when test="contains(@id, 'Class-')">
+        <code class="classname">
+          <xsl:value-of select="substring-after(@id, 'Class-')"/>
+        </code>
+      </xsl:when>
+      <!-- Fallback to standard DocBook xref generation -->
+      <xsl:otherwise>
+        <xsl:apply-imports/>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
   
   <!-- xref.xreflabel is used to extract an object's xreflabel
-       attribute, if it has one.  -->
+       attribute, if it has one.  This is not specific to refentry
+       tags.
+       TOOD: If the xref-to templates above all check for the presence
+       of xreflabel, can we skip this xref.xreflabel template?
+  -->
   <xsl:template name="xref.xreflabel">
     <xsl:param name="target" select="."/>
     <xsl:choose>
@@ -105,7 +147,10 @@
         <code class="classname"><xsl:value-of select="$target/@xreflabel"/></code>      
       </xsl:when>
       <xsl:when test="$target/@role='OOFFunction'">
-        <code class="functionXX"><xsl:value-of select="$target/@xreflabel"/></code>
+        <code class="function"><xsl:value-of select="$target/@xreflabel"/></code>
+      </xsl:when>
+      <xsl:when test="$target/@role='Enum'">
+        <code class="classname"><xsl:value-of select="$target/@xreflabel"/></code>
       </xsl:when>
       <xsl:when test="$target/@role='MenuItem'">
         <b><xsl:value-of select="$target/@xreflabel"/></b>      

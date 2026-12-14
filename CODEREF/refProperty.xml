@@ -342,7 +342,7 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
         </methodsynopsis>
         <methodsynopsis>
           <methodname><link
-                          linkend="Class-Property-postprocess">post_process</link></methodname>
+                          linkend="Class-Property-post_process">post_process</link></methodname>
           <methodparam>
             <parameter>subproblem</parameter>
           </methodparam>

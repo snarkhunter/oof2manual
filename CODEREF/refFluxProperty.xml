@@ -25,7 +25,7 @@
     <title>Synopses</title>
     <refsect2>
 	  <title>C++ Synopsis</title>
-      <programlisting>
+      <programlisting language="cpp">
 #include "engine/property.h" </programlisting>
 
       <classsynopsis language="cpp">
@@ -278,7 +278,7 @@
         from C++, they use the Python C API to invoke methods in the
         Python derived class.
       </para>
-      <programlisting>
+      <programlisting language="python">
 from ooflib.SWIG.engine import pypropertywrapper </programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -571,14 +571,13 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
       </itemizedlist>
       The functions listed above all have a <xref
       linkend="Class-SmallSystem"/>* argument, which represents a
-      small part of the <link
-      linkend="Class-LinearizedSystem"><classname>LinearizedSystem</classname></link>
-      that is currently being built.
-      <classname>SmallSystem</classname> methods handle all of the
-      issues related to matrix indexing, element order, and so forth.
-      The derived <classname>FluxProperty</classname> methods (and the
-      developer) do not need to know anything about what equations are
-      being solved or how they are discretized by the finite element
+      small part of the system of linearized equations that is
+      currently being built.  <classname>SmallSystem</classname>
+      methods handle all of the issues related to matrix indexing,
+      element order, and so forth.  The derived
+      <classname>FluxProperty</classname> methods (and the developer)
+      do not need to know anything about what equations are being
+      solved or how they are discretized by the finite element
       machinery.  Details on all of the functions are provided below.
     </para>
     <para>
@@ -592,21 +591,21 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
   </refsection>               <!-- FluxProperty Overview -->
   
   <refsection>
-    <title>Constructor</title>
-    <para>
-      The C++ and Python constructors for
-      <classname>FluxProperty</classname> are the same as the <link
-      linkend="Class-Property-Constructors">base class
-      constructors</link>.
-    </para>
-  </refsection>
-
-  <refsection>
     <title>Methods</title>
 
+    <refsection>
+      <title>Constructor</title>
+      <para>
+        The C++ and Python constructors for
+        <classname>FluxProperty</classname> are the same as the <link
+        linkend="Class-Property-Constructors">base class
+        constructors</link>.
+      </para>
+    </refsection>
+
     <refsection id="Class-FluxProperty-begin_point">
-	  <title><code>void* begin_point(...) const</code></title>
-      <programlisting>
+      <title>Begin Point</title>
+      <programlisting language="cpp">
 void* begin_point(const <xref linkend="Class-FEMesh"/>* mesh,
                   const <xref linkend="Class-Element"/>* element,
                   const <xref linkend="Class-Flux"/>* flux,
@@ -717,8 +716,8 @@ void* begin_point(const <xref linkend="Class-FEMesh"/>* mesh,
     </refsection>               <!-- begin_point -->
   
     <refsection id="Class-FluxProperty-end_point">
-	  <title><code>void end_point(...) const</code></title>
-      <programlisting>
+	  <title>End Point</title>
+      <programlisting language="cpp">
 void end_point(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
                const <link linkend="Class-Element">Element</link>* element,
                const <link linkend="Class-Flux">Flux</link>* flux,
@@ -727,20 +726,20 @@ void end_point(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
                void* data) const </programlisting>
 	  <para>
 	    <function>end_point()</function> is just like <link
-	    linkend="Class-Property-end_point"><function>begin_point()</function></link>,
+	    linkend="Class-FluxProperty-end_point"><function>begin_point()</function></link>,
 	    except that it's called <emphasis>after</emphasis> &oof2; is
 	    done computing the contribution at a point.  The
 	    <function>end_point()</function> method can be used to clean
 	    up any temporary objects allocated by <link
-	    linkend="Class-Property-end_point"><methodname>begin_point</methodname></link>.
+	    linkend="Class-FluxProperty-end_point"><methodname>begin_point</methodname></link>.
 	  </para>
       <para>
         The arguments for <function>end_point()</function> are the same
         as the arguments for <methodname><link
-        linkend="Class-Property-end_point">begin_point()</link></methodname>,
+        linkend="Class-FluxProperty-end_point">begin_point()</link></methodname>,
         with the addition of a <code>void*</code> which points to the
         data returned by <link
-	    linkend="Class-Property-end_point"><methodname>begin_point</methodname></link>.
+	    linkend="Class-FluxProperty-end_point"><methodname>begin_point</methodname></link>.
       </para>
       <para>
         The default implementation of <function>end_point()</function>
@@ -749,8 +748,8 @@ void end_point(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
     </refsection>               <!-- end_point -->
     
     <refsection id="Class-FluxProperty-flux_matrix">
-	  <title><code>void flux_matrix(...) const</code></title>
-      <programlisting>
+	  <title>Flux Matrix</title>
+      <programlisting language="cpp">
 void flux_matrix(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
                  const <link linkend="Class-Element">Element</link>* element,
                  const <link
@@ -1262,7 +1261,9 @@ void flux_matrix(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
           in the &oof2; source code:
 	    </para>
 
-        <programlisting>
+     
+
+        <programlisting language="cpp">
 void HeatConductivity::flux_matrix(const FEMesh  *mesh,
                                    const Element *el,
                                    const ElementFuncNodeIterator &amp;nu,
@@ -1396,7 +1397,7 @@ void HeatConductivity::flux_matrix(const FEMesh  *mesh,
               Here the <classname>IndexP</classname>,
               <varname>i</varname>, is implicitly converted to an
               integer when passed to <link
-              linkend="Class-SymmMatrix3-call"><code>SymmMatrix3::operator(int, int)</code></link>.
+              linkend="Class-SymmMatrix3-getitem"><code>SymmMatrix3::operator(int, int)</code></link>.
             </para>
           </callout>
           <callout arearefs="flux_matrix-K">
@@ -1433,11 +1434,11 @@ void HeatConductivity::flux_matrix(const FEMesh  *mesh,
         </calloutlist>
       </refsection>             <!--flux_matrix example-->
     </refsection>               <!-- flux_matrix -->
-
+    
 
     <refsection id="Class-FluxProperty-flux_offset">
-	    <title><code>void flux_offset(...) const</code></title>
-        <programlisting>
+	  <title>Flux Offset</title>
+      <programlisting language="cpp">
 void flux_offset(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
                  const <link linkend="Class-Element">Element</link>* element,
                  const <link linkend="Class-Flux">Flux</link>* flux,
@@ -1445,178 +1446,177 @@ void flux_offset(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
                  double time,
                  void* data,
                  <link linkend="Class-SmallSystem">SmallSystem</link> *linysys) const </programlisting>
-	    <para>
-          <methodname>FluxProperty::flux_offset()</methodname>
-          computes the &sigma0; term in Eqn. <xref linkend="Eqn-flux1"/>.
-          It is the value of the linearized &flux; when the &fields;
-          are zero.  It is similar in purpose to <link
-          linkend="Class-Property-flux_matrix"><methodname>FluxProperty::flux_matrix()</methodname></link>,
-          but generally simpler to implement.
-        </para>
-        <para>
-          Because &sigma0; is not proportional to a &field; or its
-          gradient, <function>flux_offset()</function> does not have
-          to worry about expansions and shape functions.  It just
-          computes the value of &sigma0; and stores it in the given
-          <link
-              linkend="Class-SmallSystem"><classname>SmallSystem</classname></link>.<footnote><para>
-            The values of the flux offset are stored in the <link
-            linkend="Class-SmallSystem"><classname>SmallSystem</classname></link>
-            as a vector, for all types of &Flux;.  This would be completely
-            invisible to the user, if the name of the
-            <classname>SmallSystem</classname> method for accessing
-            the offset weren't <function>offsetVector()</function>.
-          </para></footnote>
-        </para>
-        <para>
-          As an example, consider <link
-          linkend="PropertyType-ThermalExpansion">thermal
-          expansion</link>. The flux (stress) is
+	  <para>
+        <methodname>FluxProperty::flux_offset()</methodname> computes
+        the &sigma0; term in Eqn. <xref linkend="Eqn-flux1"/>.  It is
+        the value of the linearized &flux; when the &fields; are zero.
+        It is similar in purpose to <link
+        linkend="Class-FluxProperty-flux_matrix"><methodname>FluxProperty::flux_matrix()</methodname></link>,
+        but generally simpler to implement.
+      </para>
+      <para>
+        Because &sigma0; is not proportional to a &field; or its
+        gradient, <function>flux_offset()</function> does not have to
+        worry about expansions and shape functions.  It just computes
+        the value of &sigma0; and stores it in the given <link
+        linkend="Class-SmallSystem"><classname>SmallSystem</classname></link>.<footnote><para>
+        The values of the flux offset are stored in the <link
+        linkend="Class-SmallSystem"><classname>SmallSystem</classname></link>
+        as a vector, for all types of &Flux;.  This would be
+        completely invisible to the user, if the name of the
+        <classname>SmallSystem</classname> method for accessing the
+        offset weren't <function>offsetVector()</function>.
+        </para></footnote>
+      </para>
+      <para>
+        As an example, consider <link
+        linkend="PropertyType-ThermalExpansion">thermal
+        expansion</link>. The flux (stress) is
 
-          <equation id="Eqn-thermal-stress">
-            <alt role="tex">
-              \[
-              \sigma_{ij} =
-              C_{ijkl}\left(\epsilon_{kl} - \alpha_{kl}(T-T_0)\right).
-              \]
+        <equation id="Eqn-thermal-stress">
+          <alt role="tex">
+            \[
+            \sigma_{ij} =
+            C_{ijkl}\left(\epsilon_{kl} - \alpha_{kl}(T-T_0)\right).
+            \]
             </alt>
-          </equation>
+        </equation>
 
-          <inlineequation>
-            <alt role="tex">
-              \(\alpha_{kl}\)
-            </alt>
-          </inlineequation>
-
-          is the thermal expansion coefficient and
+        <inlineequation>
+          <alt role="tex">
+            \(\alpha_{kl}\)
+          </alt>
+        </inlineequation>
+        
+        is the thermal expansion coefficient and
             
-          <inlineequation>
-            <alt role="tex">
-              \(T_0\)
-            </alt>
-          </inlineequation>
-          is the temperature at which the thermal stress vanishes.
+        <inlineequation>
+          <alt role="tex">
+            \(T_0\)
+          </alt>
+        </inlineequation>
+        is the temperature at which the thermal stress vanishes.
+        
+        The
 
-          The
+        <inlineequation>
+          <alt role="tex">
+            \(
+            C_{ijkl}\left(\epsilon_{kl}-\alpha_{kl}\,T\right)
+            \)
+          </alt>
+        </inlineequation>
 
-          <inlineequation>
-            <alt role="tex">
-              \(
-              C_{ijkl}\left(\epsilon_{kl}-\alpha_{kl}\,T\right)
-              \)
-            </alt>
-          </inlineequation>
+        term in <xref linkend="Eqn-thermal-stress"/> is handled by
+        <methodname>ThermalExpansion::flux_matrix()</methodname>
+        because of its field dependencies, but
 
-          term in <xref linkend="Eqn-thermal-stress"/> is handled by
-          <methodname>ThermalExpansion::flux_matrix()</methodname>
-          because of its field dependencies, but
-
-          <inlineequation>
-            <alt role="tex">
-              \(C_{ijkl}\alpha_{kl}\,T_0\)
-            </alt>
-          </inlineequation>
+        <inlineequation>
+          <alt role="tex">
+            \(C_{ijkl}\alpha_{kl}\,T_0\)
+          </alt>
+        </inlineequation>
           
-          makes a field <emphasis>independent</emphasis> contribution
-          to the flux, and needs to be handled by
-          <function>flux_offset()</function>.
-        </para>
+        makes a field <emphasis>independent</emphasis> contribution to
+        the flux, and needs to be handled by
+        <function>flux_offset()</function>.
+      </para>
+      <para>
+        The arguments to
+        <methodname>FluxProperty::flux_offset()</methodname> are:
+        <variablelist>
+          <varlistentry>
+            <term><code>const <link linkend="Class-FEMesh">FEMesh</link>* mesh</code></term>
+            <listitem>
+              <para>
+		        The finite element mesh that's being solved.
+		        <function>flux_offset()</function> probably doesn't
+		        have to use the <varname>mesh</varname> object
+		        directly, but it does have to pass it through to
+		        other functions.
+              </para>
+            </listitem>
+          </varlistentry>
+	      <varlistentry>
+	        <term><code>const <link linkend="Class-Element">Element</link>* element</code></term>
+	        <listitem>
+		      <para>
+		        The finite <link
+		        linkend="Class-Element">element</link> under
+		        consideration.  This shouldn't be explicitly needed
+		        except in cases in which the material parameters
+		        depend on physical space coordinates or in which
+		        history-dependent fields are stored in the element.
+		      </para>
+	        </listitem>
+	      </varlistentry>
+	      <varlistentry>
+	        <term><code>const <link linkend="Class-Flux">Flux</link>*
+	        flux</code></term>
+	        <listitem>
+		      <para>
+		        The &flux; &sigma;.  Properties that contribute to
+		        more than one &flux; need to check this variable to
+		        know which flux they're computing now.
+		      </para>
+	        </listitem>
+	      </varlistentry>
+	      <varlistentry>
+	        <term><code>const <link
+	        linkend="Class-MasterCoord">MasterPosition</link>&amp; position</code></term>
+	        <listitem>
+		      <para>
+		        The flux offset is evaluated at a physical
+		        coordinate &boldx; (often a Gauss integration point,
+		        but not always).  <varname>position</varname> is the
+		        point in the <link
+		        linkend="Class-Element"><classname>Element</classname></link>'s
+		        <link linkend="Class-MasterPosition">master
+		        coordinate space</link>.
+              </para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><code>double time</code></term>
+            <listitem>
+              <para>
+                The time at which the flux offset is being evaluated.
+              </para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><code>void* data</code></term>
+            <listitem>
+              <para>
+                The data object, if any, returned by <link linkend="Class-FluxProperty-begin_point"><function>begin_point()</function></link>.
+              </para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term>
+              <code><link linkend="Class-SmallSystem">SmallSystem</link>*
+              linsys</code>
+            </term>
+            <listitem>
+              <para>
+                The <classname>SmallSystem</classname> class stores
+                the portion of the finite element matrices and
+                vectors that are currently being computed.  The
+                results of the <function>flux_offset()</function>
+                calculation are stored here.
+              </para>
+            </listitem>
+          </varlistentry>
+        </variablelist>       <!-- flux_offset arguments -->
+      </para>
+      <refsection id="example-flux_offset">
+        <title>Example of <function>flux_offset</function></title>
         <para>
-          The arguments to
-          <methodname>FluxProperty::flux_offset()</methodname> are:
-          <variablelist>
-            <varlistentry>
-              <term><code>const <link linkend="Class-FEMesh">FEMesh</link>* mesh</code></term>
-              <listitem>
-                <para>
-		          The finite element mesh that's being solved.
-		          <function>flux_offset()</function> probably doesn't
-		          have to use the <varname>mesh</varname> object
-		          directly, but it does have to pass it through to
-		          other functions.
-                </para>
-              </listitem>
-            </varlistentry>
-	        <varlistentry>
-	          <term><code>const <link linkend="Class-Element">Element</link>* element</code></term>
-	          <listitem>
-		        <para>
-		          The finite <link
-		          linkend="Class-Element">element</link> under
-		          consideration.  This shouldn't be explicitly needed
-		          except in cases in which the material parameters
-		          depend on physical space coordinates or in which
-		          history-dependent fields are stored in the element.
-		        </para>
-	          </listitem>
-	        </varlistentry>
-	        <varlistentry>
-	          <term><code>const <link linkend="Class-Flux">Flux</link>*
-	          flux</code></term>
-	          <listitem>
-		        <para>
-		          The &flux; &sigma;.  Properties that contribute to
-		          more than one &flux; need to check this variable to
-		          know which flux they're computing now.
-		        </para>
-	          </listitem>
-	        </varlistentry>
-	        <varlistentry>
-	          <term><code>const <link
-	          linkend="Class-MasterCoord">MasterPosition</link>&amp; position</code></term>
-	          <listitem>
-		        <para>
-		          The flux offset is evaluated at a physical
-		          coordinate &boldx; (often a Gauss integration point,
-		          but not always).  <varname>position</varname> is the
-		          point in the <link
-		          linkend="Class-Element"><classname>Element</classname></link>'s
-		          <link linkend="Class-MasterPosition">master
-		          coordinate space</link>.
-                </para>
-              </listitem>
-            </varlistentry>
-            <varlistentry>
-              <term><code>double time</code></term>
-              <listitem>
-                <para>
-                  The time at which the flux offset is being evaluated.
-                </para>
-              </listitem>
-            </varlistentry>
-            <varlistentry>
-              <term><code>void* data</code></term>
-              <listitem>
-                <para>
-                  The data object, if any, returned by <link linkend="Class-FluxProperty-begin_point"><function>begin_point()</function></link>.
-                </para>
-              </listitem>
-            </varlistentry>
-            <varlistentry>
-              <term>
-                <code><link linkend="Class-SmallSystem">SmallSystem</link>*
-                linsys</code>
-              </term>
-              <listitem>
-                <para>
-                  The <classname>SmallSystem</classname> class stores
-                  the portion of the finite element matrices and
-                  vectors that are currently being computed.  The
-                  results of the <function>flux_offset()</function>
-                  calculation are stored here.
-                </para>
-              </listitem>
-            </varlistentry>
-          </variablelist>       <!-- flux_offset arguments -->
+          Here is the <function>flux_offset</function> routine for
+          the <classname>ThermalExpansion</classname> class, from
+          <filename>SRC/engine/properties/thermalexpansion/thermalexpansion.C</filename>:
         </para>
-        <refsection id="example-flux_offset">
-          <title>Example of <function>flux_offset</function></title>
-          <para>
-            Here is the <function>flux_offset</function> routine for
-            the <classname>ThermalExpansion</classname> class, from
-            <filename>SRC/engine/properties/thermalexpansion/thermalexpansion.C</filename>:
-          </para>
-          <programlisting>
+        <programlisting language="cpp">
 void ThermalExpansion::flux_offset(const FEMesh* mesh,
                    const Element* element,
                    const Flux* flux,
@@ -1634,85 +1634,83 @@ void ThermalExpansion::flux_offset(const FEMesh* mesh,
   SymmMatrix3 expten = expansiontensor(mesh, element, x); <co id="flux_offset-alpha"/>
   linsys->offsetVector() += modulus*expten*T0; <co id="flux_offset-eqn"/>
 } </programlisting>
-          <calloutlist>
-            <callout arearefs="flux_offset-data">
-              <para>
-                This is the object returned by <link
-                linkend="Class-FluxProperty-begin_point"><function>begin_point()</function></link>.
-              </para>
-            </callout>
-            <callout arearefs="flux_offset-fluxcheck">
-              <para>
-                This is optional here, to check that we got the &Flux;
-                we were expecting.  If a
-                <classname>FluxProperty</classname> contributes to
-                more than one &Flux;, then a statement like this can
-                be used to determine which one is being computed.  The
-                variable <varname>stress_flux</varname> was set by the
-                <classname>ThermalExpansion</classname> constructor by
-                calling <code><link
-                linkend="Function-getFlux">Flux::get_Flux</link>("Stress")</code>
-                and dynamically casting the result to a <code><link
-                linkend="Class-SymmetricTensorFlux">SymmetricTensorFlux</link>*</code>.
-              </para>
-            </callout>
-            <callout arearefs="flux_offset-modulus">
-              <para>
-                This extracts the elastic modulus from the <link
-                linkend="Class-Material"><classname>Material</classname>'s</link>
-                <literal>Elasticity</literal>
-                <classname>Property</classname>.
-                <varname>elasticity</varname> is a variable set in
-                <link
-                linkend="Class-Property-cross_reference"><methodname>ThermalExpansion::cross_reference()</methodname></link>
-                by calling <code><link
-                linkend="Class-Material-fetchProperty">Material::fetchProperty</link>("Elasticity")</code>.
-              </para>
-            </callout>
-            <callout arearefs="flux_offset-alpha">
-              <para>
-                This is <inlineequation><alt
-                role="tex">\(\alpha_{kl}\)</alt></inlineequation> in
-                <xref linkend="Eqn-thermal-stress"/>.
-                <function>expansiontensor()</function> is a virtual
-                function in the
-                <classname>ThermalExpansion</classname> class.  The
-                various isotropic and anisotropic subclasses define
-                <function>expansiontensor()</function> in different
-                ways.
-              </para>
-            </callout>
-            <callout arearefs="flux_offset-eqn">
-              <para>
-                <link
-                linkend="Class-SmallSystem-offsetVector"><function>SmallSystem::offsetVector()</function></link>
-                returns a reference to flux offset
-                vector &sigma0;.  This line increments it according to
-                <xref linkend="Eqn-thermal-stress"/>.  It is important
-                to <emphasis>increment</emphasis> it instead of
-                setting it, because some other &Property; may already
-                have made a contribution to the same vector.
-              </para>
-              <para>
-                &sigma0; is stored as a vector even though the Stress
-                is a tensor.  It's treated as a list of values in an
-                order determined by the <link
-                linkend="Class-FieldIndex-integer"><function>integer()</function></link>
-                method of the <link
-                linkend="Class-SymTensorIndex"><classname>SymTensorIndex</classname></link>
-                class.
-              </para>
-              
-            </callout>
-          </calloutlist>
-
-          <para>
-            The example above uses C++ vectors and tensors.  An
-            equivalent way of writing it explicitly loops over their
-            components:
-          </para>
+        <calloutlist>
+          <callout arearefs="flux_offset-data">
+            <para>
+              This is the object returned by <link
+              linkend="Class-FluxProperty-begin_point"><function>begin_point()</function></link>.
+            </para>
+          </callout>
+          <callout arearefs="flux_offset-fluxcheck">
+            <para>
+              This is optional here, to check that we got the &Flux;
+              we were expecting.  If a
+              <classname>FluxProperty</classname> contributes to more
+              than one &Flux;, then a statement like this can be used
+              to determine which one is being computed.  The variable
+              <varname>stress_flux</varname> was set by the
+              <classname>ThermalExpansion</classname> constructor by
+              calling <code><link
+              linkend="Function-getFlux">Flux::get_Flux</link>("Stress")</code>
+              and dynamically casting the result to a <code><link
+              linkend="Class-SymmetricTensorFlux">SymmetricTensorFlux</link>*</code>.
+            </para>
+          </callout>
+          <callout arearefs="flux_offset-modulus">
+            <para>
+              This extracts the elastic modulus from the <link
+              linkend="Class-Material"><classname>Material</classname>'s</link>
+              <literal>Elasticity</literal>
+              <classname>Property</classname>.
+              <varname>elasticity</varname> is a variable set in <link
+              linkend="Class-Property-cross_reference"><methodname>ThermalExpansion::cross_reference()</methodname></link>
+              by calling <code><link
+              linkend="Class-Material-fetchProperty">Material::fetchProperty</link>("Elasticity")</code>.
+            </para>
+          </callout>
+          <callout arearefs="flux_offset-alpha">
+            <para>
+              This is <inlineequation><alt
+              role="tex">\(\alpha_{kl}\)</alt></inlineequation> in
+              <xref linkend="Eqn-thermal-stress"/>.
+              <function>expansiontensor()</function> is a virtual
+              function in the <classname>ThermalExpansion</classname>
+              class.  The various isotropic and anisotropic subclasses
+              define <function>expansiontensor()</function> in
+              different ways.
+            </para>
+          </callout>
+          <callout arearefs="flux_offset-eqn">
+            <para>
+              <link
+              linkend="Class-SmallSystem-offsetVector"><function>SmallSystem::offsetVector()</function></link>
+              returns a reference to flux offset vector &sigma0;.
+              This line increments it according to <xref
+              linkend="Eqn-thermal-stress"/>.  It is important to
+              <emphasis>increment</emphasis> it instead of setting it,
+              because some other &Property; may already have made a
+              contribution to the same vector.
+            </para>
+            <para>
+              &sigma0; is stored as a vector even though the Stress is
+              a tensor.  It's treated as a list of values in an order
+              determined by the <link
+              linkend="Class-FieldIndex-integer"><function>integer()</function></link>
+              method of the <link
+              linkend="Class-SymTensorIndex"><classname>SymTensorIndex</classname></link>
+              class.
+            </para>
+            
+          </callout>
+        </calloutlist>
+        
+        <para>
+          The example above uses C++ vectors and tensors.  An
+          equivalent way of writing it explicitly loops over their
+          components:
+        </para>
           
-          <programlisting>
+        <programlisting language="cpp">
 void ThermalExpansion::flux_offset(const FEMesh* mesh,
                    const Element* element,
                    const Flux* flux,
@@ -1739,32 +1737,32 @@ void ThermalExpansion::flux_offset(const FEMesh* mesh,
     }
   }
 } </programlisting>
-          <calloutlist>
-            <callout arearefs="flux_offset-loop">
-              <para>
-                This loop is over all components of the stress, even
-                if the problem is being solved in plane stress.  The
-                out-of-plane components are used in the constraint
-                equations.  Looping over components is discussed in
-                <xref linkend="Section-Coding-Indices"/>.
+        <calloutlist>
+          <callout arearefs="flux_offset-loop">
+            <para>
+              This loop is over all components of the stress, even if
+              the problem is being solved in plane stress.  The
+              out-of-plane components are used in the constraint
+              equations.  Looping over components is discussed in
+              <xref linkend="Section-Coding-Indices"/>.
             </para>
-            </callout>
-            <callout arearefs="flux_offset-reference">
-              <para>
-                <varname>offset_el</varname> is a reference to the
-                <varname>ij</varname> component of &sigma0; in the
-                <link
-                linkend="Class-SmallSystem"><classname>SmallSystem</classname></link>
-                object.  This value will be incorporated into the
-                global vectors constructed by
-                <classname>SmallSystem</classname>.
-              </para>
-            </callout>
-            <callout arearefs="flux_offset-loop2">
-              <para>
-                This loops over all components of the stress.  The
-                line could have been written
-              <programlisting>
+          </callout>
+          <callout arearefs="flux_offset-reference">
+            <para>
+              <varname>offset_el</varname> is a reference to the
+              <varname>ij</varname> component of &sigma0; in the
+              <link
+                  linkend="Class-SmallSystem"><classname>SmallSystem</classname></link>
+              object.  This value will be incorporated into the
+              global vectors constructed by
+              <classname>SmallSystem</classname>.
+            </para>
+          </callout>
+          <callout arearefs="flux_offset-loop2">
+            <para>
+              This loops over all components of the stress.  The
+              line could have been written
+              <programlisting language="cpp">
 for(IndexP kl : *flux->components(ALL_INDICES)) { ... } </programlisting>
                 but the generic <link
                 linkend="Class-IndexP"><classname>IndexP</classname></link>
@@ -1774,7 +1772,7 @@ for(IndexP kl : *flux->components(ALL_INDICES)) { ... } </programlisting>
                 linkend="Class-SymTensorIndex-diagonal"><methodname>SymTensorIndex::diagonal()</methodname></link>
                 on the next line.<footnote><para>
                 It would look like
-                <programlisting>
+                <programlisting language="cpp">
 for(IndexP kl : *flux->components(ALL_INDICES)) {
   const SymTensorIndex* kayell = dynamic_cast&lt;const SymTensorIndex*&gt;(kl.fieldindex());
   if(kayell->diagonal()) {
@@ -1788,26 +1786,26 @@ for(IndexP kl : *flux->components(ALL_INDICES)) {
               linkend="Class-SymTensorIJComponents"><varname>symTensorIJComponents</varname></link>
               (note the lower-case <quote>s</quote>!) avoids this
               complication.
-              </para>
-            </callout>
-            <callout arearefs="flux_offset-diagonal">
-              <para>
-                The loop over the components of the symmetric tensor
-                flux hits each independent component once, but when
-                multiplying tensors, the off-diagonal components occur
-                twice, leading to a factor of two in the off-diagonal
-                terms.  This complication can be avoided by using the
-                tensor multiplication operators directly, as in the
-                simpler example above.
-              </para>
-            </callout>
-          </calloutlist>
-        </refsection>           <!-- example flux_offset -->
-      </refsection>             <!-- flux_offset-->
-
-      <refsection id="Class-FluxProperty-flux_value">
-        <title> <code>void flux_value(...) const</code> </title>
-        <programlisting>
+            </para>
+          </callout>
+          <callout arearefs="flux_offset-diagonal">
+            <para>
+              The loop over the components of the symmetric tensor
+              flux hits each independent component once, but when
+              multiplying tensors, the off-diagonal components occur
+              twice, leading to a factor of two in the off-diagonal
+              terms.  This complication can be avoided by using the
+              tensor multiplication operators directly, as in the
+              simpler example above.
+            </para>
+          </callout>
+        </calloutlist>
+      </refsection>           <!-- example flux_offset -->
+    </refsection>             <!-- flux_offset-->
+    
+    <refsection id="Class-FluxProperty-flux_value">
+      <title>Flux Value</title>
+      <programlisting language="cpp">
 void flux_value(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
                 const <link linkend="Class-Element">Element</link>* element,
                 const <link linkend="Class-Flux">Flux</link>* flux,
@@ -1815,124 +1813,124 @@ void flux_value(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
                 double time,
                 void* data,
                 <link linkend="Class-SmallSystem">SmallSystem</link> *linysys) const </programlisting>
+      <para>
+        <function>flux_value()</function> computes the value of a
+        given &flux;, at a given point in an &elem;, as in Eqn. <xref
+        linkend="Eqn-flux1"/>.  It is used when solving nonlinear
+        equations and when computing flux-dependent <link
+        linkend="Section-Output"><classname>Outputs</classname></link>.
+      </para>
+      <para>
+        The default base class version of
+        <function>flux_value()</function> uses <link
+        linkend="Class-FluxProperty-flux_matrix"><function>flux_property()</function></link>,
+        <link
+        linkend="Class-FluxProperty-flux_offset"><function>flux_offset()</function></link>,
+        and the &field; values to evaluate Eqn. <xref
+        linkend="Eqn-flux1"/>.  A subclass of
+        <classname>FluxProperty</classname> should redefine
+        <function>flux_value()</function> if for some reason it is
+        faster or more accurate to compute the &flux; directly than it
+        is to use Eqn. <xref linkend="Eqn-flux1"/>.  If the &flux; is
+        a nonlinear function of the &fields;, it should always define
+        <function>flux_value()</function>.
+      </para>
+      <para>
+        The arguments to <function>flux_value()</function> are:
+        <variablelist>
+          <varlistentry>
+            <term><code>const <link
+            linkend="Class-FEMesh">FEMesh</link>* mesh</code></term>
+            <listitem>
+              <para>
+                The <link
+                linkend="Class-FEMesh"><classname>FEMesh</classname></link>
+                currently being solved or evaluated.
+              </para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><code>const <link
+            linkend="Class-Element">Element</link>* element</code></term>
+            <listitem>
+              <para>
+                The <link
+                linkend="Class-Element"><classname>Element</classname></link>
+                containing the current point.
+              </para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><code>const <link linkend="Class-Flux">Flux</link>*
+            flux</code></term>
+            <listitem>
+              <para>
+                The &flux; that is being computed.
+              </para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><code>const <link
+            linkend="Class-MasterPosition">MasterPosition</link>&amp;
+            position</code></term>
+            <listitem>
+              <para>
+                The position within the <link
+                linkend="Class-Element"><classname>Element</classname></link>
+                where the &Property; is being evaluated.  The position
+                is given in <link
+                linkend="Class-MasterPosition">master
+                coordinates</link>, which can be converted to physical
+                coordinates by <link
+                linkend="Class-Element-from_master"><function>Element::from_master()</function></link>
+                if necessary.
+              </para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><code>double time</code></term>
+            <listitem>
+              <para>
+                The time at which the &flux; is being computed.
+              </para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><code>void* data</code></term>
+            <listitem>
+              <para>
+                The data object, if any, returned by <link linkend="Class-FluxProperty-begin_point"><function>begin_point()</function></link>.
+              </para>
+            </listitem>
+          </varlistentry>
+          <varlistentry>
+            <term>
+              <code><link linkend="Class-SmallSystem">SmallSystem</link>*
+              linsys</code>
+            </term>
+            <listitem>
+              <para>
+                The <classname>SmallSystem</classname> class stores
+                the portion of the finite element matrices and vectors
+                that are currently being computed.  The results of the
+                <function>flux_value()</function> calculation are
+                stored here.
+              </para>
+            </listitem>
+          </varlistentry>
+        </variablelist>
+      </para>
+      <refsection id="example-flux_value">
+        <title>Example of <function>flux_value()</function></title>
         <para>
-          <function>flux_value()</function> computes the value of a
-          given &flux;, at a given point in an &elem;, as in
-          Eqn. <xref linkend="Eqn-flux1"/>.  It is used when solving
-          nonlinear equations and when computing flux-dependent <link
-          linkend="Section-Output"><classname>Outputs</classname></link>.
+          Here is the <function>flux_value()</function> routine for
+          the thermal conductivity property, from
+          <filename>SRC/engine/properties/heatconductivity/heatconductivity.C</filename>
+          in the &oof2; source code.  (Note that it could have been
+          omitted, since in this case the heat flux can be computed
+          from <function>flux_matrix</function> alone.)
         </para>
-        <para>
-          The default base class version of
-          <function>flux_value()</function> uses <link
-          linkend="Class-FluxProperty-flux_matrix"><function>flux_property()</function></link>,
-          <link
-          linkend="Class-FluxProperty-flux_offset"><function>flux_offset()</function></link>,
-          and the &field; values to evaluate Eqn. <xref
-          linkend="Eqn-flux1"/>.  A subclass of
-          <classname>FluxProperty</classname> should redefine
-          <function>flux_value()</function> if for some reason it is
-          faster or more accurate to compute the &flux; directly than
-          it is to use Eqn. <xref linkend="Eqn-flux1"/>.  If the
-          &flux; is a nonlinear function of the &fields;, it should
-          always define <function>flux_value()</function>.
-        </para>
-        <para>
-          The arguments to <function>flux_value()</function> are:
-          <variablelist>
-            <varlistentry>
-              <term><code>const <link
-              linkend="Class-FEMesh">FEMesh</link>* mesh</code></term>
-              <listitem>
-                <para>
-                  The <link
-                  linkend="Class-FEMesh"><classname>FEMesh</classname></link>
-                  currently being solved or evaluated.
-                </para>
-              </listitem>
-            </varlistentry>
-            <varlistentry>
-              <term><code>const <link
-              linkend="Class-Element">Element</link>* element</code></term>
-              <listitem>
-                <para>
-                  The <link
-                  linkend="Class-Element"><classname>Element</classname></link>
-                  containing the current point.
-                </para>
-              </listitem>
-            </varlistentry>
-            <varlistentry>
-              <term><code>const <link linkend="Class-Flux">Flux</link>*
-              flux</code></term>
-              <listitem>
-                <para>
-                  The &flux; that is being computed.
-                </para>
-              </listitem>
-            </varlistentry>
-            <varlistentry>
-              <term><code>const <link
-              linkend="Class-MasterPosition">MasterPosition</link>&amp;
-              position</code></term>
-              <listitem>
-                <para>
-                  The position within the <link
-                  linkend="Class-Element"><classname>Element</classname></link>
-                  where the &Property; is being evaluated.  The
-                  position is given in <link
-                  linkend="Class-MasterPosition">master
-                  coordinates</link>, which can be converted to
-                  physical coordinates by <link
-                  linkend="Class-Element-from_master"><function>Element::from_master()</function></link>
-                  if necessary.
-                </para>
-              </listitem>
-            </varlistentry>
-            <varlistentry>
-              <term><code>double time</code></term>
-              <listitem>
-                <para>
-                  The time at which the &flux; is being computed.
-                </para>
-              </listitem>
-            </varlistentry>
-            <varlistentry>
-              <term><code>void* data</code></term>
-              <listitem>
-                <para>
-                  The data object, if any, returned by <link linkend="Class-FluxProperty-begin_point"><function>begin_point()</function></link>.
-                </para>
-              </listitem>
-            </varlistentry>
-            <varlistentry>
-              <term>
-                <code><link linkend="Class-SmallSystem">SmallSystem</link>*
-                linsys</code>
-              </term>
-              <listitem>
-                <para>
-                  The <classname>SmallSystem</classname> class stores
-                  the portion of the finite element matrices and
-                  vectors that are currently being computed.  The
-                  results of the <function>flux_value()</function>
-                  calculation are stored here.
-                </para>
-              </listitem>
-            </varlistentry>
-          </variablelist>
-        </para>
-        <refsection id="example-flux_value">
-          <title>Example of <function>flux_value()</function></title>
-          <para>
-            Here is the <function>flux_value()</function> routine for
-            the thermal conductivity property, from
-            <filename>SRC/engine/properties/heatconductivity/heatconductivity.C</filename>
-            in the &oof2; source code.  (Note that it could have been
-            omitted, since in this case the heat flux can be computed
-            from <function>flux_matrix</function> alone.)
-          </para>
-          <programlisting>
+        <programlisting language="cpp">
 void HeatConductivity::flux_value(
             const FEMesh *mesh,
             const Element *element,
@@ -1947,47 +1945,47 @@ void HeatConductivity::flux_value(
   const SymmMatrix3 cond(conductivitytensor(mesh, element, pt)); <co id="flux_value-modulus"/>
   linsys->fluxVector() -= cond*fieldGradient; <co id="flux_value-result"/>
 }
-            </programlisting>
-            <calloutlist>
-              <callout arearefs="flux_value-gradient">
-                <para>
-                  <varname>temperature</varname> is a <link linkend="Class-ScalarField"><classname>ScalarField</classname>*</link>; stored
-                  in the <classname>HeatConductivity</classname>
-                  class.  It was initialized by calling
-                  Field::getField() in the
-                  <classname>HeatConductivity</classname> constructor. <link
-                  linkend="Class-Field-gradient"><function>Field::gradient()</function></link>
-                  returns an object containing all the components of a &Field;.
-                </para>
-              </callout>
-              <callout arearefs="flux_value-modulus">
-                <para>
-                  <function>conductivitytensor()</function> is a
-                  virtual function.  The various isotropic and
-                  anisotropic subclasses of
-                  <classname>HeatConductivity</classname> define it
-                  differently.
-                </para>
-              </callout>
-              <callout arearefs="flux_value-result">
-                <para>
-                  <function><link linkend="Class-SmallSystem-fluxValue">SmallSystem::fluxVector()</link></function>
-                  returns a reference to the &Flux; components stored
-                  in the <link
-                  linkend="Class-SmallSystem"><classname>SmallSystem</classname></link>.
-                  Like the offset described in <link
-                  linkend="Class-FluxProperty-flux_offset"><function>flux_offset()</function></link>,
-                  it's always stored as a vector, independent of the
-                  type of the &Flux;.  
-                </para>
-              </callout>
-            </calloutlist>
-          </refsection>           <!-- example flux_value -->
-      </refsection>             <!-- flux_value -->
+        </programlisting>
+        <calloutlist>
+          <callout arearefs="flux_value-gradient">
+            <para>
+              <varname>temperature</varname> is a <link linkend="Class-ScalarField"><classname>ScalarField</classname>*</link>; stored
+              in the <classname>HeatConductivity</classname>
+              class.  It was initialized by calling
+              Field::getField() in the
+              <classname>HeatConductivity</classname> constructor. <link
+              linkend="Class-Field-gradient"><function>Field::gradient()</function></link>
+              returns an object containing all the components of a &Field;.
+            </para>
+          </callout>
+          <callout arearefs="flux_value-modulus">
+            <para>
+              <function>conductivitytensor()</function> is a
+              virtual function.  The various isotropic and
+              anisotropic subclasses of
+              <classname>HeatConductivity</classname> define it
+              differently.
+            </para>
+          </callout>
+          <callout arearefs="flux_value-result">
+            <para>
+              <function><link linkend="Class-SmallSystem-fluxVector">SmallSystem::fluxVector()</link></function>
+              returns a reference to the &Flux; components stored
+              in the <link
+              linkend="Class-SmallSystem"><classname>SmallSystem</classname></link>.
+              Like the offset described in <link
+              linkend="Class-FluxProperty-flux_offset"><function>flux_offset()</function></link>,
+              it's always stored as a vector, independent of the
+              type of the &Flux;.  
+            </para>
+          </callout>
+        </calloutlist>
+      </refsection>           <!-- example flux_value -->
+    </refsection>             <!-- flux_value -->
 
-      <refsection id="Class-FluxProperty-static_flux_value">
-        <title><code>void static_flux_value(...) const</code></title>
-        <programlisting>
+    <refsection id="Class-FluxProperty-static_flux_value">
+      <title>Static Flux Value</title>
+      <programlisting language="cpp">
 void static_flux_value(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
                        const <link linkend="Class-Element">Element</link>* element,
                        const <link linkend="Class-Flux">Flux</link>* flux,
@@ -1996,26 +1994,26 @@ void static_flux_value(const <link linkend="Class-FEMesh">FEMesh</link>* mesh,
                        void* data,
                        <link linkend="Class-SmallSystem">SmallSystem</link> *linysys) const </programlisting>
 
-        <para>
-          <function>static_flux_value()</function> computes the part
-          of the &flux; that depends only on the &fields; and not on
-          their time derivatives. It only needs to be defined if the
-          &flux; depends on the time derivatives of the &fields; and
-          is nonlinear.  Its arguments are the same as the arguments
-          to <link
-          linkend="Class-FluxProperty-flux_value"><function>flux_value()</function></link>.
-        </para>
-        <para>
-          In the base class, <function>static_flux_value()</function>
-          simply calls <link
-          linkend="Class-FluxProperty-flux_value"><function>flux_value()</function></link>.
-        </para>
-
-      </refsection>             <!-- static_flux_value -->
+      <para>
+        <function>static_flux_value()</function> computes the part of
+        the &flux; that depends only on the &fields; and not on their
+        time derivatives. It only needs to be defined if the &flux;
+        depends on the time derivatives of the &fields; and is
+        nonlinear.  Its arguments are the same as the arguments to
+        <link
+        linkend="Class-FluxProperty-flux_value"><function>flux_value()</function></link>.
+      </para>
+      <para>
+        In the base class, <function>static_flux_value()</function>
+        simply calls <link
+        linkend="Class-FluxProperty-flux_value"><function>flux_value()</function></link>.
+      </para>
+      
+    </refsection>               <!-- static_flux_value -->
+    
+  </refsection>                 <!-- FluxProperty Methods-->
   
-  </refsection>               <!-- FluxProperty Methods-->
-  
-</refentry>                    <!-- FluxProperty -->
+</refentry>                     <!-- FluxProperty -->
 
 
 

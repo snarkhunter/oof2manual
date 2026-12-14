@@ -8,7 +8,8 @@
   the authors at oof_manager@nist.gov.
 -->
 
-<refentry id="Function-xmlmenudump.loadFile">
+<refentry id="Function-xmlmenudump.loadFile" role="OOFFunction"
+          xreflabel="xmlmenudump.loadFile">
     <refnamediv>
       <refname>loadFile</refname>
       <refpurpose>Load documentation from a file</refpurpose>

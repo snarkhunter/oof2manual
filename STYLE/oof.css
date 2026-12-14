@@ -459,14 +459,22 @@ pre.programlisting {
   clear: both;
 }
 
-code.varname {
+code[class] {			/* any code tag with a class attribute */
     font-size: 110%
 }
 
-code.classname {
-    font-size: 110%
-}
-
-code.filename {
-    font-size: 110%
-}
+/* code.varname {
+ *     font-size: 110%
+ * }
+ * 
+ * code.classname {
+ *     font-size: 110%
+ * }
+ * 
+ * code.filename {
+ *     font-size: 110%
+ * }
+ * 
+ * code.function {
+ *     font-size: 110%
+ * } */

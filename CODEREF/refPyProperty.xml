@@ -41,7 +41,7 @@ from ooflib.SWIG.engine.pypropertywrapper import PyPropertyWrapper </literallayo
 	    </constructorsynopsis>  
 	    <methodsynopsis>
 	      <methodname><link
-		                  linkend="Class-Property-integration_order">integration_order</link></methodname>
+		                  linkend="Class-PhysicalProperty-integration_order">integration_order</link></methodname>
 	      <methodparam>
 		    <parameter>subproblem</parameter>
 	      </methodparam>

@@ -42,7 +42,7 @@
     unknown.
   </para>
 
-<refentry id="Class-FieldIndex">
+<refentry id="Class-FieldIndex" role="OOFClass">
   <refnamediv>
     <refname>FieldIndex</refname>
     <refpurpose>Base class for index objects</refpurpose>
@@ -247,7 +247,7 @@ from ooflib.SWIG.engine.fieldindex import FieldIndex</programlisting>
 
 <!-- ============================================================ -->
 
-<refentry id="Class-IndexP">
+<refentry id="Class-IndexP" role="OOFClass">
   <refnamediv>
     <refname>IndexP</refname>
     <refpurpose>Generic wrapper for index objects</refpurpose>
@@ -434,7 +434,7 @@ from ooflib.SWIG.engine.fieldindex import FieldIndex</programlisting>
 
 <!-- ============================================================ -->
 
-<refentry id="Class-ScalarFieldIndex">
+<refentry id="Class-ScalarFieldIndex" role="OOFClass">
   <refnamediv>
     <refname>ScalarFieldIndex</refname>
     <refpurpose>Index object for a scalar Field</refpurpose>
@@ -525,7 +525,7 @@ from ooflib.SWIG.engine.fieldindex import ScalarFieldIndex</programlisting>
 
 <!-- ============================================================ -->
 
-<refentry id="Class-VectorFieldIndex">
+<refentry id="Class-VectorFieldIndex" role="OOFClass">
   <refnamediv>
     <refname>VectorFieldIndex</refname>
     <refpurpose>Index a vector field</refpurpose>
@@ -637,7 +637,7 @@ from ooflib.SWIG.engine.fieldindex import VectorFieldIndex</programlisting>
 
 <!-- ============================================================ -->
 
-<refentry id="Class-OutOfPlaneVectorFieldIndex">
+<refentry id="Class-OutOfPlaneVectorFieldIndex" role="OOFClass">
   <refnamediv>
     <refname>OutOfPlaneVectorFieldIndex</refname>
     <refpurpose>Index the out-of-plane components of a vector</refpurpose>
@@ -750,7 +750,7 @@ from ooflib.SWIG.engine.fieldindex import OutOfPlaneVectorFieldIndex</programlis
 
 <!-- ============================================================ -->
 
-<refentry id="Class-SymTensorIndex">
+<refentry id="Class-SymTensorIndex" role="OOFClass">
   <refnamediv>
     <refname>SymTensorIndex</refname>
     <refpurpose>Index a symmetric 3&times;3 tensor</refpurpose>
@@ -1052,7 +1052,7 @@ SymTensorIndex.__init__(self, i, j) </programlisting>
 
 <!-- ============================================================ -->
 
-<refentry id="Class-OutOfPlaneSymTensorIndex">
+<refentry id="Class-OutOfPlaneSymTensorIndex" role="OOFClass">
   <refnamediv>
     <refname>OutOfPlaneSymTensorIndex</refname>
     <refpurpose>Index the out-of-plane components of a 3&times;3
@@ -1216,16 +1216,14 @@ from ooflib.SWIG.engine.fieldindex import OutOfPlaneSymTensorIndex</programlisti
                          linkend="Class-NonArithmeticOutputVal">NonArithmeticOutputVal</link></classname>
         </ooclass>
         <constructorsynopsis>
-          <methodname><link
-                          linkend="Class-ListOutputValIndex-ctor">ListOutputValIndex</link></methodname>
+          <methodname>ListOutputValIndex</methodname>
           <methodparam>
             <type>ListOutputVal*</type>
             <parameter>outputval</parameter>
           </methodparam>
         </constructorsynopsis>
         <constructorsynopsis>
-          <methodname><link
-                          linkend="Class-ListOutputValIndex-ctor">ListOutputValIndex</link></methodname>
+          <methodname>ListOutputValIndex</methodname>
           <methodparam>
             <type>ListOutputVal*</type>
             <parameter>outputval</parameter>
@@ -1315,10 +1313,10 @@ ListOutputValIndex(const ListOutputVal *outputval, int index); </programlisting>
   </refsection>
 </refentry>                     <!-- ListOutputValIndex -->
 
-<refentry id="Class-ListOutputValIterator">
+<refentry id="Class-ListOutputValIterator" role="OOFClass">
   <refnamediv>
     <refname>ListOutputValIterator</refname>
-    <refpurpose>Iterate over the components of a <link linkend="Class-ListOutputVal">ListOutputVal</link></refpurpose>
+    <refpurpose>Iterate over the components of a <xref linkend="Class-ListOutputVal"/></refpurpose>
   </refnamediv>
   <refsynopsisdiv>
     <title>C++ Synopsis</title>
@@ -1334,8 +1332,7 @@ ListOutputValIndex(const ListOutputVal *outputval, int index); </programlisting>
                        linkend="Class-ComponentIterator">ComponentIteratorP</link></classname>
       </ooclass>
       <constructorsynopsis>
-        <methodname><link
-                        linkend="Class-ListOutputValIterator-ctor">ListOutputValIterator</link></methodname>
+        <methodname>ListOutputValIterator</methodname>
         <methodparam>
           <modifier>const</modifier>
           <type><link
@@ -1359,16 +1356,21 @@ ListOutputValIndex(const ListOutputVal *outputval, int index); </programlisting>
       linkend="Class-ListOutputVal"/>.
     </para>
     <para>
+      <classname>ListOutputValIterator</classname>s are created by the
+      <function>begin()</function> and <function>end()</function>
+      methods of <xref linkend="Class-ListOutputValComponents"/> and
+      are not directly accessible in Python.
+    </para>
+    <para>
       Dereferencing the iterator produces an &IndexP; wrapping a <xref
       linkend="Class-ListOutputValIndex"/>.
     </para>
   </refsection>
-  
 </refentry>                     <!-- ListOutputValIterator -->
 
 <!-- ============================================================ -->
 
-<refentry id="Class-Components">
+<refentry id="Class-Components" role="OOFClass">
   <refnamediv>
     <refname>Components</refname>
     <refpurpose>
@@ -1707,7 +1709,7 @@ for index in field.components():
 
 <!-- ============================================================ -->
 
-<refentry id="Class-ComponentIterator">
+<refentry id="Class-ComponentIterator" role="OOFClass">
   <refnamediv>
     <refname>ComponentIterator</refname>
     <refpurpose>
@@ -1761,38 +1763,37 @@ for index in field.components():
       <itemizedlist spacing="compact">
         <listitem>
           <simpara>
-            <link
-                linkend="Class-EmptyFieldIterator"><classname>EmptyFieldIterator</classname></link>
+            <xref linkend="Class-EmptyFieldIterator"/>
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <link linkend="Class-ScalarFieldIterator"><classname>ScalarFieldIterator</classname></link>
+            <xref linkend="Class-ScalarFieldIterator"/>
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <link linkend="Class-VectorFieldIterator"><classname>VectorFieldIterator</classname></link>
+            <xref linkend="Class-VectorFieldIterator"/>
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <link linkend="Class-OutOfPlaneVectorFieldIterator"><classname>OutOfPlaneVectorFieldIterator</classname></link>
+            <xref linkend="Class-OutOfPlaneVectorFieldIterator"/>
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <link linkend="Class-SymTensorIterator"><classname>SymTensorIterator</classname></link>
+            <xref linkend="Class-SymTensorIterator"/>
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <link linkend="Class-SymTensorIterator"><classname>SymTensorInPlaneIterator</classname></link>
+            <xref linkend="Class-SymTensorInPlaneIterator"/>
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <link linkend="Class-SymTensorIterator"><classname>SymTensorOutOfPlaneIterator</classname></link>
+            <xref linkend="Class-SymTensorOutOfPlaneIterator"/>
           </simpara>
         </listitem>
         <!--
@@ -1804,7 +1805,7 @@ for index in field.components():
         -->
         <listitem>
           <simpara>
-            <link linkend="Class-ListOutputValIterator"><classname>ListOutputValIterator</classname></link>
+            <xref linkend="Class-ListOutputValIterator"/>
           </simpara>
         </listitem>
       </itemizedlist>
@@ -1894,7 +1895,7 @@ for index in field.components():
 
 <!-- ============================================================ -->
 
-<refentry id="Class-ComponentIteratorP">
+<refentry id="Class-ComponentIteratorP" role="OOFClass">
   <refnamediv>
     <refname>ComponentIteratorP</refname>
     <refpurpose>
@@ -2108,7 +2109,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
 
 <!-- ============================================================ -->
 
-<refentry id="Class-EmptyFieldIterator">
+<refentry id="Class-EmptyFieldIterator" role="OOFClass">
   <refnamediv>
     <refname>EmptyFieldIterator</refname>
     <refpurpose>
@@ -2174,11 +2175,11 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
 
 <!-- ============================================================ -->
 
-<refentry id="Class-ScalarFieldIterator">
+<refentry id="Class-ScalarFieldIterator" role="OOFClass">
   <refnamediv>
     <refname>ScalarFieldIterator</refname>
     <refpurpose>
-      Iterate over the components of <link linkend="Class-ScalarField"><classname>ScalarField</classname></link>.
+      Iterate over the components of <xref linkend="Class-ScalarField"/>.
     </refpurpose>
   </refnamediv>
   <refsynopsisdiv>
@@ -2254,14 +2255,13 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
 
 <!-- ============================================================ -->
 
-<refentry id="Class-VectorFieldIterator">
+<refentry id="Class-VectorFieldIterator" role="OOFClass">
   <refnamediv>
     <refname>VectorFieldIterator</refname>
     <refpurpose>
-      Iterate over the components of a <link
-      linkend="Class-TwoVectorField"><classname>TwoVectorField</classname></link>
-      or <link
-      linkend="Class-ThreeVectorField"><classname>ThreeVectorField</classname></link>
+      Iterate over the components of a <xref
+      linkend="Class-TwoVectorField"/> or <xref
+      linkend="Class-ThreeVectorField"/>.
     </refpurpose>
   </refnamediv>
   <refsynopsisdiv>
@@ -2308,8 +2308,8 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
       <classname>VectorFieldIterator</classname> is the
       &ComponentIterator; for <link
       linkend="Class-VectorFieldComponents"><classname>VectorFieldComponents</classname></link>.
-      It is used when looping over the components of a <link
-      linkend="Class-VectorField"><classname>VectorField</classname></link>.
+      It is used when looping over the components of a
+      vector-valued &Field; or &Flux;.
       Dereferencing the iterator produces an &IndexP; wrapping a <link
       linkend="Class-VectorFieldIndex"><classname>VectorFieldIndex</classname></link>.
     </para>
@@ -2335,7 +2335,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
 
 <!-- ============================================================ -->
 
-<refentry id="Class-OutOfPlaneVectorFieldIterator">
+<refentry id="Class-OutOfPlaneVectorFieldIterator" role="OOFClass">
   <refnamediv>
     <refname>OutOfPlaneVectorFieldIterator</refname>
     <refpurpose>
@@ -2417,7 +2417,12 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
 
 <!-- ============================================================ -->
 
-<refentry id="Class-SymTensorIterator">
+<refentry id="Class-SymTensorIterator" role="OOFClass"
+          xreflabel="SymTensorIterator">
+  <anchor id="Class-SymTensorInPlaneIterator"
+     xreflabel="SymTensorInPlaneIterator" role="OOFClass"/>
+  <anchor id="Class-SymTensorOutOfPlaneIterator"
+          xreflabel="SymTensorOutOfPlaneIterator" role="OOFClass"/>
   <refnamediv>
     <refname>SymTensorIterator</refname>
     <refname>SymTensorInPlaneIterator</refname>
@@ -2554,7 +2559,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
   </refsection>                 <!-- Descripton -->
   <refsection>
     <title>Methods</title>
-    <refsection>
+    <refsection id="Class-SymTensorIterator-diagonal">
       <title><code>diagonal()</code></title>
       <para>
         <function>diagonal()</function> returns
@@ -2569,7 +2574,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
 
 <!-- ============================================================ -->
 
-<refentry id="Class-OutOfPlaneSymTensorIterator">
+<refentry id="Class-OutOfPlaneSymTensorIterator" role="OOFClass">
   <refnamediv>
     <refname>OutOfPlaneSymTensorIterator</refname>
     <refpurpose>
@@ -2619,7 +2624,7 @@ for(ComponentIteratorP cp=field.components().begin(); cp!=field.components.end()
 
 <!-- ============================================================ -->
 
-<refentry id="Class-SymTensorIJComponents">
+<refentry id="Class-SymTensorIJComponents" role="OOFClass">
   <refnamediv>
     <refname>SymTensorIJComponents</refname>
     <refpurpose>
@@ -2756,7 +2761,7 @@ SymTensorIndex(0,1) </programlisting>
   </refsection>
 </refentry>                     <!-- SymTensorIJComponents -->
 
-<refentry id="Class-SymTensorIJIterator">
+<refentry id="Class-SymTensorIJIterator" role="OOFClass">
   <refnamediv>
     <refname>SymTensorIJIterator</refname>
     <refpurpose>Iterate over components of a 3&times;3 tensor</refpurpose>
@@ -2880,7 +2885,7 @@ from ooflib.SWIG.engine fieldindex import SymTensorIJIterator</programlisting>
       It should not be necessary to explicitly refer to any members of
       the class other than those illustrated there.  In particular, if
       you loop over the components of a tensor using
-      <programlisting language="cpp"> language="python">
+      <programlisting language="python">
 for ij in symTensorComponents:
     ... </programlisting>
       you will be using a <classname>SymTensorIJIterator</classname>
@@ -2915,22 +2920,21 @@ SymTensorIJIterator::SymTensorIJIterator(int v); </programlisting>
   </refsection>               <!-- constructor -->
   <refsection>
     <title>Methods</title>
-    <refsection id="Class-SymTensorIJIterator-operator*">
+    <refsection id="Class-SymTensorIJIterator-star">
       <title><code>SymTensorIndex operator*() const</code></title>
       <para>
         In C++, use operator* to dereference the iterator and obtain
-        the <link
-        linkend="SymTensorIndex"><classname>SymTensorIndex</classname></link>
-        that the iterator points to.
+        the <xref linkend="Class-SymTensorIndex"/> that the iterator
+        points to.
       </para>
     </refsection>               <!-- SymTensorIJIterator::operator*-->
     <refsection id="Class-SymTensorIJIterator-fieldindex">
       <title><code>FieldIndex *fieldindex() const</code></title>
       <para>
-        Return a pointer to a newly allocated <link
-        linkend="Class-FieldIndex"><classname>FieldIndex</classname></link>
-        at the iterator's location.  In C++ the caller is responsible
-        for deleting the returned object.
+        Return a pointer to a newly allocated <xref
+        linkend="Class-FieldIndex"/> at the iterator's location.  In
+        C++ the caller is responsible for deleting the returned
+        object.
       </para>
     </refsection>               <!-- SymTensorIJIterator::fieldindex -->
     <refsection id="Class-SymTensorIJIterator-incr">
@@ -2947,7 +2951,7 @@ SymTensorIJIterator::SymTensorIJIterator(int v); </programlisting>
 <!-- ============================================================ -->
 <!-- ============================================================ -->
 
-<refentry id="Class-Planarity">
+<refentry id="Class-Planarity" role="OOFClass">
   <refnamediv>
     <refname>Planarity</refname>
     <refpurpose>Specify the range of component iterators</refpurpose>
@@ -2987,16 +2991,20 @@ planarity.ALL_INDICES </programlisting>
     <title>Description</title>
     <para>
       The enumerated <classname>Planarity</classname> type is used
-      when specifying the range of an iterator that is looping
-      over the indices of a <classname><link
-      linkend="Class-Field-iterator">Field</link></classname>,
-      <link
-          linkend="Class-Flux-iterator"><classname>Flux</classname></link>,
-      or <link
-      linkend="Class-Equation-iterator"><classname>Equation</classname></link>.
-      It indicates whether the loop should cover the <link
+      when specifying the range of an iterator that is looping over
+      the components of a &Field;, &Flux;, or &Equation;.  It
+      indicates whether the loop should cover the <link
       linkend="Section-Concepts-Mesh-3D">in-plane or
       out-of-plane</link> components, or both.
+    </para>
+    <para>
+      See <link
+      linkend="Class-Field-components"><code>Field::components</code></link>,
+      <link
+          linkend="Class-Flux-components"><code>Flux::components</code></link>,
+      and <link
+      linkend="Class-Equation-components"><code>Equation::components</code></link>
+      for more information.
     </para>
   </refsection>
 </refentry> <!-- Planarity -->
