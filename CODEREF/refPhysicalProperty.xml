@@ -8,25 +8,20 @@
   the authors at oof_manager@nist.gov.
 -->
 
-<refentry id="Class-PhysicalProperty">
+<refentry id="Class-PhysicalProperty" xreflabel="PhysicalProperty"
+          role="OOFClass">
   <refnamediv>
     <refname>PhysicalProperty</refname>
+    <refname>PyPhysicalProperty</refname>
     <refpurpose>
+      <anchor id="Class-PyPhysicalProperty" xreflabel="PyPhysicalProperty"
+              role="OOFClass"/>
       Intermediate base class for <xref linkend="Class-FluxProperty"/>
       and <xref linkend="Class-EqnProperty"/>
     </refpurpose>
   </refnamediv>
   <refsynopsisdiv>
     <title>Synopses</title>
-    <para>
-      Extension &Properties; derived from <classname><xref
-      linkend="Class-FluxProperty"/></classname> or <classname><xref
-      linkend="Class-EqnProperty"/></classname> must redefine <link
-      linkend="Class-PhysicalProperty-integration_order"><function>integration_order()</function></link>,
-      in either C++ or Python.  This is the only method in the
-      &Property; class hierarchy that <emphasis>must</emphasis> be
-      redefined in subclasses.
-    </para>
     <refsect2>
       <title>C++ Synopsis</title>
       <programlisting language="cpp">
@@ -54,7 +49,7 @@
             <type>Element*</type>
             <parameter>element</parameter>
           </methodparam>
-          <modifier>const</modifier>
+          <modifier>const = 0</modifier>
         </methodsynopsis>
       </classsynopsis>
 
@@ -73,44 +68,21 @@
           </listitem>
         </itemizedlist>
       </refsect3>               <!-- Derived classes -->
-      <refsect3>
-        <title>C++ Source Files</title>
-        <itemizedlist spacing="compact">
-          <listitem>
-            <simpara>
-              <filename>SRC/engine/property.h</filename>: C++ header
-            </simpara>
-          </listitem>
-          <listitem>
-            <simpara>
-              <filename>SRC/engine/property.swg</filename>: SWIG source
-              code
-            </simpara>
-          </listitem>
-        </itemizedlist>
-      </refsect3>               <!-- C++ Source files -->
+
     </refsect2>                 <!-- C++ Synopsis-->
     
     <refsect2>
       <title>Python Synopsis</title>
       <para>
-        The Python classes <classname><xref
-        linkend="Class-PyFluxProperty"/></classname> and
-        <classname><xref linkend="Class-PyEqnProperty"/></classname>
-        are derived from a C++ base class,
-        <classname>PyPhysicalPropertyMethods</classname>.
-        <classname>PyPhysicalPropertyMethods</classname> defines only
-        one function, <methodname>integration_order()</methodname>,
-        that can be redefined in a Python
-        subclass.<footnote><simpara>As with <link
-        linkend="Class-PyPropertyMethods"><classname>PyPropertyMethods</classname></link>,
-        there is no actual Python version of this class.  But a class
-        derived from <classname><xref
-        linkend="Class-PyFluxProperty"/></classname> or
-        <classname><xref linkend="Class-PyEqnProperty"/></classname>
-        will act as if it's derived from
-        <classname>PyPhysicalPropertyMethods</classname> in some
-        ways.</simpara></footnote>
+        Physical &Properties; defined in Python should be derived from
+        <xref linkend="Class-PyFluxProperty"/> or <xref
+        linkend="Class-PyEqnProperty"/>.  Those classes are defined in C++
+        and share a C++ base class,
+        <classname>PyPhysicalPropertyMethods</classname>, which
+        provides an interface to a method that must be redefined in
+        the Python derived classes.
+        <classname>PyPhysicalPropertyMethods</classname> is not
+        actually visible in Python.
       </para>
       <programlisting language="python">
 from ooflib.SWIG.engine import pypropertywrapper </programlisting>
@@ -143,9 +115,31 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
           </listitem>
         </itemizedlist>
       </refsect3>                 <!-- Derived classes -->
-      <refsect3>
-        <title>Source Files</title>
+    </refsect2>                   <!-- Python Synopsis -->
+    
+    <refsect2>
+      <title>Source Files</title>
+      <para>
+        These files define <classname>PhysicalProperty</classname> in
+        C++ and its Python interface.
         <itemizedlist spacing="compact">
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/property.h</filename>: C++ header
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/property.swg</filename>: SWIG source
+              code
+            </simpara>
+          </listitem>
+        </itemizedlist>
+      </para>
+      <para>
+        <classname>PyPhysicalPropertyMethods</classname> and the code for
+        calling Python methods from C++ are in these files:
+        <itemizedlist>
           <listitem>
             <simpara>
               <filename>SRC/engine/pypropertywrapper.C</filename>: C++
@@ -159,9 +153,8 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
             </simpara>
           </listitem>
         </itemizedlist>
-      </refsect3>               <!-- Python source files -->
-
-    </refsect2>                 <!-- Python Synopsis -->
+      </para>
+    </refsect2>               <!-- source files -->
   </refsynopsisdiv>
   
   <refsection>
@@ -176,6 +169,9 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
       Users should not derive new classes from
       <classname>PhysicalProperty</classname> directly.
     </para>
+    <para>
+      
+    </para>
   </refsection>                 <!-- Overview -->
   <refsection>
     <title>Methods</title>
@@ -183,6 +179,12 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
       <title>Integration order</title>
 	  <programlisting language="cpp">
 int integration_order(const CSubProblem* subproblem, const Element* element) const</programlisting>
+      <para>
+        <methodname>integration_order</methodname> is the only method
+        that <emphasis>must</emphasis> be defined in all subclasses of
+        <xref linkend="Class-FluxProperty"/> and <xref
+        linkend="Class-EqnProperty"/>.
+      </para>
       <para>
         When &oof2; converts an equation like <xref
         linkend="Eqn-Divergence"/> or <xref
@@ -221,10 +223,8 @@ int integration_order(const CSubProblem* subproblem, const Element* element) con
         results.
       </para>
       <para>
-        The method <function>integration_order()</function>, which
-        must be defined in each
-        <classname>PhysicalProperty</classname> class, returns the
-        polynomial degree of the <classname>Property</classname>'s
+        The method <function>integration_order()</function> returns
+        the polynomial degree of the <classname>Property</classname>'s
         contribution to the integrand. That is, it depends on the
         <classname>Property</classname> <emphasis>before</emphasis>
         multiplying by the test function and integrating.  The degree
@@ -243,7 +243,7 @@ int integration_order(const CSubProblem* subproblem, const Element* element) con
         expansion, so it has order <constant>0</constant>.  It should
         define <function>integration_order()</function> like this:
         
-        <programlisting>
+        <programlisting language="cpp">
 int ForceDensity::integration_order(const CSubProblem*, const Element*) const
 {
   return <emphasis role="bold">0</emphasis>;
@@ -322,7 +322,7 @@ int ForceDensity::integration_order(const CSubProblem*, const Element*) const
          <link
              linkend="PropertyType-Elasticity"><classname>Elasticity</classname></link>:
 
-         <programlisting>
+         <programlisting language="cpp">
 int Elasticity::integration_order(const CSubProblem *subp, const Element *el)
   const
 {
@@ -340,7 +340,7 @@ int Elasticity::integration_order(const CSubProblem *subp, const Element *el)
                and initialized in the
                <classname>Elasticity</classname> constructor like
                this:
-               <programlisting>
+               <programlisting language="cpp">
 displacement = dynamic_cast&lt;TwoVectorField*&gt;(<link linkend="Function-getField">Field::getField</link>("Displacement")); </programlisting>
              </para>
            </callout>

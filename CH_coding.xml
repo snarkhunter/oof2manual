@@ -590,28 +590,37 @@ conjugatePair("Elasticity",
       <itemizedlist>
         <listitem>
           <para>
-            A <xref linkend="Class-FluxProperty"/> contributes to a
+            A <emphasis>Flux Property</emphasis> contributes to a
             &flux;.  For example, <xref
             linkend="Property-Mechanical-Elasticity-Isotropic"/>
-            contributes to <xref linkend="Flux-Stress"/>. 
+            contributes to <xref linkend="Flux-Stress"/>. Flux
+            properties are derived from <xref
+            linkend="Class-FluxProperty"/> in C++ and <xref
+            linkend="Class-PyFluxProperty"/> in Python.
           </para>
         </listitem>
         <listitem>
           <para>
-            An <xref linkend="Class-EqnProperty"/> contributes
+            An <emphasis>Equation Property</emphasis>  contributes
             directly to an &equation;.  For example, <xref
             linkend="Property-Mechanical-MassDensity-ConstantMassDensity"/>
             provides the mass times acceleration term in the <xref
-            linkend="Equation-Force_Balance"/> equation.
+            linkend="Equation-Force_Balance"/> equation.  Equation
+            properties are derived from <xref
+            linkend="Class-EqnProperty"/> in C++ and <xref
+            linkend="Class-PyEqnProperty"/> in Python.
           </para>
         </listitem>
         <listitem>
           <para>
-            An <xref linkend="Class-AuxProperty"/> is neither of the
+            An <emphasis>Auxiliary Property</emphasis>  is neither of the
             above, but can be used indirectly by other &Properties;.
             For example, <xref linkend="Property-Orientation"/> is
             used by all anisotropic &Properties;.  <xref
             linkend="Property-Color"/> is used to display &materials;.
+            Auxiliary properties are derived from <xref
+            linkend="Class-AuxiliaryProperty"/> in C++ and <xref
+            linkend="Class-PyAuxiliaryProperty"/> in Python.
           </para>
         </listitem>
       </itemizedlist>
@@ -684,12 +693,12 @@ conjugatePair("Elasticity",
 	        finite element stiffness matrix, the &oof2; program loops
 	        over all &elems; and asks their &materials; to ask their
 	        &properties; to make their contributions to the matrix at
-            each Gauss point.
-	        For efficiency, &properties; may want to precompute some
-	        quantities before this process begins.  There are three
-	        possible precomputation points: before looping over
-            &elems;, before looping over &nodes;, and before looping
-            over Gauss points (to integrate shape functions):
+	        each Gauss point.  For efficiency, &properties; may want
+	        to precompute some quantities before this process begins.
+	        There are three possible precomputation points: before
+	        looping over &elems;, before looping over the nodes and
+            Gauss points of each &elem;, and before doing the
+            computations at each Gauss point:
 	      </para>
 	      <itemizedlist spacing="compact">
 	        <listitem>

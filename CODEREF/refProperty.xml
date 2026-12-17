@@ -9,9 +9,13 @@
 -->
 
 <!-- TODO: Be consistent about whether or not argument types in
-     synopses are links. -->
+     synopses are links.  Everywhere, not here jsut.
 
-<refentry id="Class-Property">
+     TODO: Be consistent about whether or not comments in
+     <programlisting>s are <lineannotations>.
+-->
+
+<refentry id="Class-Property" role="OOFClass">
   <refnamediv>
     <refname>Property</refname>
     <refpurpose>Base class for material properties</refpurpose>
@@ -29,7 +33,7 @@
         class.  They should be derived from one of the subclasses
         <link linkend="Class-Property-subclasses">listed below</link>.
       </para>
-	  <programlisting >
+	  <programlisting language="cpp">
 #include "engine/property.h" </programlisting>
       <classsynopsis language="cpp">
 	    <ooclass>
@@ -210,67 +214,38 @@
         In addition, the following non-virtual utility functions are
         available:
       </para>
-      <programlisting>
-  void <link linkend="Class-Property-set_mesh_data">set_mesh_data</link>(const FEMesh* mesh,
+      <programlisting language="cpp">
+void <link linkend="Class-Property-set_mesh_data">set_mesh_data</link>(const FEMesh* mesh,
                      void* data) const;
-  void* <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(const FEMesh* mesh); </programlisting>
+void* <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(const FEMesh* mesh); </programlisting>
 
       <refsect3 id="Class-Property-subclasses">
         <title>C++ Derived Classes</title>
         <itemizedlist spacing="compact">
           <listitem>
-            <para>
-              <classname><xref
-              linkend="Class-PhysicalProperty"/></classname>
-              <itemizedlist spacing="compact">
-                <listitem>
-                  <simpara>
-                    <classname><xref linkend="Class-FluxProperty"/></classname>
-                  </simpara>
-                </listitem>
-                <listitem>
-                  <simpara>
-                    <classname><xref linkend="Class-EqnProperty"/></classname>
-                  </simpara>
-                </listitem>
-              </itemizedlist>
-            </para>
+            <xref linkend="Class-PhysicalProperty"/>
+            <itemizedlist spacing="compact">
+              <listitem>
+                <simpara>
+                  <xref linkend="Class-FluxProperty"/>
+                </simpara>
+              </listitem>
+              <listitem>
+                <simpara>
+                  <xref linkend="Class-EqnProperty"/>
+                </simpara>
+              </listitem>
+            </itemizedlist>
           </listitem>
           <listitem>
             <simpara>
-              <classname><xref linkend="Class-AuxProperty"/></classname>
+              <xref linkend="Class-AuxiliaryProperty"/>
             </simpara>
           </listitem>
         </itemizedlist>
       </refsect3>                 <!-- Derived classes -->
 
-      <refsect3>
-        <title>C++ Source Files</title>
-        <itemizedlist spacing="compact">
-          <listitem>
-            <simpara>
-              <filename>SRC/engine/property.C</filename>: C++ code
-            </simpara>
-          </listitem>
-          <listitem>
-            <simpara>
-              <filename>SRC/engine/property.h</filename>: C++ header
-            </simpara>
-          </listitem>
-          <listitem>
-            <simpara>
-              <filename>SRC/engine/property.swg</filename>: SWIG source
-              code
-            </simpara>
-          </listitem>
-          <listitem>
-            <simpara>
-              <filename>SRC/engine/property.spy</filename>: Python code
-              included in the SWIG output
-            </simpara>
-          </listitem>
-        </itemizedlist>
-      </refsect3>                 <!-- C++ Source files -->
+
     </refsect2>                   <!-- C++ Property Synopsis -->
 
     <refsect2 id="Class-PyPropertyMethods">
@@ -280,22 +255,20 @@
         Python should be derived from <xref
         linkend="Class-PyFluxProperty"/>, <xref
         linkend="Class-PyEqnProperty"/>, or <xref
-        linkend="Class-PyAuxProperty"/>.  <xref
-        linkend="Class-PyFluxProperty"/> and <xref
-        linkend="Class-PyEqnProperty"/> share a C++ base class,
-        <classname>PyPropertyMethods</classname>, that contains the
-        Python C API calls for the methods in
-        <classname>Property</classname>.  This synopsis lists the
-        methods that may be redefined in a Python derived class when
-        creating a new &property;.<footnote><simpara>The methods are
-        listed here as if they belong to a Python class called
-        <classname>PyPropertyMethods</classname>.  Don't be deceived.
-        There is no Python version of this class.  This listing just
-        shows the Python form of the C++ methods that can be
-        overridden by defining methods in a Python
-        subclass.</simpara></footnote>
+        linkend="Class-PyAuxiliaryProperty"/>.  Under the hood,
+        invisible to the Python code, these classes share a C++ base
+        class, <classname>PyPropertyMethods</classname>, which
+        contains the methods discussed here.  &oof2; can call the
+        methods in Python derived classes from C++ without needing to
+        create a <classname>PyPropertyMethods</classname> class in
+        Python.
       </para>
-      <programlisting class="monospaced">
+      <para>
+        This synopsis lists the methods that may be redefined in a
+        Python class derived from
+        <classname>PyPropertyMethods</classname>.
+      </para>
+      <programlisting language="python">
 from ooflib.SWIG.engine import pypropertywrapper </programlisting>
       <classsynopsis language="python">
         <ooclass>
@@ -352,7 +325,6 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
         </methodsynopsis>
 
         <methodsynopsis>
-          <type>bool</type>
           <methodname><link
                           linkend="Class-Property-is_symmetric">is_symmetric_K</link></methodname>
           <methodparam>
@@ -360,7 +332,6 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
           </methodparam>
         </methodsynopsis>
         <methodsynopsis>
-          <type>bool</type>
           <methodname><link
                           linkend="Class-Property-is_symmetric">is_symmetric_C</link></methodname>
           <methodparam>
@@ -368,7 +339,6 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
           </methodparam>
         </methodsynopsis>
         <methodsynopsis>
-          <type>bool</type>
           <methodname><link
                           linkend="Class-Property-is_symmetric">is_symmetric_M</link></methodname>
           <methodparam>
@@ -377,7 +347,6 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
         </methodsynopsis>
 
         <methodsynopsis>
-          <type>OutputVal</type>
           <methodname><link
                           linkend="Class-Property-output">output</link></methodname>
           <methodparam>
@@ -398,7 +367,7 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
       <para>
         In addition, the following utility functions are available:
       </para>
-      <programlisting>
+      <programlisting language="python">
 def <link linkend="Class-Property-set_mesh_data">set_mesh_data</link>(mesh, data)
 def <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(mesh) </programlisting>
 
@@ -406,25 +375,60 @@ def <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(mesh) </pr
         <title>Python Derived Classes</title>
         <itemizedlist spacing="compact">
           <listitem>
-            <simpara>
-              <classname><xref linkend="Class-PyFluxProperty"/></classname>
-            </simpara>
+            <xref linkend="Class-PyPhysicalProperty"/>
+            <itemizedlist spacing="compact">
+              <listitem>
+                <simpara>
+                  <xref linkend="Class-PyFluxProperty"/>
+                </simpara>
+              </listitem>
+              <listitem>
+                <simpara>
+                  <xref linkend="Class-PyEqnProperty"/>
+                </simpara>
+              </listitem>
+            </itemizedlist>
           </listitem>
           <listitem>
             <simpara>
-              <classname><xref linkend="Class-PyEqnProperty"/></classname>
-            </simpara>
-          </listitem>
-          <listitem>
-            <simpara>
-              <classname><xref linkend="Class-PyAuxProperty"/></classname>
+              <xref linkend="Class-PyAuxiliaryProperty"/>
             </simpara>
           </listitem>
         </itemizedlist>
       </refsect3>                 <!-- Derived classes -->
-      
-      <refsect3>
-        <title>Source Files</title>
+    </refsect2>                 <!-- Python Synopsis-->
+
+    <refsect2>
+      <title>Source Files</title>
+      <para>
+        These files define the C++ &Properties;:
+        <itemizedlist spacing="compact">
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/property.C</filename>: C++ code
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/property.h</filename>: C++ header
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/property.swg</filename>: SWIG source
+              code
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/property.spy</filename>: Python code
+              included in the SWIG output
+            </simpara>
+          </listitem>
+        </itemizedlist>
+      </para>
+      <para>
+        These files provide the interface for &Properties; defined in Python:
         <itemizedlist spacing="compact">
           <listitem>
             <simpara>
@@ -451,8 +455,8 @@ def <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(mesh) </pr
             </simpara>
           </listitem>
         </itemizedlist>
-      </refsect3>               <!-- Python source files -->
-    </refsect2>                 <!-- Python Synopsis-->
+      </para>
+    </refsect2>               <!-- Python source files -->
   </refsynopsisdiv>             <!-- Property Synopsis -->
 
   <refsection>
@@ -468,23 +472,22 @@ def <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(mesh) </pr
       <itemizedlist>
         <listitem>
           <simpara>
-            <classname><xref
-            linkend="Class-FluxProperty"/></classname> for classes that
-            contribute directly to a &Flux; computation, such as an elastic
-            modulus.
+            <xref linkend="Class-FluxProperty"/> for classes that
+            contribute directly to a &Flux; computation, such as an
+            elastic modulus.
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <classname><xref linkend="Class-EqnProperty"/></classname>
-            for classes that make a direct contribution to an
-            &Equation;, such as an applied force.
+            <xref linkend="Class-EqnProperty"/> for classes that make
+            a direct contribution to an &Equation;, such as an applied
+            force.
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <classname><xref linkend="Class-AuxProperty"/></classname>
-            for classes that do neither.
+            <xref linkend="Class-AuxiliaryProperty"/> for classes that
+            do neither.
           </simpara>
         </listitem>
       </itemizedlist>
@@ -493,9 +496,8 @@ def <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(mesh) </pr
       functions which are irrelevant to a particular physical
       property.  The exception is
       <function>integration_order()</function>, which must be provided
-      in all <classname><xref
-      linkend="Class-FluxProperty"/></classname> and <classname><xref
-      linkend="Class-EqnProperty"/></classname> subclasses.
+      in all <xref linkend="Class-FluxProperty"/> and <xref
+      linkend="Class-EqnProperty"/> subclasses.
     </para>
     <para>
       In Python, new <classname>Property</classname> classes should be
@@ -508,14 +510,13 @@ def <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(mesh) </pr
         </listitem>
         <listitem>
           <simpara>
-            <classname><xref
-            linkend="Class-PyEqnProperty"/></classname>, or
+            <classname><xref linkend="Class-PyEqnProperty"/></classname>, or
           </simpara>
         </listitem>
         <listitem>
           <simpara>
             <classname><xref
-            linkend="Class-PyAuxProperty"/></classname>.
+            linkend="Class-PyAuxiliaryProperty"/></classname>.
           </simpara>
         </listitem>
       </itemizedlist>
@@ -524,32 +525,30 @@ def <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(mesh) </pr
       <classname>Property</classname> object, and use the Python C API
       to call that object's Python methods (the ones defined in the
       extension class).  A Python subclass does not need to define all
-      of the virtual functions.  If a Python method doesn't exist, the
+      of the virtual functions.  If a Python method doesn't exist, a
       default C++ method will be called.<footnote>
       <para>
-        The Python classes <classname><xref
-        linkend="Class-PyFluxProperty"/></classname>, <classname><xref
-        linkend="Class-PyEqnProperty"/></classname> and
-        <classname><xref linkend="Class-PyAuxProperty"/></classname>
-        are also derived from the C++ classes <classname><xref
-        linkend="Class-FluxProperty"/></classname>, <classname><xref
-        linkend="Class-EqnProperty"/></classname> and <classname><xref
-        linkend="Class-AuxProperty"/></classname> via SWIG, but they
-        do not actually give access to any of the C++ class's methods
-        other than the constructors and destructors.  All calls to
-        Python <classname>Property</classname> methods are done via
-        Python API calls in
+        The Python classes <xref linkend="Class-PyFluxProperty"/>,
+        <xref linkend="Class-PyEqnProperty"/> and <xref
+        linkend="Class-PyAuxiliaryProperty"/> are also derived from
+        the C++ classes <xref linkend="Class-FluxProperty"/>, <xref
+        linkend="Class-EqnProperty"/> and <xref
+        linkend="Class-AuxiliaryProperty"/> via SWIG, but they do not
+        actually give access to any of the C++ class's methods other
+        than the constructors and destructors.  All calls to Python
+        <classname>Property</classname> methods are done via Python
+        API calls in
         <filename>SRC/engine/pypropertywrapper.C</filename>.
         </para></footnote>
     </para>
     <para>
       It is possible to mix C++ and Python
-      <classname>Properties</classname> in the same <link
-      linkend="Class-Material"><classname>Material</classname></link>,
-      most of the time. Difficulties arise when one
-      <classname>Property</classname> needs to call methods or fetch
-      data from another one.  <classname>Properties</classname> can
-      locate other <classname>Properties</classname> by calling <link
+      <classname>Properties</classname> in the same <xref
+      linkend="Class-Material"/>, most of the time. Difficulties arise
+      when one <classname>Property</classname> needs to call methods
+      or fetch data from another one.
+      <classname>Properties</classname> can locate other
+      <classname>Properties</classname> by calling <link
       linkend="Class-Material-fetchProperty"><methodname>Material::fetchProperty()</methodname></link>
       in their <link
       linkend="Class-Property-cross_reference"><methodname>cross_reference</methodname></link>
@@ -561,90 +560,76 @@ def <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(mesh) </pr
       <methodname>fetchProperty()</methodname> returns a derived class
       object (even an object defined in C++, as long as it is swigged)
       so a Python <classname>Property</classname> can access all of
-      the swigged methods of C++ <classname>Property</classname>.
+      the swigged methods of a C++ <classname>Property</classname>.
     </para>
     <para>
       This page only discusses those base class functions that are
-      used when deriving new subclasses.  See <classname><xref
-      linkend="Class-PhysicalProperty"/></classname>, <classname><xref
-      linkend="Class-FluxProperty"/></classname> and <classname><xref
-      linkend="Class-EqnProperty"/></classname> for additional methods
-      that can be redefined.
+      used when deriving new subclasses.  See <xref
+      linkend="Class-PhysicalProperty"/>, <xref
+      linkend="Class-FluxProperty"/> and <xref
+      linkend="Class-EqnProperty"/> for additional methods that can be
+      redefined.
     </para>
     <para>
 	  In order for C++ and Python <classname>Properties</classname> to
 	  work properly and to appear in the GUI, every subclass must have
-	  an associated <link
-	  linkend="Class-PropertyRegistration"><classname>PropertyRegistration</classname></link>
-	  object.  <link
-	  linkend="Class-PropertyRegistration"><classname>PropertyRegistrations</classname></link>
-	  must always be created in Python, even for
+	  an associated <xref linkend="Class-PropertyRegistration"/>
+	  object.  <xref linkend="Class-PropertyRegistration"/>s must
+	  always be created in Python, even for
 	  <classname>Property</classname> subclasses created in C++.
     </para>
   </refsection>                 <!-- Overview -->
 
-  <refsection id="Class-Property-Constructors">
-    <title>Constructors</title>
+  <refsection id="Class-Property-ctor">
+    <title>Constructor</title>
+    <para>
+      For a subclass named <classname>SubProperty</classname> that is
+      subclass of <xref linkend="Class-FluxProperty"/> or <xref
+      linkend="Class-PyFluxProperty"/>, the constructor must be
       
-    <refsection id="Class-Property-Cconstructor">
-	  <title>C++</title>
-	  <para>
-	    All non-abstract C++ <classname>Property</classname>
-	    subclasses must have a constructor of the form
+	  <programlisting language="cpp">
+SubProperty::SubProperty(const std::string&amp; name, PyObject *registration, <emphasis>[params]</emphasis>)
+    : FluxProperty(name, registration)
+{
+    // Save parameters...  
+}</programlisting>
 
-	  <literallayout class="monospaced">
-SubProperty::SubProperty(const std::string&amp; name, PyObject *registration, ...) </literallayout>
+      in C++, or
 
-        and they must invoke the base class constructor like this:
+      <programlisting language="python">
+def __init__(self, name, registration, <emphasis>[params]</emphasis>):
+    super(SubProperty, self).__init__(name, registration)
+    # Save parameters... </programlisting>
 
-	    <literallayout class="monospaced">
-FluxProperty(const std::string&amp; name, PyObject *registration) <lineannotation>// or EqnProperty or AuxiliaryProperty</lineannotation></literallayout>
+      in Python.  (<xref linkend="Class-EqnProperty"/> and
+      <xref linkend="Class-AuxiliaryProperty"/> are similar.)  The
+      constructor should treat <varname>name</varname> and
+      <varname>registration</varname> as opaque variables, and pass
+      them through to the base class constructor.
+    </para>
+    <para>
+      The <code><emphasis>[params]</emphasis></code> in the
+      constructor arguments refers to the
+      <classname>Property</classname>'s <link
+      linkend="Class-Parameter">parameters</link>, which
+      <emphasis>must</emphasis> appear in the constructor argument
+      list in the same order that they appear in the corresponding
+      <xref linkend="Class-PropertyRegistration"/>.  The constructor
+      should save them in class data in some form, for use in the
+      other methods.
+    </para>
+    <para>
+      If there are no parameters listed in the <xref
+      linkend="Class-PropertyRegistration"/>, the constructor does not
+      have to be defined in the derived class.
+    </para>
+	<para>
+	  C++ <classname>Property</classname> classes should
+	  <emphasis>not</emphasis> have a copy constructor.  The base
+	  class copy constructor is private, to prohibit unauthorized
+	  duplication, by any means, electronic or otherwise.
+	</para>
 
-	    The derived class should treat <varname>name</varname> and
-	    <varname>registration</varname> as opaque variables, used only
-	    by the base class.  They just need to be passed on through.
-	    The <varname>...</varname> in the subclass constructor refers
-	    to the <classname>Property</classname>'s <link linkend="Class-Parameter">parameters</link>, which
-	    <emphasis>must</emphasis> appear in the constructor argument
-	    list in the same order that they appear in the corresponding
-	    <link
-	    linkend="Class-PropertyRegistration"><classname>PropertyRegistration</classname></link>.
-	  </para>
-	  <para>
-	    C++ <classname>Property</classname> classes should
-	    <emphasis>not</emphasis> have a copy constructor.  The base
-	    class copy constructor is private, to prohibit unauthorized
-	    duplication, by any means, electronic or otherwise.
-	  </para>
-    </refsection><!-- C++ constructor -->
-    <refsection id="Class-Property-pyconstructor">
-	  <title>Python</title>
-	  <para>
-	    The Python constructor for a <classname><xref
-	    linkend="Class-PyFluxProperty"/></classname>,
-	    <classname><xref linkend="Class-PyEqnProperty"/></classname>,
-        or <classname><xref linkend="Class-PyAuxProperty"/></classname>
-	    subclass must look like this:
-
-  	    <programlisting>
-def __init__(self, name, registration, ...):
-    PyFluxProperty.__init__(self, name, registration) <lineannotation># or PyEqnProperty or PyAuxProperty</lineannotation> </programlisting>
-
-	    As in the <link linkend="Class-Property-Cconstructor">C++
-	    constructor</link>, the <varname>name</varname> and
-	    <varname>registration</varname> parameters should be passed
-	    through to the base class unchanged.
-	  </para>
-	  <para>
-	    The <varname>...</varname> in the constructor arguments refers
-	    to any parameters that the <classname>Property</classname>
-	    might have.  These must have the same names and be in the same
-	    order as the parameters in the associated <link
-	    linkend="Class-PropertyRegistration"><classname>PropertyRegistration</classname></link>.
-        If the <classname>Property</classname> has no parameters, the
-        derived class constructor does not need to be defined.
-	  </para>
-    </refsection>               <!-- Python constructor -->
   </refsection>                 <!-- constructors -->
   <refsection>
     <title>Virtual Methods</title>
@@ -700,7 +685,7 @@ def __init__(self, name, registration, ...):
         <literal>Elasticity</literal> and
         <literal>Orientation</literal>.  It stores pointers to them in
         the class:
-	    <programlisting>
+	    <programlisting language="cpp">
 class ThermalExpansion : public FluxProperty {
 protected:
   Elasticity *elasticity;
@@ -716,7 +701,7 @@ private:
         and obtains their values by defining
         <methodname>cross_reference()</methodname> like this:
       
-	  <programlisting>
+	  <programlisting language="cpp">
 void AnisotropicThermalExpansion::cross_reference(Material *mat) {
   elasticity = dynamic_cast&lt;Elasticity*>(mat->fetchProperty("Elasticity"));
   orientation = dynamic_cast&lt;OrientationProp*>(mat->fetchProperty("Orientation"));
@@ -724,7 +709,7 @@ void AnisotropicThermalExpansion::cross_reference(Material *mat) {
       </para>
       <para>
         In Python, it would look like this:
-        <programlisting>
+        <programlisting language="python">
 from ooflib.SWIG.engine import pypropertywrapper
 
 class ThermalExpansion(pypropertywrapper.PyFluxProperty):
@@ -794,7 +779,7 @@ class AnisotropicThermalExpansion(ThermalExpansion):
         linkend="Class-Property-set_mesh_data"><methodname>set_mesh_data()</methodname></link>
         above, <methodname>clear_mesh_data()</methodname> would simply
         delete the allocated pointer:
-        <programlisting>
+        <programlisting language="cpp">
 void MyProperty::clear_mesh_data(FEMesh* mesh, void* data) const {
     delete static_cast&lt;MyMeshData*&gt;(data);
 } </programlisting>
@@ -911,7 +896,7 @@ void MyProperty::clear_mesh_data(FEMesh* mesh, void* data) const {
         <emphasis>gradient</emphasis> of the displacement.  Therefore,
         in the <classname>ThermalExpansion</classname> class,
         <methodname>is_symmetric_K</methodname> is defined like this:
-	    <programlisting>
+	    <programlisting language="cpp">
 bool ThermalExpansion::is_symmetric_K(const CSubProblem* subproblem) const {
   Equation *forcebalance = Equation::getEquation("Force_Balance");
   return !(forcebalance->is_active(subproblem) &amp;&amp;
@@ -1037,7 +1022,7 @@ bool ThermalExpansion::is_symmetric_K(const CSubProblem* subproblem) const {
 	    <literal>Energy</literal>, each of which has two variants.  It
 	    can also return the material parameters.
 	  </para>
-	  <programlisting>
+	  <programlisting language="cpp">
 void ThermalExpansion::output(FEMesh *mesh,
                               const Element *element,
                               const PropertyOutput *output,
@@ -1144,7 +1129,7 @@ void ThermalExpansion::output(FEMesh *mesh,
 	        <classname>ThermalExpansion</classname> constructor, like
 	        this:
 
-	        <programlisting>
+	        <programlisting language="cpp">
 temperature = dynamic_cast&lt;ScalarField*>(Field::getField("Temperature")); </programlisting>
 	      </para>
 	    </callout>
@@ -1164,7 +1149,7 @@ temperature = dynamic_cast&lt;ScalarField*>(Field::getField("Temperature")); </p
             <varname>T0</varname> argument because its <xref
             linkend="Class-PropertyRegistration"/> includes it in its
             list of parameters:
-            <programlisting>
+            <programlisting language="python">
 PropertyRegistration(
   name="Couplings:ThermalExpansion:Isotropic",
   params = [
@@ -1239,7 +1224,7 @@ PropertyRegistration(
 	        by this <classname>Property</classname>'s
 	        <methodname>cross_reference()</methodname> function, like
 	        this:
-	      <programlisting>
+	      <programlisting language="cpp">
 void ThermalExpansion::cross_reference(Material *mat) {
   elasticity = dynamic_cast&lt;Elasticity*>(mat->fetchProperty("Elasticity"));
 } </programlisting>
@@ -1291,7 +1276,7 @@ void ThermalExpansion::cross_reference(Material *mat) {
         <filename>SRC/engine/properties/elasticity/pyelasticity.py</filename>,
         which defines an elasticity <classname>Property</classname> in
         Python (for illustrative purposes only):
-        <programlisting>
+        <programlisting language="python">
 def output(self, mesh, element, output, pos):
     if output.name() == "Energy":
         etype = output.getEnumParam("etype")
@@ -1339,7 +1324,7 @@ def output(self, mesh, element, output, pos):
         <classname>MyProperty</classname> could store its data in a
         class called <classname>MyMeshData</classname> and cache it in
         the mesh like this:
-        <programlisting>
+        <programlisting language="cpp">
 void MyProperty::precompute(FEMesh *mesh) {
     MyMeshData* data = new MyMeshData(mesh);  <lineannotation>// some expensive computation is hidden here</lineannotation>
     <emphasis role="bold">set_mesh_data</emphasis>(mesh, data);
@@ -1373,7 +1358,7 @@ void MyProperty::precompute(FEMesh *mesh) {
         linkend="Class-FluxProperty"><classname>FluxProperty</classname></link>,
         its <methodname>flux_matrix</methodname> method could retrieve
         the data like this:
-        <programlisting>
+        <programlisting language="cpp">
 void MyProperty::flux_matrix(const FEMesh* mesh, ...) const {
     MyMeshData* data = static_cast&lt;MyMeshData*&gt;(<emphasis role="bold">get_mesh_data</emphasis>(mesh));
     ...

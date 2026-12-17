@@ -8,10 +8,14 @@
   the authors at oof_manager@nist.gov.
 -->
 
-<refentry id="Class-AuxProperty">
+<refentry id="Class-AuxiliaryProperty" role="OOFClass"
+          xreflabel="AuxiliaryProperty">
   <refnamediv>
     <refname>AuxiliaryProperty</refname>
+    <refname>PyAuxiliaryProperty</refname>
     <refpurpose>
+      <anchor id="Class-PyAuxiliaryProperty" xreflabel="PyAuxiliaryProperty"
+              role="OOFClass"/>
       A Property that doesn't contribute directly to a &Flux;
       or &Equation;
     </refpurpose>
@@ -44,7 +48,7 @@
        </constructorsynopsis>
       </classsynopsis>
     </refsect2>                 <!-- C++ Synopsis -->
-    <refsect2 id="Class-PyAuxProperty" xreflabel="PyAuxProperty">
+    <refsect2>
       <title>Python Synopsis</title>
       <para>
         There are no Python methods for

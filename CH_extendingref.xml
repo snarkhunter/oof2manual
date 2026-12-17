@@ -59,7 +59,6 @@
     &refFluxProperty;
     &refEqnProperty;
     &refAuxProperty;
-    &refPyProperty; 
   </section>
 
   <section role="toc-never" id="Ref-OutputStuff">

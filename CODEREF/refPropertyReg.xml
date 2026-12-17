@@ -158,24 +158,21 @@ from ooflib.engine.propertyregistration import PropertyRegistration</programlist
       <itemizedlist spacing="compact">
         <listitem>
           <simpara>
-            Registrations for <link
-            linkend="Class-FluxProperty"><classname>FluxProperties</classname></link>
+            Registrations for <xref linkend="Class-FluxProperty"/>s
             must call <link
             linkend="Class-PropertyRegistration-fluxInfo"><function>PropertyRegistration.fluxInfo()</function></link>.
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            Registrations for <link
-            linkend="Class-EqnProperty"><classname>EqnProperties</classname></link>
-            must call <link
+            Registrations for <xref linkend="Class-EqnProperty"/>s must
+            call <link
             linkend="Class-PropertyRegistration-eqnInfo"><function>PropertyRegistration.eqnInfo()</function></link>.
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            Registrations for <link
-            linkend="Class-AuxProperty"><classname>AuxiliaryProperties</classname></link>
+            Registrations for <xref linkend="Class-AuxilaryProperty">s
             should not call either function.
           </simpara>
         </listitem>

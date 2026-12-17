@@ -8,18 +8,24 @@
   the authors at oof_manager@nist.gov.
 -->
 
-<refentry id="Class-PyPropertyWrapper">
+<!--
+    TODO: Separate pages for PyFluxProperty, PyEqnProperty, and
+    PyAuxProperty?
+    TODO: There is no PyPropertyWrapper class!
+-->
+
+<refentry id="Class-PyPropertyWrapper" role="OOFClass">
   <refnamediv>
     <refname>PyPropertyWrapper</refname>
     <refpurpose>
-      Base class for deriving Properties in Python
+      Base classes for defining Properties in Python.
     </refpurpose>
   </refnamediv>
   <refsynopsisdiv>
 	<title>Python Synopsis</title>
 
-	  <literallayout class="monospaced">
-from ooflib.SWIG.engine.pypropertywrapper import PyPropertyWrapper </literallayout>
+	  <programlisting language="python">
+from ooflib.SWIG.engine.pypropertywrapper import PyPropertyWrapper </programlisting>
 	  <classsynopsis language="python">
 	    <ooclass>
 	      <classname>PyPropertyWrapper</classname>

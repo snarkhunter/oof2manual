@@ -8,10 +8,14 @@
   the authors at oof_manager@nist.gov.
 -->
 
-<refentry id="Class-EqnProperty" role="OOFClass">
+<refentry id="Class-EqnProperty" role="OOFClass" xreflabel="EqnProperty">
   <refnamediv>
     <refname>EqnProperty</refname>
-    <refpurpose>A &Property; that contributes to an &Equation;</refpurpose>
+    <refname>PyEqnProperty</refname>
+    <refpurpose>
+      <anchor id="Class-PyEqnProperty" xreflabel="PyEqnProperty"
+              role="OOFClass"/>
+    A &Property; that contributes to an &Equation;</refpurpose>
   </refnamediv>
   <refsynopsisdiv>
     <refsect2>
