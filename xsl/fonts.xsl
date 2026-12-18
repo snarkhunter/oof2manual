@@ -51,8 +51,18 @@
        TODO: Merge this into oofhtml.xsl.  It's not entirely specific
        to fonts anymore.
   -->
+
+  <!-- Setting verbose==1 in these templates ensures that a warning
+       message is printed for missing links. -->
   
   <xsl:template match="refentry[@role='OOFClass']" mode="xref-to">
+    <xsl:param name="referrer"/>
+    <xsl:param name="xrefstyle"/>
+    <xsl:param name="verbose" select="1"/>
+    <code class="classname"><xsl:apply-imports/></code>
+  </xsl:template>
+
+  <xsl:template match="refentry//anchor[role='OOFClass']" mode="xref-to">
     <xsl:param name="referrer"/>
     <xsl:param name="xrefstyle"/>
     <xsl:param name="verbose" select="1"/>
@@ -101,7 +111,7 @@
     <b><xsl:apply-imports/></b>
   </xsl:template>
 
-  <!-- Parameter classes docuemnted in refParameter.xml are in
+  <!-- Parameter classes documented in refParameter.xml are in
        refsections, not refentrys.  -->
   <xsl:template match="refsection[@role='OOFParameter']"
                 mode="xref-to">
@@ -131,13 +141,14 @@
   <!-- xref.xreflabel is used to extract an object's xreflabel
        attribute, if it has one.  This is not specific to refentry
        tags.
-       TOOD: If the xref-to templates above all check for the presence
+       TODO: If the xref-to templates above all check for the presence
        of xreflabel, can we skip this xref.xreflabel template?
   -->
   <xsl:template name="xref.xreflabel">
     <xsl:param name="target" select="."/>
     <xsl:choose>
       <xsl:when test="$target/@role='OOFClass'">
+        <xsl:comment>XREFLABEL</xsl:comment>
         <code class="classname"><xsl:value-of select="$target/@xreflabel"/></code>
       </xsl:when>
       <xsl:when test="$target/@role='Registration'">

@@ -395,6 +395,17 @@ div.calloutlist table td {
    <pre> and <code> tags.
 */
 
+/* TODO: classnames should be rendered at 110% in para but at 100% in
+   classsynposis and programlisting.  I'm not sure how to do this.
+   Everything I've tried produces nested elements with font-size percent
+   settings, and the percentages get multiplied.
+*/
+
+/* code[class] {			/\* any code tag with a class attribute *\/
+ *     font-size: 110%;
+ * } */
+
+
 pre.programlisting.python {
     background-color: #ffe4c4;
     text-align: left;
@@ -430,8 +441,6 @@ pre.programlisting {
     text-align: left;
 }
 
-
-
 .equation {
   margin-top: 20px;
   margin-bottom: 20px;
@@ -459,9 +468,13 @@ pre.programlisting {
   clear: both;
 }
 
-code[class] {			/* any code tag with a class attribute */
-    font-size: 110%
-}
+/* code[class] {			/\* any code tag with a class attribute *\/
+ *     font-size: 110%
+ * } */
+
+/* span.classname {
+ *     font-size: 110%;
+ * } */
 
 /* code.varname {
  *     font-size: 110%
