@@ -343,7 +343,7 @@
 
   <xsl:if test="$verbose">
     <xsl:message>
-      <xsl:text>Don't know what gentext to create for xref to: "</xsl:text>
+      <xsl:text>DOCBOOK: Don't know what gentext to create for xref to: "</xsl:text>
       <xsl:value-of select="name(.)"/>
       <xsl:text>", ("</xsl:text>
       <xsl:value-of select="(@id|@xml:id)[1]"/>
