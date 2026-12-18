@@ -922,7 +922,7 @@ from ooflib.SWIG.engine.fieldindex import SymTensorIndex</programlisting>
       <classname>SymTensorIndex</classname>, as shown in <xref
       linkend="table-voigt"/>.
     </para>
-    <table id="table-voigt" pgwide="0">
+    <table id="table-voigt" pgwide="0" xreflabel="Voigt">
       <title>Voigt Indices</title>
       <tgroup cols="4">
         <thead>
@@ -985,7 +985,7 @@ SymTensorIndex(int i, int j);</programlisting>
     </refsection>
     <refsection>
       <title>Python</title>
-      <programlisting language="cpp"> language="python">
+      <programlisting language="python">
 SymTensorIndex.__init__(self, i, j) </programlisting>
     </refsection>
     <para>
@@ -2858,7 +2858,7 @@ from ooflib.SWIG.engine fieldindex import SymTensorIJIterator</programlisting>
     </refsect2>                 <!-- Source files -->
   </refsynopsisdiv>
   <refsection>
-    <title>Discussion</title>
+    <title>Description</title>
     <para>
       <classname>SymTensorIJIterator</classname> is used by <link
       linkend="Class-SymTensorIJComponents"><classname>SymTensorIJComponents</classname></link>
@@ -2891,7 +2891,7 @@ for ij in symTensorComponents:
       you will be using a <classname>SymTensorIJIterator</classname>
       but will never see it.
     </para>
-  </refsection>                 <!-- SymTensorIJIterator Discussion -->
+  </refsection>                 <!-- SymTensorIJIterator Description -->
   <refsection id="Class-SymTensorIJIterator-ctor">
     <title>Constructors</title>
     <programlisting language="cpp">

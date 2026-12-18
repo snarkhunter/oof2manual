@@ -10,7 +10,8 @@
 
 <refentry id="Class-PythonExportable">
   <refnamediv>
-    <refname>PythonExportable and PythonNative</refname>
+    <refname>PythonExportable</refname>
+    <refname>PythonNative</refname>
     <refpurpose>C++ base classes for objects exported to Python</refpurpose>
   </refnamediv>
   <refsynopsisdiv>
@@ -94,7 +95,7 @@ template &lt;class TYPE&gt; class PythonNative; </programlisting>
           </para>
           <para>
             For example:
-            <programlisting>
+            <programlisting language="cpp">
 class MyExportable : public PythonExportable&lt;MyExportable&gt; {
 };
 
@@ -173,7 +174,7 @@ NewMyExportable* f2(); </programlisting>
       For example, if <classname>Cheese</classname> is swigged and
       extended in Python, then it needs to have been defined like this
       in C++:
-      <programlisting>
+      <programlisting language="cpp">
 class MyExportable : <emphasis role="bold">virtual</emphasis> public PythonExportable&lt;MyExportable&gt; {
 };
 
@@ -188,7 +189,7 @@ class Cheese
       and a Python constructor for the derived class that also passes
       the pointer:
       
-      <programlisting>
+      <programlisting language="python">
 class Cheddar(Cheese):
     def __init__(self):
        [cheddar specific stuff]

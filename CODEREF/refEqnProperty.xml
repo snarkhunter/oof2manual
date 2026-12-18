@@ -29,7 +29,7 @@
         </ooclass>
         <ooclass>
           <modifier>public</modifier>
-          <classname><xref linkend="Class-PhysicalProperty"/></classname>
+          <xref linkend="Class-PhysicalProperty"/>
         </ooclass>
 
         <methodsynopsis>
@@ -230,7 +230,7 @@
       </classsynopsis>
     </refsect2>                 <!-- C++ synopis -->
     
-    <refsect2 id="Class-PyEqnProperty" xreflabel="PyEqnProperty">
+    <refsect2>
       <title>Python Synopsis</title>
       <para>
         <classname>PyEqnProperty</classname> is a swigged C++ class
@@ -518,6 +518,20 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
   <refsection>
     <title>Methods</title>
 
+    <para>
+      This section only lists methods that aren't defined in the base
+      classes.  See <xref linkend="Class-Property"/> and <xref
+      linkend="Class-PhysicalProperty"/> for information about the
+      base class methods, including the <link
+      linkend="Class-Property-ctor">constructors</link>.
+    </para>
+    <para>
+      All of the methods are available in both C++ and Python.  Only
+      the C++ syntax is listed here.  In Python the arguments have the
+      same order and meaning, after the standard
+      <varname>self</varname> argument.
+    </para>
+
     <refsection id="Class-EqnProperty-begin_point">
       <title><code>void* begin_point(...) const</code></title>
       <programlisting language="cpp">
@@ -557,8 +571,7 @@ void *begin_point(const <xref linkend="Class-FEMesh"/>* mesh,
             linkend="Class-FEMesh">FEMesh</link>* mesh</code></term>
             <listitem>
               <para>
-                The <classname><xref
-                linkend="Class-FEMesh"/></classname> currently being
+                The <xref linkend="Class-FEMesh"/> currently being
                 solved.
               </para>
             </listitem>

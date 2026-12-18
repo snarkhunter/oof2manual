@@ -1345,7 +1345,7 @@ double&amp; operator[](int i);</programlisting>
 	      </ooclass>
 	      <ooclass>
 	        <modifier>public</modifier>
-	        <classname><link linkend="Class-OutputVal">OutputVal</link></classname>
+	        <classname><link linkend="Class-ArithmeticOutputVal">ArithmeticOutputVal</link></classname>
 	      </ooclass>
 	      <ooclass>
 	        <modifier>public</modifier>
@@ -1828,6 +1828,371 @@ double contract(const SymmMatrix3&amp; other) const; </programlisting>
     </refsection>             <!-- SymmMatrix3 methods -->
   </refentry>                 <!-- Symmmatrix3 -->
 
+  <!-- ================================ -->
+
+  <refentry id="Class-COrientation" role="OOFClass">
+    <refnamediv>
+      <refname>COrientation</refname>
+      <refpurpose>
+        A rotation matrix
+      </refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+      <refsect2>
+        <title>C++ Synopsis</title>
+        <programlisting language="cpp">
+#include "engine/corientation.h"</programlisting>
+        <classsynopsis language="cpp">
+          <ooclass>
+            <classname>COrientation</classname>
+          </ooclass>
+          <ooclass>
+            <modifier>public</modifier>
+            <classname><link linkend="Class-NonArithmeticOutputVal">NonArithmeticOutputVal</link></classname>
+          </ooclass>
+          <methodsynopsis>
+            <modifier>const</modifier>
+            <type>SmallMatrix*</type>
+            <methodname><link linkend="Class-COrientation-rotation">rotation</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>double</type>
+            <methodname><link
+                            linkend="Class-COrientation-misorientation">misorientation</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>COrientation&amp;</type>
+              <parameter>other</parameter>
+            </methodparam>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>LatticeSymmetry&amp;</type>
+              <parameter>symmetry</parameter>
+            </methodparam>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>double</type>
+            <methodname><link
+                            linkend="Class-COrientation-misorientation">misorientation</link></methodname>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>COrientation&amp;</type>
+              <parameter>other</parameter>
+            </methodparam>
+            <methodparam>
+              <modifier>const</modifier>
+              <type>std::string&amp;</type>
+              <parameter>symmetry</parameter>
+            </methodparam>
+            <modifier>const</modifier>
+          </methodsynopsis>
+
+          <methodsynopsis>
+            <type>COrientABG</type>
+            <methodname><link
+                            linkend="Class-COrientation-convert">abg</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>COrientBunge</type>
+            <methodname><link
+                            linkend="Class-COrientation-convert">bunge</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>COrientQuaternion</type>
+            <methodname><link
+                            linkend="Class-COrientation-convert">quaternion</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>COrientX</type>
+            <methodname><link
+                            linkend="Class-COrientation-convert">X</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>COrientXYZ</type>
+            <methodname><link
+                            linkend="Class-COrientation-convert">XYZ</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>COrientAxis</type>
+            <methodname><link
+                            linkend="Class-COrientation-convert">axis</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          <methodsynopsis>
+            <type>COrientRodrigues</type>
+            <methodname><link
+                            linkend="Class-COrientation-convert">rodrigues</link></methodname>
+            <void/>
+            <modifier>const</modifier>
+          </methodsynopsis>
+          
+        </classsynopsis>
+      </refsect2>               <!-- C++ Synopsis-->
+      
+      <refsect2>
+        <title>Python Synopsis</title>
+        <programlisting language="python">
+from ooflib.SWIG.engine. corientation import COrientation</programlisting>
+        <classsynopsis language="python">
+          <ooclass>
+            <classname>COrientation</classname>
+          </ooclass>
+          <ooclass>
+            <link linkend="Class-NonArithmeticOutputVal"> NonArithmeticOutputVal</link>
+          </ooclass>
+          <methodsynopsis>
+            <methodname><link linkend="Class-COrientation-rotation">rotation</link></methodname>
+            <void/>
+          </methodsynopsis>
+
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-COrientation-misorientation">misorientation</link></methodname>
+            <methodparam>
+              <parameter>other</parameter>
+            </methodparam>
+            <methodparam>
+              <parameter>symmetry</parameter>
+            </methodparam>
+          </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-COrientation-convert">abg</link></methodname>
+            <void/>
+          </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-COrientation-convert">bunge</link></methodname>
+            <void/>
+          </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-COrientation-convert">quaternion</link></methodname>
+            <void/>
+          </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-COrientation-convert">X</link></methodname>
+            <void/>
+          </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-COrientation-convert">XYZ</link></methodname>
+            <void/>
+          </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-COrientation-convert">axis</link></methodname>
+            <void/>
+          </methodsynopsis>
+          <methodsynopsis>
+            <methodname><link
+                            linkend="Class-COrientation-convert">rodrigues</link></methodname>
+            <void/>
+          </methodsynopsis>          
+        </classsynopsis>
+      </refsect2>               <!-- Python Synopsis -->
+
+      <refsect2>
+        <title>Source Files</title>
+        <itemizedlist spacing="compact">
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/corientation.C</filename>: C++ source code
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/corientation.h</filename>: C++
+              header file
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/corientation.swg</filename>: SWIG source code
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <filename>SRC/engine/corientation.spy</filename>: Python
+              code included in the SWIG output
+            </simpara>
+          </listitem>
+        </itemizedlist>
+      </refsect2>
+
+        
+    </refsynopsisdiv>
+
+    <refsection>
+      <title>Description</title>
+      <para>
+        <classname>COrientation</classname> is a base class for
+        various ways of defining an orientation matrix in C++.  It and
+        its subclasses are used to store data in the Python
+        <classname>Orientation</classname> class, which is used in
+        orientation <link
+        linkend="Class-Parameter-Orientation"><classname>Parameters</classname></link>.
+      </para>
+      <para>
+        The subclasses of <classname>COrientation</classname>
+        represent different ways of defining an orientation.  There is
+        one <classname>COrientation</classname> subclass for each
+        <xref linkend="RegisteredClass-Orientation"/> subclass.  The
+        constructor arguments for the
+        <classname>COrientation</classname> subclasses are the same as
+        those for the <xref linkend="RegisteredClass-Orientation"/>
+        subclasses.
+      </para>
+      <para>
+        The subclasses, their corresponding <xref
+        linkend="RegisteredClass-Orientation"/>s, and their
+        constructor arguments are
+        <itemizedlist spacing="compact">
+          <listitem>
+            <simpara>
+              <classname>COrientABG</classname>, <xref
+              linkend="RegisteredClass-Abg"/>:
+              <varname>alpha</varname>, <varname>beta</varname>,
+              <varname>gamma</varname> 
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <classname>COrientBunge</classname>, <xref
+              linkend="RegisteredClass-Bunge"/>:
+              <varname>phi1</varname>, <varname>theta</varname>,
+              <varname>phi2</varname>
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <classname>COrientQuaternion</classname>, <xref
+              linkend="RegisteredClass-Quaternion"/>:
+              <varname>e0</varname>,
+              <varname>e1</varname>,
+              <varname>e2</varname>,
+              <varname>e3</varname>
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <classname>COrientX</classname>, <xref
+              linkend="RegisteredClass-X"/>: <varname>phi</varname>,
+              <varname>theta</varname>, <varname>psi</varname>
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <classname>COrientXYZ</classname>, <xref
+              linkend="RegisteredClass-XYZ"/>: <varname>phi</varname>,
+              <varname>theta</varname>, <varname>psi</varname>
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <classname>COrientAxis</classname>, <xref
+              linkend="RegisteredClass-Axis"/>:
+              <varname>angle</varname>, <varname>x</varname>,
+              <varname>y</varname>, <varname>z</varname>
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <classname>COrientRodrigues</classname>, <xref
+              linkend="RegisteredClass-Rodrigues"/>:
+              <varname>r1</varname>, <varname>r2</varname>,
+              <varname>r3</varname>
+            </simpara>
+          </listitem>
+        </itemizedlist>
+        The arguments are all real numbers.
+      </para>
+      
+    </refsection>
+
+    <refsection>
+      <title>Methods</title>
+      <para>
+        See <xref linkend="Class-OutputVal"/> for base class methods.
+        Unless otherwise noted, the Python arguments and return values
+        for these methods are identical to the C++ versions.
+      </para>
+      <refsection id="Class-COrientation-rotation">
+        <title>Rotation matrix</title>
+        <programlisting language="cpp">
+const SmallMatrix&amp; rotation() const; </programlisting>
+        <para>
+          Return the rotation matrix corresponding the the
+          orientation.  For a crystal in this orientation, the matrix
+          times a crystal-frame vector produces a lab-frame vector.
+        </para>
+      </refsection>             <!-- COrientation::rotation-->
+
+      <refsection id="Class-COrientation-misorientation">
+        <title>Misorientation</title>
+        <programlisting language="cpp">
+double misorientation(const COrientation&amp; other, const LatticeSymmetry&amp; symmetry) const;
+double misorientation(const COrientation&amp; other, const std::string&amp; schoenflies) const; </programlisting>
+        <para>
+          Return the misorientation between this
+          <classname>COrientation</classname> and the given
+          <varname>other</varname> one.  The misorientation is
+          calculated by computing the <quote>difference</quote>
+          between the two orientations (the product of one rotation
+          matrix and the inverse of the other), converting the
+          difference into the <link
+          linkend="RegisteredClass-Axis">axis and angle</link> format,
+          and returning the angle.
+        </para>
+        <para>
+          When computing the misorientation between two crystals, the
+          crystal symmetry is important.  Multiple rotations can bring
+          one set of crystal axes into alignment with the other.
+          &oof2; finds and returns the smallest such rotation,
+          assuming the given crystal <varname>symmetry</varname>.  The
+          symmetry can be specified in C++ as a <xref
+          linkend="RegisteredClass-LatticeSymmetry"/> object, or as a
+          character string containing the <link
+          linkend="Enum-SchoenfliesName">Schoenflies</link>
+          description of the crystal symmetry.  In Python only the
+          string form is accepted.
+        </para>
+      </refsection>             <!-- COrientation::misorientation -->
+
+      <refsection id="Class-COrientation-convert">
+        <title>Conversion</title>
+        <programlisting language="cpp">
+COrientABG abg() const;
+COrientBunge bunge() const;
+COrientQuaternion quaternion() const;
+COrientX X() const;
+COrientXYZ XYZ() const;
+COrientAxis axis() const;
+COrientRodrigues rodrigues() const;
+        </programlisting>
+        <para>
+          An object in any subclass of
+          <classname>COrientation</classname> can be converted to any
+          other via these methods.
+        </para>
+      </refsection>    
+    </refsection>               <!-- COrientation methods-->
+  </refentry>                   <!-- COrientation -->
 
   <!-- =============================================================== -->
     
@@ -1881,9 +2246,13 @@ double contract(const SymmMatrix3&amp; other) const; </programlisting>
         <itemizedlist spacing="compact">
           <listitem>
             <simpara>
-              <link
-                  linkend="Class-ListOutputVal"><classname>ListOutputVal</classname></link>:
-              a list of values.
+              <xref linkend="Class-ListOutputVal"/>: a list of values.
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <xref linkend="Class-COrientation"/>:  An orientation or
+              rotation matrix.
             </simpara>
           </listitem>
           <listitem>
@@ -2488,7 +2857,7 @@ from ooflib.SWIG.engine import outputval </programlisting>
 
     </refsynopsisdiv>
     <refsection>
-      <title>Discussion</title>
+      <title>Description</title>
       <para>
         An &ArithmeticOutputValue; is a wrapper for an
         &ArithmeticOutputVal; that supports arithmetic operations.

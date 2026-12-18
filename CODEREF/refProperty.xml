@@ -107,7 +107,7 @@
 	      </methodparam>
 	      <methodparam>
             <modifier>const</modifier>
-		    <type><classname><xref linkend="Class-Element"/></classname>*</type>
+		    <type><xref linkend="Class-Element"/>*</type>
 		    <parameter>element</parameter>
 	      </methodparam>
 	    </methodsynopsis>     <!-- begin_element -->
@@ -138,7 +138,7 @@
 	      </methodparam>
 	      <methodparam>
             <modifier>const</modifier>
-		    <type><classname><xref linkend="Class-Element"/></classname>*</type>
+		    <type><xref linkend="Class-Element"/>*</type>
 		    <parameter>element</parameter>
 	      </methodparam>
 	      <modifier>const</modifier>
@@ -189,7 +189,7 @@
 	      </methodparam>
 	      <methodparam>
             <modifier>const</modifier>
-		    <type><classname><xref linkend="Class-Element"/></classname>*</type>
+		    <type><xref linkend="Class-Element"/>*</type>
 		    <parameter>element</parameter>
 	      </methodparam>
 	      <methodparam>
@@ -505,18 +505,17 @@ def <link linkend="Class-Property-get_mesh_data">get_mesh_data</link>(mesh) </pr
       <itemizedlist spacing="compact">
         <listitem>
           <simpara>
-            <classname><xref linkend="Class-PyFluxProperty"/></classname>
+            <xref linkend="Class-PyFluxProperty"/>
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <classname><xref linkend="Class-PyEqnProperty"/></classname>, or
+            <xref linkend="Class-PyEqnProperty"/>, or
           </simpara>
         </listitem>
         <listitem>
           <simpara>
-            <classname><xref
-            linkend="Class-PyAuxiliaryProperty"/></classname>.
+            <xref linkend="Class-PyAuxiliaryProperty"/>.
           </simpara>
         </listitem>
       </itemizedlist>
@@ -1265,8 +1264,7 @@ void ThermalExpansion::cross_reference(Material *mat) {
           <para>
             <varname>T0</varname> is a scalar, so
             <varname>data</varname> needs to be cast to a
-            <classname><xref
-            linkend="Class-ScalarOutputVal"/></classname> pointer.
+            <xref linkend="Class-ScalarOutputVal"/> pointer.
           </para>
         </callout>
 	  </calloutlist>
@@ -1316,7 +1314,7 @@ def output(self, mesh, element, output, pos):
         Mesh-dependent data cannot be stored directly in a
         <classname>Property</classname> because
         <classname>Properties</classname> can be shared between
-        <classname><xref linkend="Class-FEMesh"/>es</classname>.  The
+        <xref linkend="Class-FEMesh"/>es>.  The
         data will be accessible only to the &Property; that stored it.
       </para>
       <para>

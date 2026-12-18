@@ -661,8 +661,8 @@ conjugatePair("Elasticity",
 	        </listitem>
 	        <listitem>
 	          <simpara><link
-	          linkend="Class-Property-Constructors"><classname>Property</classname>
-	          constructor</link></simpara>
+	          linkend="Class-Property"><classname>Property</classname>
+	          construction</link></simpara>
 	        </listitem>
 	      </itemizedlist>
 	    </listitem>

@@ -42,6 +42,7 @@
 <!ENTITY coding SYSTEM "CH_coding.xml">
 <!ENTITY extendingref SYSTEM "CH_extendingref.xml">
 <!ENTITY refAuxProperty SYSTEM "CODEREF/refAuxProperty.xml">
+<!ENTITY refCijkl SYSTEM "CODEREF/refCijkl.xml">
 <!ENTITY refCoords SYSTEM "CODEREF/refCoords.xml">
 <!ENTITY refDoubleVec SYSTEM "CODEREF/refDoubleVec.xml">
 <!ENTITY refEqnProperty SYSTEM "CODEREF/refEqnProperty.xml">

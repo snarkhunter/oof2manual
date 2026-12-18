@@ -33,7 +33,7 @@
         </ooclass>
         <ooclass>
           <modifier>public</modifier>
-          <classname><xref linkend="Class-Property"/></classname>
+          <xref linkend="Class-Property"/>
         </ooclass>
         <methodsynopsis>
           <modifier>virtual</modifier>
@@ -58,12 +58,12 @@
         <itemizedlist spacing="compact">
           <listitem>
             <simpara>
-              <classname><xref linkend="Class-FluxProperty"/></classname>
+              <xref linkend="Class-FluxProperty"/>
             </simpara>
           </listitem>
           <listitem>
             <simpara>
-              <classname><xref linkend="Class-EqnProperty"/></classname>
+              <xref linkend="Class-EqnProperty"/>
             </simpara>
           </listitem>
         </itemizedlist>
@@ -105,12 +105,12 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
         <itemizedlist spacing="compact">
           <listitem>
             <simpara>
-              <classname><xref linkend="Class-PyFluxProperty"/></classname>
+              <xref linkend="Class-PyFluxProperty"/>
             </simpara>
           </listitem>
           <listitem>
             <simpara>
-              <classname><xref linkend="Class-PyEqnProperty"/></classname>
+              <xref linkend="Class-PyEqnProperty"/>
             </simpara>
           </listitem>
         </itemizedlist>

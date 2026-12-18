@@ -1,0 +1,361 @@
+<!-- 
+  This software was produced by NIST, an agency of the
+  U.S. government, and by statute is not subject to copyright in the
+  United States.  Recipients of this software assume all
+  responsibilities associated with its operation, modification and
+  maintenance. However, to facilitate maintenance we ask that before
+  distributing modified versions of this software, you first contact
+  the authors at oof_manager@nist.gov.
+-->
+
+<refentry id="Class-Cijkl" role="OOFClass">
+
+  <refnamediv>
+    <refname>Cijkl</refname>
+    <refpurpose>A symmetric rank 4 tensor</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <refsect2>
+      <title>C++ Synopsis</title>
+      <programlisting language="cpp">
+#include "engine/properties/elasticity/cijkl.h" </programlisting>
+      <classsynopsis language="cpp">
+        <ooclass>
+          <classname>Cijkl</classname>
+        </ooclass>
+        <constructorsynopsis>
+          <methodname><link linkend="Class-Cijkl-ctor">Cijkl</link></methodname>
+        </constructorsynopsis>
+        <constructorsynopsis>
+          <methodname><link linkend="Class-Cijkl-ctor">Cijkl</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>Cijkl&amp;</type>
+            <parameter>other</parameter>
+          </methodparam>
+        </constructorsynopsis>
+
+        <methodsynopsis>
+          <type>double&amp;</type>
+          <methodname><link linkend="Class-Cijkl-getitem2">operator()</link></methodname>
+          <methodparam>
+            <type>int</type>
+            <parameter>ij</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>kl</parameter>
+          </methodparam>
+        </methodsynopsis>
+
+        <methodsynopsis>
+          <type>double</type>
+          <methodname><link linkend="Class-Cijkl-getitem2">operator()</link></methodname>
+          <methodparam>
+            <type>int</type>
+            <parameter>ij</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>kl</parameter>
+          </methodparam>
+          <modifier>const</modifier>
+        </methodsynopsis>
+
+        <methodsynopsis>
+          <type>double&amp;</type>
+          <methodname><link linkend="Class-Cijkl-getitem4">operator()</link></methodname>
+          <methodparam>
+            <type>int</type>
+            <parameter>i</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>j</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>k</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>l</parameter>
+          </methodparam>
+        </methodsynopsis>
+
+        <methodsynopsis>
+          <type>double</type>
+          <methodname><link linkend="Class-Cijkl-getitem4">operator()</link></methodname>
+          <methodparam>
+            <type>int</type>
+            <parameter>i</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>j</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>k</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>l</parameter>
+          </methodparam>
+          <modifier>const</modifier>
+        </methodsynopsis>
+
+        <methodsynopsis>
+          <modifier>friend</modifier>
+          <type>SymmMatrix3</type>
+          <methodname><link
+                          linkend="Class-Cijkl-mult">operator*</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>Cijkl&amp;</type>
+            <parameter>c</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>SymmMatrix3&amp;</type>
+            <parameter>m</parameter>
+          </methodparam>
+        </methodsynopsis>
+
+        <methodsynopsis>
+          <type>Cijkl</type>
+          <methodname><link linkend="Class-Cijkl-transform">transform</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>COrientation*</type>
+            <parameter>rotation</parameter>
+          </methodparam>
+          <modifier>const</modifier>
+        </methodsynopsis>
+        
+        <methodsynopsis>
+          <void/>
+          <methodname><link linkend="Class-Cijkl-clear">clear</link></methodname>
+          <void/>
+        </methodsynopsis>
+      </classsynopsis>
+    </refsect2>
+    <refsect2>
+      <title>Python Synopsis</title>
+      <programlisting language="python">
+from ooflib.SWIG.engine.properties.elasticity.cijkl import Cijkl </programlisting>
+      <classsynopsis language="python">
+        <ooclass>
+          <classname>Cijkl</classname>
+        </ooclass>
+        <constructorsynopsis>
+          <methodname><link linkend="Class-Cijkl-ctor">__init__</link></methodname>
+          <void/>
+        </constructorsynopsis>
+        <methodsynopsis>
+          <methodname><link linkend="Class-Cijkl-setitem">__setitem__</link></methodname>
+          <methodparam>index</methodparam>
+          <methodpara>value</methodpara>
+        </methodsynopsis>
+        <methodsynopsis>
+          <methodname><link linkend="Class-Cijkl-getitem">__getitem__</link></methodname>
+          <methodparam>
+            <parameter>index</parameter>
+          </methodparam>
+        </methodsynopsis>
+        <methodsynopsis>
+          <methodname><link linkend="Class-Cijkl-mult">__mul__</link></methodname>
+          <methodparam>
+            <parameter>other</parameter>
+          </methodparam>
+        </methodsynopsis>
+        <methodsynopsis>
+          <methodname><link
+                          linkend="Class-Cijkl-transform">transform</link></methodname>
+          <methodparam>
+            <parameter>rotation</parameter>
+          </methodparam>
+        </methodsynopsis>
+        <methodsynopsis>
+          <void/>
+          <methodname><link linkend="Class-Cijkl-clear">clear</link></methodname>
+          <void/>
+        </methodsynopsis>
+      </classsynopsis>
+    </refsect2>
+
+    <refsect2>
+      <title>Source Files</title>
+      <itemizedlist spacing="compact">
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/properties/elasticity/cijkl.C</filename>:
+            C++ code
+          </simpara>
+        </listitem>
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/properties/elasticity/cijkl.h</filename>:
+            C++ header
+          </simpara>
+        </listitem>
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/properties/elasticity/cijkl.swg</filename>:
+            SWIG source
+          </simpara>
+        </listitem>
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/properties/elasticity/cijkl.spy</filename>:
+            Python code included in the SWIG output
+          </simpara>
+        </listitem>
+      </itemizedlist>
+    </refsect2>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+    <para>
+      <classname>Cijkl</classname> is a symmetric rank 4 tensor
+      suitable for use as an elastic modulus.  The values of the
+      various <link linkend="Class-Parameter-Tensor4">rank 4 tensor
+      <classname>Parameters</classname></link> are
+      <classname>Cijkl</classname> objects.
+    </para>
+  </refsection>
+
+  <refsection>
+    <title>Methods</title>
+
+    <refsection id="Class-Cijkl-ctor">
+      <title>Constructors</title>
+      <programlisting language="cpp">
+Cijkl::Cijkl();
+Cijkl::Cijkl(const Cijkl&amp; other); </programlisting>
+      <programlisting language="python">
+Cikjl() </programlisting>
+      <para>
+        The default C++ and Python constructors build a
+        <classname>Cijkl</classname> with all entries set to zero.  In
+        C++ there is also a copy constructor.
+      </para>
+    </refsection>
+    
+    <refsection id="Class-Cijkl-getitem2">
+      <title>Element access in C++ with Voigt indices</title>
+      <programlisting language="cpp">
+double operator()(int ij, int kl) const;
+double&amp; operator(int ij, int kl); </programlisting>
+      <para>
+        Return the tensor element at the
+        <varname>ij</varname>,<varname>kl</varname> position. where
+        <varname>ij</varname> and <varname>kl</varname> are <xref
+        linkend="table-voigt"/> indices from 0 to 5.
+      </para>
+      <para>
+        This method is only available in C++.
+      </para>
+    </refsection>
+    
+    <refsection id="Class-Cijkl-getitem4">
+      <title>Element access in C++ with integer indices</title>
+      <programlisting language="cpp">
+double operator()(int i, int j, int k, int l) const;
+double&amp; operator(int i, int j, int k, int l); </programlisting>
+      <para>
+        Return the tensor element at the given indices.  The arguments
+        are integers 0, 1, and 2, corresponding to axes &texx;,
+        &texy;, and &texz;.
+      </para>
+      <para>
+        This method is only available in C++.
+      </para>
+    </refsection>
+    <refsection>
+      <title>Element access in Python</title>
+      <programlisting language="python">
+Cijkl.__getitem__(self, index)
+Cijkl.__setitem__(self, index, value) </programlisting>
+      <para>
+        These methods allow tensor elements to be set using either
+        four xyz indices (integers between 0 and 2) or two <xref
+        linkend="table-voigt"/> indices (integers between 0
+        and 5).  The <varname>index</varname> argument is a list or
+        tuple of length 2 (for <xref linkend="table-voigt"/>) or 4
+        (for ints).
+      </para>
+      <para>
+        This method is only available in Python.
+      </para>
+    </refsection>
+
+    <refsection id="Class-Cijkl-mult">
+      <title>Multiplication</title>
+      <programlisting language="cpp">
+<xref linkend="Class-SymmMatrix3"/> operator*(const Cijkl&amp; c, const SymmMatrix3&amp; M); </programlisting>
+      <programlisting language="python">
+Cijkl.__mul__(self, M) </programlisting>
+      <para>
+        Multiply the <classname>Cijkl</classname> object,
+
+        <inlineequation>
+          <alt role="tex">\(C\)</alt>
+        </inlineequation>,
+
+        by the given <xref linkend="Class-SymmMatrix3"/>,
+
+        <inlineequation>
+          <alt role="tex">\(M\)</alt>
+        </inlineequation>,
+
+        to produce another <xref linkend="Class-SymmMatrix3"/>,
+
+        <inlineequation>
+          <alt role="tex">\(R\)</alt>
+        </inlineequation>
+        
+        <equation>
+          <alt role="tex">
+            \[ R_{ij} = \sum_k \sum_l C_{ijkl}M_{kl} \]
+          </alt>
+        </equation>
+      </para>
+    </refsection>
+
+    <refsection id="Class-Cijkl-transform">
+      <title>Transformation</title>
+      <programlisting language="cpp">
+Cijkl Cijkl::transform(const COrientation* rotation) const; </programlisting>
+      <programlisting language="python">
+Cijkl.transform(self, rotation) </programlisting>
+      <para>
+        <methodname>transform</methodname> returns a copy of the
+        <classname>Cijkl</classname> tensor rotated by the given
+        <varname>rotation</varname>.
+      </para>
+      <para>
+        <varname>rotation</varname> is a <xref
+        linkend="Class-COrientation"/> which converts a
+        crystal-coordinate vector to a lab-coordinate vector.
+      </para>
+    </refsection>
+    
+    <refsection id="Class-Cijkl-clear">
+      <title>Clear</title>
+        <title>Clear</title>
+      <programlisting language="cpp">
+void Cijkl::clear(); </programlisting>
+      <programlisting language="python">
+Cijkl.clear() </programlisting>
+      <para>
+        <methodname>clear</methodname> sets all tensor elements to
+        zero.
+      </para>
+    </refsection>
+        
+  </refsection>                 <!--Methods-->
+
+</refentry>

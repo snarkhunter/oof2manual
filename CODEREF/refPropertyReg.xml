@@ -172,7 +172,7 @@ from ooflib.engine.propertyregistration import PropertyRegistration</programlist
         </listitem>
         <listitem>
           <simpara>
-            Registrations for <xref linkend="Class-AuxilaryProperty">s
+            Registrations for <xref linkend="Class-AuxiliaryProperty"/>s
             should not call either function.
           </simpara>
         </listitem>
@@ -413,7 +413,7 @@ params = [<emphasis role="bold">TriclinicRank2TensorParameter</emphasis>(
               element.<footnote><para> The simplest legal
               <varname>discussion</varname> string has the form
 		      <literallayout class="monospaced">
-&lt;para&gt;blah blah blah&lt;/para&gt; </literallayout></para></footnote>
+&lt;para&gt;some text&lt;/para&gt; </literallayout></para></footnote>
  	        </para>
 	        <para>
 	          Since it's often inconvenient to include large
@@ -771,7 +771,7 @@ def PropertyRegistration.getParameter(self, name) </programlisting>
               <simpara><literal>'Color'</literal></simpara>
             </entry>
             <entry>
-              <simpara><xref linkend="Class-AuxProperty"/></simpara>
+              <simpara><xref linkend="Class-AuxiliaryProperty"/></simpara>
             </entry>
             <entry>
             </entry>
@@ -976,7 +976,7 @@ def PropertyRegistration.getParameter(self, name) </programlisting>
 		      <simpara><literal>'Orientation'</literal></simpara>
 	        </entry>
             <entry>
-              <simpara><xref linkend="Class-AuxProperty"/></simpara>
+              <simpara><xref linkend="Class-AuxiliaryProperty"/></simpara>
             </entry>
             <entry>
             </entry>

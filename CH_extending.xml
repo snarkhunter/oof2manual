@@ -1301,7 +1301,7 @@ swig_sources(
         
       </refsynopsisdiv>
       <refsection>
-        <title>Discussion</title>
+        <title>Description</title>
         <para>
           <function>swig_sources</function> is a CMake function
           defined in <filename>oofbuildtools.cmake</filename>.  It is
@@ -1456,7 +1456,7 @@ oof2-extension-setup --help     <lineannotation>Print this message</lineannotati
 Short options are -t, -m, -c, -s, -f, -l, and -h. </programlisting>
       </refsynopsisdiv>
       <refsection>
-        <title>Discussion</title>
+        <title>Description</title>
         <para>
           <function>oof2-extension-setup</function> is an executable
           script that creates files that can be edited to create some

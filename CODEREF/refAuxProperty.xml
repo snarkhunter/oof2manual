@@ -24,15 +24,15 @@
     <title>Synopses</title>
     <refsect2>
       <title>C++ Synopsis</title>
-      <literallayout class="monospaced">
-#include "engine/property.h"</literallayout>
+      <programlisting language="cpp">
+#include "engine/property.h"</programlisting>
       <classsynopsis language="cpp">
        <ooclass>
          <classname>AuxiliaryProperty</classname>
        </ooclass>
        <ooclass>
          <modifier>public</modifier>
-         <classname><xref linkend="Class-Property"/></classname>
+         <xref linkend="Class-Property"/>
        </ooclass>
        <constructorsynopsis>
          <methodname>AuxiliaryProperty</methodname>
@@ -119,8 +119,7 @@
 >>> prop.name()        <lineannotation># name() is a base class method</lineannotation>
 'Orientation:orient'
 >>> prop.orientation() <lineannotation># orientation() is defined in OrientationProp</lineannotation> 
-COrientABG(alpha=45, beta=0, gamma=10)
-      </programlisting>
+COrientABG(alpha=45, beta=0, gamma=10) </programlisting>
     </para>
     <para>
       <classname>AuxilliaryProperty</classname> defines no methods

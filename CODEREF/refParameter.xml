@@ -16,6 +16,9 @@
      Class-name will be generated automatically.  See STYLE/fonts.xsl.
 -->
 
+<!-- TODO: Add discussion of __repr__, binaryRepr, binaryRead, and
+     clone methods -->
+
 <refentry id="Class-Parameter" role="OOFClass">
   <refnamediv>
     <refname>Parameter</refname>
@@ -174,10 +177,9 @@ from ooflib.SWIG.common.coord import *
 	  both objects that describe a process in which the user enters
 	  some values and an action is performed.  A <link
 	  linkend="Section-RegisteredClasses"><classname>RegisteredClass</classname></link>'s
-	  <classname>Registration</classname> and a <link
-	  linkend="Class-Property"><classname>Property</classname></link>'s
-	  <link
-	  linkend="Class-PropertyRegistration">PropertyRegistration</link>
+	  <xref linkend="Class-Registration"/> and a <xref
+	  linkend="Class-Property"/>'s
+	  <xref linkend="Class-PropertyRegistration"/>
 	  are similar: they take user-specified data and create an object
 	  of some sort.  In all these cases, the programmer has to specify
 	  in advance the form of the input expected from the user.  This
@@ -208,15 +210,15 @@ params=[StringParameter(name='filename', tip='Write to this file'),
 	  called <varname>filename</varname> and
 	  <varname>threshold</varname>, whose value would be extracted
 	  from the <classname>Parameter</classname> objects after being
-	  set by the user.  <classname>PropertyRegistrations</classname>
-	  and <classname>RegisteredClass</classname>
-	  <classname>Registrations</classname> work just the same way:
-	  they have a list of <classname>Parameters</classname> that
-	  specifies the type and name of the arguments to the
-	  <classname>Property</classname> or
-	  <classname>RegisteredClass</classname> constructor. The
-	  registration mechanism extracts the values from the
-	  <classname>Parameters</classname> and passes them to the
+	  set by the user.  <xref
+	  linkend="Class-PropertyRegistrations"/>s and <xref
+	  linkend="Class-RegisteredClass"/> <xref
+	  linkend="Class-Registrations"/> work just the same way: they
+	  have a list of <classname>Parameters</classname> that specifies
+	  the type and name of the arguments to the <xref
+	  linkend="Property"/> or <xref linkend="Class-RegisteredClass"/>
+	  constructor. The registration mechanism extracts the values from
+	  the <classname>Parameters</classname> and passes them to the
 	  constructor when building an object.
     </para>
     <para>
