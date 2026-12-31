@@ -383,29 +383,36 @@ class ImageReplacerHTML(html.parser.HTMLParser):
             else:
                 # Starting a new line.
                 self.awfset = 0
-            # Find the end of the <img> tag.  The tag isn't closed
-            # with "/> or "</img>", so just look for ">".  Assume that
-            # it's on the same line, since that seems to be where
-            # docbook always puts it.
-            #
-            # If we use docbook in xhtml mode, it creates correctly
-            # closed <img> tags, and we could use
-            # HTMLParser.handle_startendtag() instead of searching for
-            # the end ">" manually.  This would presumably be more
-            # robust, in case any attributes in the <img> contained
-            # ">".  But xhtml mode produces terrible output for class
-            # synopses and program listings, so we're sticking with
-            # html for now.
-            endpos = line.find(">", startpos)
+                
+            # Find the closing ">", which might not be on the same line.
+            endlineno = lineno
+            search_start = startpos
+            while endlineno < len(self.lines):
+                endpos = self.lines[endlineno].find(">", search_start)
+                if endpos != -1:
+                    break
+                endlineno += 1
+                search_start = 0
             assert endpos != -1
             endpos += 1         # one past the closing >
-            replaced = line[startpos:endpos]
-            replacement = self.mathdict[gifname]
-            self.lines[lineno] = (line[:startpos] + replacement + line[endpos:])
-            # Prepare for more <img> tags in this line
-            self.awfset += len(replacement) - len(replaced)
-            self.lastline = lineno
 
+            if endlineno == lineno:
+                replaced = line[startpos:endpos]
+                self.lines[lineno] = (line[:startpos] +
+                                      replacement +
+                                      line[endpos:])
+                self.awfset += len(replacement) - len(replaced)
+            else:
+                # Put replacement at the start of the tag, blank out
+                # middle lines, and trim the consumed prefix from
+                # endlineno so any later <img> on endlineno still
+                # matches its reported line number.
+                self.lines[lineno] = line[:startpos] + replacement
+                for mid in range(lineno + 1, endlineno):
+                    self.lines[mid] = ""
+                self.lines[endlineno] = self.lines[endlineno][endpos:]
+                self.awfset = -endpos
+            self.lastline = endlineno
 
 def process_html(dirname, mathdict):
     for htmlfilename in os.listdir(dirname):
@@ -417,6 +424,8 @@ def process_html(dirname, mathdict):
                         os.path.join(dirname, htmlfilename+".bak"))
             
             htmlfile = open(os.path.join(dirname, htmlfilename), mode="r")
+            print(f"Processing {os.path.join(dirname, htmlfilename)}",
+                  file=sys.stderr)
             htmltext = htmlfile.read()
             htmlfile.close()
             parser = ImageReplacerHTML(basename, mathdict)

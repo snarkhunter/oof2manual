@@ -95,14 +95,7 @@ TEMP_DIR ?= tmpdir
 # oof2_api.xml, and oof2_api.ml is always rebuilt.
 
 
-SAXON = ../xsl/java/saxon.jar
-## TODO: More up-to-date saxon from MacPorts raises lots of warnings
-## and errors.  Is there any point in updating?
-#SAXON = /opt/local/share/java/saxon-he.jar
-
-## TODO: Try xsltproc instead of saxon.
-
-local: $(TEMP_DIR) saxonize.web texify_mathml figs 
+local: $(TEMP_DIR) apply-xslt-web texify_mathml figs 
 	python webwrap.py --from=$(TEMP_DIR) --to=$(WEB_DIR)/$(WEB_SUBDIR) --styledir=STYLE --exclude=.tex,.dvi,.aux,.log,.bak
 	touch local
 
@@ -122,21 +115,29 @@ publish-draft: local
 
 # Build the file that users can download to create a local copy of
 # the manual.  
-oof2man.tgz: $(TEMP_DIR) saxonize.ext texify_mathml figs 
+oof2man.tgz: $(TEMP_DIR) apply-xslt-ext texify_mathml figs 
 	-mkdir $(WEB_SUBDIR)
 	python webwrap.py --from=$(TEMP_DIR) --to=$(WEB_SUBDIR) --styledir=STYLE --exclude=.tex,.dvi,.aux,.log
 	tar -czf $(WEB_SUBDIR).tgz $(WEB_SUBDIR)
 	-rm -rf $(WEB_SUBDIR)
 
-saxonize.web: #oof2_api.xml
-	mkdir $(TEMP_DIR)/equations
-	(cd $(TEMP_DIR); rm -f *.html; java -jar $(SAXON) ../man_oof2.xml ../xsl/oofchunk.xsl nist.exit.script=1)
+# TODO: switch to xinclude.  Gemini says (Note: Include --xinclude if
+# man_oof2.xml pulls in sub-files via XInclude; if it only uses DTD
+# entities, --nonet and XML_CATALOG_FILES handle those automatically.)
 
-saxonize.ext: #oof2_api.xml
+apply-xslt-web: #oof2_api.xml
+	mkdir $(TEMP_DIR)/equations
+	(cd $(TEMP_DIR);  XML_CATALOG_FILES=/opt/local/etc/xml/catalog xsltproc \
+	  --nonet \
+	  --xinclude \
+	  --stringparam nist.exit.script 1 \
+	  ../xsl/oofchunk.xsl ../man_oof2.xml)
+
+apply-xslt-ext: #oof2_api.xml
 	(cd $(TEMP_DIR); rm -f *.html; java -jar $(SAXON) ../man_oof2.xml ../xsl/oofchunk.xsl)
 
 
-texify_mathml: saxonize.web
+texify_mathml: apply-xslt-web
 	python converteqns.py --tempdir=$(TEMP_DIR) --equations=tex-math-equations.tex --inlines=tex-math-inlines.tex
 
 # # -------------------
@@ -193,13 +194,7 @@ equations:
 	(cd $(TEMP_DIR); latex tex-math-equations.tex && $(DVI2BITMAP) tex-math-equations)
 	python webwrap.py --from=$(TEMP_DIR) --to=$(WEB_DIR)/$(WEB_SUBDIR) --styledir=STYLE --exclude=.tex,.dvi,.aux,.log
 
-#pdf: $(XMLFILES)
-#	#docbook2pdf -l /sw/share/sgml/dsssl/docbook-dsssl-nwalsh/dtds/decls/xml.dcl man_oof2.xml 
-#	xsltproc -o man_oof2.fo --stringparam fop.extensions 1 /sw/share/xml/xsl/docbook-xsl/fo/docbook.xsl man_oof2.xml
-#	fop man_oof2.fo -pdf man_oof2.pdf
-
-#rtf: $(XMLFILES)
-#	docbook2rtf -l dtd/xml.dcl man_oof2.xml 
+########################################
 
 test.html: test.xml
 	docbook2html  -l dtd/xml.dcl test.xml

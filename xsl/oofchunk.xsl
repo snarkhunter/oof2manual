@@ -1,6 +1,6 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-                		xmlns:exsl="http://exslt.org/common"
-		version="1.0"
+                xmlns:exsl="http://exslt.org/common"
+		        version="1.0"
                 exclude-result-prefixes="exsl">
 
   <!--
@@ -23,14 +23,16 @@
   <xsl:param name="use.id.as.filename" select="1"/>
   <xsl:param name="chunk.section.depth" select="1"/>
   <xsl:param name="chunk.first.sections" select="1"/>
-
+  
+  <xsl:param name="chunker.output.encoding" select="'UTF-8'"/>
+  
   <!-- =========================================== -->
 
   <!-- Modified copy of the chunk template from chunk-common.xsl.  We
        want some <section>s to always be chunks, independent of their
        nesting depth. -->
 
-  <xsl:template name="chunk" priority="1">
+  <xsl:template name="chunk">
     <xsl:param name="node" select="."/>
     <!-- returns 1 if $node is a chunk -->
   
