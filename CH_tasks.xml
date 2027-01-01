@@ -8,6 +8,11 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "definitions.xml">
+  %oof2-entities;
+]>
 
 <chapter id="Chapter-Tasks">
   <title>Task Pages</title>
@@ -83,23 +88,22 @@
   </section>
 
   <!-- If a new file is imported here, add it to xmlfilelist -->
-  &TPmicro;
-  &TPimage;
-  &TPpixsel;
-  &TPactive;
-  &TPmaterial;
-  <!-- &TPinterfaces; -->
-  &TPskel;
-  &TPpinnodes;
-  &TPskelsel;
-  &TPskelbdy;
-  &TPfemesh;
-  &TPfields;
-  &TPbdycond;
-  &TPscheduled;
-  &TPsolver;
-  &TPanalysis;
-  &TPbdyanalysis;
-
+  <xi:include href="SN_micro.xml"/>
+  <xi:include href="SN_image.xml"/>
+  <xi:include href="SN_pixelsel.xml"/>
+  <xi:include href="SN_active.xml"/>
+  <xi:include href="SN_material.xml"/>
+  <!-- <xi:include href="SN_interfaces.xml"/> -->
+  <xi:include href="SN_skel.xml"/>
+  <xi:include href="SN_pinnodes.xml"/>
+  <xi:include href="SN_skelsel.xml"/>
+  <xi:include href="SN_skelbdy.xml"/>
+  <xi:include href="SN_femesh.xml"/>
+  <xi:include href="SN_fields.xml"/>
+  <xi:include href="SN_bdycond.xml"/>
+  <xi:include href="SN_scheduledout.xml"/>
+  <xi:include href="SN_solver.xml"/>
+  <xi:include href="SN_analysis.xml"/>
+  <xi:include href="SN_bdyanalysis.xml"/>
 </chapter>
 

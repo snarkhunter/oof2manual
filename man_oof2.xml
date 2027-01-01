@@ -2,31 +2,9 @@
 <!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
 "file:dtd/docbook-xml-4.5/docbookx.dtd"
  [
+<!ENTITY % oof2-entities SYSTEM "definitions.xml">
+  %oof2-entities;
 
-<!ENTITY % local.smallcptr.char.mix "|link">
-
-<!ENTITY overview SYSTEM "CH_overview.xml">
-<!ENTITY starting SYSTEM "CH_starting.xml">
-<!ENTITY concepts SYSTEM "CH_concepts.xml">
-<!ENTITY tasks SYSTEM "CH_tasks.xml">
-<!ENTITY TPmicro SYSTEM "SN_micro.xml">
-<!ENTITY TPimage SYSTEM "SN_image.xml">
-<!ENTITY TPpixsel SYSTEM "SN_pixelsel.xml">
-<!ENTITY TPactive SYSTEM "SN_active.xml">
-<!ENTITY TPmaterial SYSTEM "SN_material.xml">
-<!ENTITY TPinterfaces SYSTEM "SN_interfaces.xml">
-<!ENTITY TPskel SYSTEM "SN_skel.xml">
-<!ENTITY TPpinnodes SYSTEM "SN_pinnodes.xml">
-<!ENTITY TPskelsel SYSTEM "SN_skelsel.xml">
-<!ENTITY TPskelbdy SYSTEM "SN_skelbdy.xml">
-<!ENTITY TPfemesh SYSTEM "SN_femesh.xml">
-<!ENTITY TPfields SYSTEM "SN_fields.xml">
-<!ENTITY TPbdycond SYSTEM "SN_bdycond.xml">
-<!ENTITY TPscheduled SYSTEM "SN_scheduledout.xml">
-<!ENTITY TPsolver SYSTEM "SN_solver.xml">
-<!ENTITY TPanalysis SYSTEM "SN_analysis.xml">
-<!ENTITY TPbdyanalysis SYSTEM "SN_bdyanalysis.xml">
-<!ENTITY graphics SYSTEM "CH_graphics.xml">
 <!ENTITY TBviewer SYSTEM "TB_viewer.xml">
 <!ENTITY TBpixelinfo SYSTEM "TB_pixelinfo.xml">
 <!ENTITY TBpixelselection SYSTEM "TB_pixelsel.xml">
@@ -36,7 +14,6 @@
 <!ENTITY TBpinnodes SYSTEM "TB_pinnodes.xml">
 <!ENTITY TBmeshinfo SYSTEM "TB_meshinfo.xml">
 <!ENTITY TBmeshcs SYSTEM "TB_meshcs.xml">
-<!ENTITY windows SYSTEM "CH_windows.xml">
 <!ENTITY oof2_api SYSTEM "oof2_api.xml">
 <!ENTITY extending SYSTEM "CH_extending.xml">
 <!ENTITY coding SYSTEM "CH_coding.xml">
@@ -60,7 +37,6 @@
 <!ENTITY refOutput SYSTEM "CODEREF/refOutput.xml">
 <!ENTITY refOutputVal SYSTEM "CODEREF/refOutputVal.xml">
 <!ENTITY refParameter SYSTEM "CODEREF/refParameter.xml">
-<!ENTITY refParameter SYSTEM "CODEREF/refParameter.xml">
 <!ENTITY refPhysicalProperty SYSTEM "CODEREF/refPhysicalProperty.xml">
 <!ENTITY refProperty SYSTEM "CODEREF/refProperty.xml">
 <!ENTITY refPropertyReg SYSTEM "CODEREF/refPropertyReg.xml">
@@ -70,181 +46,6 @@
 <!ENTITY refgetField SYSTEM "CODEREF/refgetField.xml">
 <!ENTITY appendices SYSTEM "appendices.xml">
 
-
-<!ENTITY oof2 "<application>OOF2</application>">
-<!ENTITY oof1 "<application>OOF1</application>">
-
-<!ENTITY mesh "<link
-linkend='Section-Concepts-Mesh'><classname>Mesh</classname></link>">
-<!ENTITY meshes "<link
-linkend='Section-Concepts-Mesh'><classname>Meshes</classname></link>">
-
-<!ENTITY subproblem "<link
-linkend='Section-Concepts-Subproblems'><classname>SubProblem</classname></link>">
-<!ENTITY subproblems "<link
-linkend='Section-Concepts-Subproblems'><classname>SubProblems</classname></link>">
-
-<!ENTITY skel "<link
-linkend='Section-Concepts-Skeleton'><classname>Skeleton</classname></link>">
-<!ENTITY skels "<link
-linkend='Section-Concepts-Skeleton'><classname>Skeletons</classname></link>">
-
-<!ENTITY elem "<link
-linkend='Section-Concepts-Skeleton-Element'><classname>Element</classname></link>">
-<!ENTITY elems "<link
-linkend='Section-Concepts-Skeleton-Element'><classname>Elements</classname></link>">
-
-<!ENTITY node "<link
-linkend='Section-Concepts-Skeleton-Node'><classname>Node</classname></link>">
-<!ENTITY nodes "<link
-linkend='Section-Concepts-Skeleton-Node'><classname>Nodes</classname></link>">
-
-<!ENTITY sgmt "<link
-linkend='Section-Concepts-Skeleton-Segment'><classname>Segment</classname></link>">
-<!ENTITY sgmts "<link
-linkend='Section-Concepts-Skeleton-Segment'><classname>Segments</classname></link>">
-
-<!ENTITY image "<link
-linkend='Section-Concepts-Microstructure-Image'><classname>Image</classname></link>">
-<!ENTITY images "<link
-linkend='Section-Concepts-Microstructure-Image'><classname>Images</classname></link>">
-
-<!ENTITY micro "<link
-linkend='Section-Concepts-Microstructure'><classname>Microstructure</classname></link>">
-<!ENTITY micros "<link
-linkend='Section-Concepts-Microstructure'><classname>Microstructures</classname></link>">
-
-<!ENTITY active "<link
-linkend='Section-Concepts-Microstructure-ActiveArea'>Active Area</link>">
-<!ENTITY actives "<link
-linkend='Section-Concepts-Microstructure-ActiveArea'>Active
-Areas</link>">
-
-<!ENTITY pixelgroup "<link
-linkend='Section-Concepts-Microstructure-Pixel_Group'><classname>PixelGroup</classname></link>">
-<!ENTITY pixelgroups "<link
-linkend='Section-Concepts-Microstructure-Pixel_Group'><classname>PixelGroups</classname></link>">
-
-<!ENTITY nodegroup "<link
-linkend='Section-Concepts-Skeleton-Groups'><classname>NodeGroup</classname></link>">
-<!ENTITY nodegroups "<link
-linkend='Section-Concepts-Skeleton-Groups'><classname>NodeGroups</classname></link>">
-
-<!ENTITY elemgroup "<link
-linkend='Section-Concepts-Skeleton-Groups'><classname>ElementGroup</classname></link>">
-<!ENTITY elemgroups "<link
-linkend='Section-Concepts-Skeleton-Groups'><classname>ElementGroups</classname></link>">
-
-<!ENTITY sgmtgroup "<link
-linkend='Section-Concepts-Skeleton-Groups'><classname>SegmentGroup</classname></link>">
-<!ENTITY sgmtgroups "<link
-linkend='Section-Concepts-Skeleton-Groups'><classname>SegmentGroups</classname></link>">
-
-<!ENTITY material "<link
-linkend='Section-Concepts-Material'><classname>Material</classname></link>">
-<!ENTITY materials "<link
-linkend='Section-Concepts-Material'><classname>Materials</classname></link>">
-
-<!ENTITY property "<link
-linkend='Section-Concepts-Property'><classname>Property</classname></link>">
-<!ENTITY properties "<link
-linkend='Section-Concepts-Property'><classname>Properties</classname></link>">
-
-<!ENTITY field "<link linkend='Section-Concepts-Mesh-Field'><classname>Field</classname></link>">
-<!ENTITY fields "<link linkend='Section-Concepts-Mesh-Field'><classname>Fields</classname></link>">
-
-<!ENTITY flux "<link linkend='Section-Concepts-Mesh-Flux'><classname>Flux</classname></link>">
-<!ENTITY fluxes "<link linkend='Section-Concepts-Mesh-Flux'><classname>Fluxes</classname></link>">
-
-<!ENTITY equation "<link linkend='Section-Concepts-Mesh-Equation'><classname>Equation</classname></link>">
-<!ENTITY equations "<link linkend='Section-Concepts-Mesh-Equation'><classname>Equations</classname></link>">
-
-<!--
-Entities defining links to classes in CH_coding.xml use the class name,
-with capital letters, which distinguishes them from entities defining
-links to the general discussions in CH_concepts.xml.
--->
-
-<!ENTITY ArithmeticOutputVal "<link linkend='Class-ArithmeticOutputVal'><classname>ArithmeticOutputVal</classname></link>">
-<!ENTITY ArithmeticOutputValue "<link linkend='Class-ArithmeticOutputValue'><classname>ArithmeticOutputValue</classname></link>">
-<!ENTITY Components "<link linkend='Class-Components'><classname>Components</classname></link>">
-<!ENTITY ComponentIterator "<link linkend='Class-ComponentIterator'><classname>ComponentIterator</classname></link>">
-<!ENTITY ComponentIteratorP "<link linkend='Class-ComponentIteratorP'><classname>ComponentIteratorP</classname></link>">
-<!ENTITY DegreeOfFreedom "<link linkend='Class-dof><classname>DegreeOfFreedom</classname></link>">
-<!ENTITY Element "<link linkend='Class-Element'><classname>Element</classname></link>">
-<!ENTITY ElementData "<link linkend='Class-ElementData'><classname>ElementData</classname></link>">
-<!ENTITY Elements "<link linkend='Class-Element'><classname>Elements</classname></link>">
-<!ENTITY ElementFuncNodeIterator "<link linkend='Class-ElementFuncNodeIterator'><classname>ElementFuncNodeIterator</classname></link>">
-<!ENTITY Equation "<link linkend='Class-Equation'><classname>Equation</classname></link>">
-<!ENTITY Equations "<link linkend='Class-Equation'><classname>Equations</classname></link>">
-<!ENTITY FEMesh "<link linkend='Class-FEMesh'><classname>FEMesh</classname></link>">
-<!ENTITY Field "<link linkend='Class-Field'><classname>Field</classname></link>">
-<!ENTITY FieldIndex "<link linkend='Class-FieldIndex'><classname>FieldIndex</classname></link>">
-<!ENTITY FieldIndexes "<link linkend='Class-FieldIndex'><classname>FieldIndexes</classname></link>">
-<!ENTITY Fields "<link linkend='Class-Field'><classname>Fields</classname></link>">
-<!ENTITY Flux "<link linkend='Class-Flux'><classname>Flux</classname></link>">
-<!ENTITY Fluxes "<link linkend='Class-Flux'><classname>Fluxes</classname></link>">
-<!ENTITY FuncNode "<link linkend='Class-FuncNode'><classname>FuncNode</classname></link>">
-<!ENTITY IndexP "<link linkend='Class-IndexP'><classname>IndexP</classname></link>">
-<!ENTITY Node "<link linkend='Class-Node'><classname>Node</classname></link>">
-<!ENTITY Nodes "<link linkend='Class-Node'><classname>Nodes</classname></link>">
-<!ENTITY OutputVal "<link linkend='Class-OutputVal'><classname>OutputVal</classname></link>">
-<!ENTITY OutputVals "<link linkend='Class-OutputVal'><classname>OutputVals</classname></link>">
-<!ENTITY OutputValue "<link linkend='Class-OutputValue'><classname>OutputValue</classname></link>">
-<!ENTITY OutputValues "<link linkend='Class-OutputValue'><classname>OutputValues</classname></link>">
-<!ENTITY Planarity "<link linkend='Class-Planarity'><classname>Planarity</classname></link>">
-<!ENTITY Property "<link linkend='Class-Property'><classname>Property</classname></link>">
-<!ENTITY Properties "<link linkend='Class-Property'><classname>Properties</classname></link>">
-
-<!ENTITY layer "<link linkend='Section-Graphics-Layer'><classname>Layer</classname></link>">
-<!ENTITY layers "<link linkend='Section-Graphics-Layer'><classname>Layers</classname></link>">
-
-<!ENTITY Acal "<inlineequation><alt role='tex'>\(\mathcal{A}\)</alt></inlineequation>">
-<!ENTITY Ccal "<inlineequation><alt role='tex'>\(\mathcal{C}\)</alt></inlineequation>">
-<!ENTITY Dcal "<inlineequation><alt role='tex'>\(\mathcal{D}\)</alt></inlineequation>">
-<!ENTITY Cmatrix "<inlineequation><alt role='tex'>\(\bf C\)</alt></inlineequation>">
-<!ENTITY Kcal "<inlineequation><alt role='tex'>\(\mathcal{K}\)</alt></inlineequation>">
-<!ENTITY Kmatrix "<inlineequation><alt role='tex'>\(\bf K\)</alt></inlineequation>">
-<!ENTITY Mmatrix "<inlineequation><alt role='tex'>\(\bf M\)</alt></inlineequation>">
-<!ENTITY ahat "<inlineequation><alt role='tex'>\(\hat{\mathrm{\bf a}}\)</alt></inlineequation>">
-<!ENTITY alpha "<inlineequation><alt role='tex'>\(\alpha\)</alt></inlineequation>">
-<!ENTITY beta "<inlineequation><alt role='tex'>\(\beta\)</alt></inlineequation>">
-<!ENTITY bhat "<inlineequation><alt role='tex'>\(\hat{\mathrm{\bf b}}\)</alt></inlineequation>">
-<!ENTITY boldx "<inlineequation><alt role='tex'>\({\bf x}\)</alt></inlineequation>">
-<!ENTITY chat "<inlineequation><alt role='tex'>\(\hat{\mathrm{\bf c}}\)</alt></inlineequation>">
-<!ENTITY gamma "<inlineequation><alt role='tex'>\(\gamma\)</alt></inlineequation>">
-<!ENTITY gradphi "<inlineequation><alt role='tex'>\(\nabla\varphi\)</alt></inlineequation>">
-<!ENTITY gradphidot "<inlineequation><alt role='tex'>\(\partial\nabla\varphi/\partial t\)</alt></inlineequation>">
-<!ENTITY nu "<inlineequation><alt role='tex'>\(\nu\)</alt></inlineequation>">
-<!ENTITY phi "<inlineequation><alt role='tex'>\(\phi\)</alt></inlineequation>">
-<!ENTITY psi "<inlineequation><alt role='tex'>\(\psi\)</alt></inlineequation>">
-<!ENTITY sigma "<inlineequation><alt role='tex'>\(\sigma\)</alt></inlineequation>">
-<!ENTITY sigma0 "<inlineequation><alt role='tex'>\(\sigma^0\)</alt></inlineequation>">
-<!ENTITY sigma1 "<inlineequation><alt role='tex'>\(\sigma^1\)</alt></inlineequation>">
-<!ENTITY texi "<inlineequation><alt role='tex'>\(i\)</alt></inlineequation>">
-<!ENTITY texj "<inlineequation><alt role='tex'>\(j\)</alt></inlineequation>">
-<!ENTITY texk "<inlineequation><alt role='tex'>\(k\)</alt></inlineequation>">
-<!ENTITY texu "<inlineequation><alt role='tex'>\(u\)</alt></inlineequation>">
-<!ENTITY texx "<inlineequation><alt role='tex'>\(x\)</alt></inlineequation>">
-<!ENTITY texy "<inlineequation><alt role='tex'>\(y\)</alt></inlineequation>">
-<!ENTITY texz "<inlineequation><alt role='tex'>\(z\)</alt></inlineequation>">
-
-<!ENTITY theta "<inlineequation><alt role='tex'>\(\theta\)</alt></inlineequation>">
-<!ENTITY phiknu "<inlineequation><alt role='tex'>\(\varphi_{k\nu}\)</alt></inlineequation>">
-<!ENTITY nu "<inlineequation><alt role='tex'>\(\nu\)</alt></inlineequation>">
-<!ENTITY varphi "<inlineequation><alt role='tex'>\(\varphi\)</alt></inlineequation>" >
-<!ENTITY varphidot "<inlineequation><alt role='tex'>\(\partial\varphi/\partial t\)</alt></inlineequation>">
-<!ENTITY xhat "<inlineequation><alt role='tex'>\(\hat{\mathrm{\bf x}}\)</alt></inlineequation>">
-<!ENTITY yhat "<inlineequation><alt role='tex'>\(\hat{\mathrm{\bf y}}\)</alt></inlineequation>">
-<!ENTITY zhat "<inlineequation><alt role='tex'>\(\hat{\mathrm{\bf z}}\)</alt></inlineequation>">
-
-<!ENTITY oof2rc "<link linkend='Section-oof2rc'><filename>.oof2rc</filename></link>">
-<!ENTITY hellip "&#8230;">
-<!ENTITY emdash "&#x2014;">
-
-<!ENTITY skimage "<ulink url='https://scikit-image.org/' role='external'>scikit-image</ulink>">
-
-<!ENTITY automatic "<link linkend='Object-automatic'><userinput>automatic</userinput></link>">
 
 ]>
 
@@ -266,7 +67,7 @@ links to the general discussions in CH_concepts.xml.
     M-x nxml-parent-document-set
     -->
 
-<book>
+<book xmlns:xi="http://www.w3.org/2001/XInclude">
   <bookinfo>
     <title>The OOF2 Manual</title>
     <subtitle>Revision 5.0.0 for OOF2 Version 2.4.0</subtitle>
@@ -291,12 +92,12 @@ links to the general discussions in CH_concepts.xml.
         <xi:include href="CH_overview.xml"/>
         </root>
     -->
-    &overview;
-    &starting;
-    &concepts;
-    &tasks;
-    &graphics;
-    &windows;
+    <xi:include href="CH_overview.xml"/>
+    <xi:include href="CH_starting.xml"/>
+    <xi:include href="CH_concepts.xml"/>
+    <xi:include href="CH_tasks.xml"/>
+    <xi:include href="CH_graphics.xml"/>
+    <xi:include href="CH_windows.xml"/>
   </part>
 
   <!-- TODO: Rearrange the parts.  It doesn't make sense to have only
@@ -313,7 +114,7 @@ links to the general discussions in CH_concepts.xml.
        Part IV:
             Extending
   -->
-  <part>
+  <!-- <part>
     <title>&oof2; Command Reference</title>
     <partintro>
       <para>
@@ -325,7 +126,7 @@ links to the general discussions in CH_concepts.xml.
     </partintro>
     &oof2_api;
   </part>
-
+  
   <part id="part-extending">
     <title>Extending &oof2;</title>
     <partintro>
@@ -357,8 +158,8 @@ links to the general discussions in CH_concepts.xml.
     &coding;
     &extendingref;
   </part>
-
-  &appendices;
+  
+  &appendices; -->
 
   
 </book>

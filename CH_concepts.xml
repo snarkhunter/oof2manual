@@ -8,6 +8,12 @@
     the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "definitions.xml">
+  %oof2-entities;
+]>
+
 <chapter id="Chapter-Concepts">
   <title>&oof2; Concepts</title>
   <para>

@@ -8,6 +8,13 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE section PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "definitions.xml">
+  %oof2-entities;
+]>
+
+
 <THIS PAGE NEEDS TO BE REWRITTEN. 
 IT'S CURRENTLY COMMENTED OUT in CH_tasks.xml and xmlfilelist />
   <section id="Section-Tasks-Interfaces">
