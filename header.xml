@@ -8,4 +8,16 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!--
+    This file should be pasted into all xml files.
+    Change "chapter" in the line below to outermost tag for xml file.
+    Add "../" as appropriate to find definitions.xml.
+-->
+
+<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "definitions.xml">
+  %oof2-entities;
+]>
+
 
