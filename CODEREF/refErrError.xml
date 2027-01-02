@@ -8,252 +8,352 @@
   the authors at oof_manager@nist.gov.
 -->
 
-<refentry id="Class-ErrError">
+<!-- TODO: Docs for WRAP_OOFERROR_CLASS -->
+
+<!-- TODO: Rationalize the error classes
+
+     Why is ErrBadIndex a programming error, but ErrBoundsError is
+     not? How are they different?   Both seem to be used for bad
+     vector/tensor indices.  BoundsError is also used for pixels out
+     of bounds.
+-->
+
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+<refentry id="Class-ErrError" role="OOFClass">
   <refnamediv>
 	<refname>ErrError</refname>
 	<refpurpose>Classes and functions for handling exceptions</refpurpose>
   </refnamediv>
-      <refsynopsisdiv>
-	    <title>Synopses</title>
-	    <refsect2>
-	      <title>C++ Synopsis</title>
-	      <programlisting>
+  <refsynopsisdiv>
+	<title>Synopses</title>
+	<refsect2>
+	  <title>C++ Synopsis</title>
+	  <programlisting language="cpp">
 #include "common/ooferror.h" </programlisting>
-	      <classsynopsis language="cpp">
-	        <ooclass>
-	          <classname>ErrError</classname>
-	        </ooclass>
-	        <methodsynopsis>
-	          <modifier>virtual</modifier>
-	          <type>std::string</type>
-	          <methodname>pythonequiv</methodname>
-	          <void/>
-	        </methodsynopsis>
-	        <methodsynopsis>
-	          <modifier>virtual</modifier>
-	          <type>std::string</type>
-	          <methodname>message</methodname>
-	          <void/>
-	        </methodsynopsis>
-	      </classsynopsis>      <!-- ErrError -->
-	      <classsynopsis language="cpp">
-	        <ooclass>
-	          <modifier>template &lt;class E&gt;</modifier>
-	          <classname>ErrErrorBase</classname>
-	        </ooclass>
-	        <ooclass>
-	          <modifier>public</modifier>
-	          <classname>ErrError</classname>
-	        </ooclass>
-	      </classsynopsis><!-- ErrErrorBase -->
-	      <para>
-	        The following subclasses are all derived from the
-	        <classname>ErrErrorBase</classname> template, but the base
-	        class has been omitted here for clarity.
-	      </para>
-	      <classsynopsis language="cpp">
-	        <ooclass>
-	          <classname><link linkend="Class-ErrProgrammingError">ErrProgrammingError</link></classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodname>ErrProgrammingError</methodname>
-	          <methodparam>
-		        <type>const std::string&amp;</type>
-		        <parameter>filename</parameter>
-	          </methodparam>
-	          <methodparam>
-		        <type>int</type>
-		        <parameter>line</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	        <constructorsynopsis>
-	          <methodname>ErrProgrammingError</methodname>
-	          <methodparam>
-		        <type>const std::string&amp;</type>
-		        <parameter>message</parameter>
-	          </methodparam>
-	          <methodparam>
-		        <type>const std::string&amp;</type>
-		        <parameter>filename</parameter>
-	          </methodparam>
-	          <methodparam>
-		        <type>int</type>
-		        <parameter>line</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	      </classsynopsis>      <!-- ErrProgrammingError -->
-	      <classsynopsis language="cpp">
-	        <ooclass>
-	          <classname><link linkend="Class-ErrIndexError">ErrIndexError</link></classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodname>ErrIndexError</methodname>
-	          <methodparam>
-		        <type>const std::string&amp;</type>
-		        <parameter>message</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	      </classsynopsis>      <!-- ErrIndexError -->
-	      <classsynopsis language="cpp">
-	        <ooclass>
-	          <classname><link linkend="Class-ErrUserError">ErrUserError</link></classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodname>ErrUserError</methodname>
-	          <methodparam>
-		        <type>const std::string&amp;</type>
-		        <parameter>message</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	      </classsynopsis><!-- ErrUserError -->
-	      <classsynopsis language="cpp">
-	        <ooclass>
-	          <classname><link linkend="Class-ErrSetupError">ErrSetupError</link></classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodname>ErrSetupError</methodname>
-	          <methodparam>
-		        <type>const std::string&amp;</type>
-		        <parameter>message</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	      </classsynopsis><!-- ErrSetupError -->
-	    </refsect2><!-- C++ Synopsis -->
-	    <refsect2>
-	      <title>Python Synopsis</title>
-	      <programlisting>
-from ooflib.SWIG.common.ooferror import ErrProgrammingError
-from ooflib.SWIG.common.ooferror import ErrIndexError
-from ooflib.SWIG.common.ooferror import ErrUserError
-from ooflib.SWIG.common.ooferror import ErrSetupError </programlisting>
-     	  <classsynopsis language="python">
-	        <ooclass>
-	          <classname><link linkend="Class-ErrProgrammingError">ErrProgrammingError</link></classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodparam>
-		        <parameter>message</parameter>
-	          </methodparam>
-	          <methodparam>
-		        <parameter>filename</parameter>
-	          </methodparam>
-	          <methodparam>
-		        <parameter>line</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	      </classsynopsis>      <!-- ErrProgrammingError -->
-	      <classsynopsis language="python">
-	        <ooclass>
-	          <classname><link linkend="Class-ErrPyProgrammingError">ErrPyProgrammingError</link></classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodparam>
-		        <parameter>message</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	      </classsynopsis><!-- ErrPyProgrammingError -->
-	      <classsynopsis language="python">
-	        <ooclass>
-	          <classname><link linkend="Class-ErrIndexError">ErrIndexError</link></classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodparam>
-		        <parameter>message</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	      </classsynopsis><!-- ErrIndexError -->
-	      <classsynopsis language="python">
-	        <ooclass>
-	          <classname><link linkend="Class-ErrUserError">ErrUserError</link></classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodparam>
-		        <parameter>message</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	      </classsynopsis><!-- ErrUserError -->
-	      <classsynopsis language="python">
-	        <ooclass>
-	          <classname><link linkend="Class-ErrSetupError">ErrSetupError</link></classname>
-	        </ooclass>
-	        <constructorsynopsis>
-	          <methodparam>
-		        <parameter>message</parameter>
-	          </methodparam>
-	        </constructorsynopsis>
-	      </classsynopsis><!-- ErrSetupError -->
-	      <programlisting>
+
+     <!-- class ErrError -->
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname>ErrError</classname>
+	    </ooclass>
+        <ooclass>
+          <modifier>public</modifier>
+          <classname><link linkend="Class-PythonExportable">PythonExportable&lt;ErrError&gt;</link></classname>
+        </ooclass>
+	    <methodsynopsis>
+	      <modifier>virtual</modifier>
+	      <type>std::string</type>
+	      <methodname><link linkend="Class-ErrError-pythonequiv">pythonequiv</link></methodname>
+	      <void/>
+	    </methodsynopsis>
+	    <methodsynopsis>
+	      <modifier>virtual</modifier>
+	      <type>std::string</type>
+	      <methodname>message</methodname>
+	      <void/>
+	    </methodsynopsis>
+	  </classsynopsis>      <!-- ErrError -->
+
+      <!-- class ErrErrorBase -->
+	  <classsynopsis language="cpp">
+        <classsynopsisinfo>template &lt;class E&gt;</classsynopsisinfo>
+	    <ooclass>
+	      <classname><link linkend="Class-ErrErrorBase">ErrErrorBase</link></classname>
+	    </ooclass>
+	    <ooclass>
+	      <modifier>public</modifier>
+	      <classname>ErrError</classname>
+	    </ooclass>
+	  </classsynopsis>          <!-- ErrErrorBase -->
+
+      <para>
+        Programming errors.
+      </para>
+
+      <!-- class ErrProgrammingErrorBase -->
+      <classsynopsis language="cpp">
+        <classsynopsisinfo>template &lt;class E&gt;</classsynopsisinfo>
+        <ooclass>
+          <classname>ErrProgrammingErrorBase</classname>
+        </ooclass>
+        <ooclass>
+          <modifier>public</modifier>
+          <classname>ErrErrorBase&lt;E&gt;</classname>
+        </ooclass>
+        <constructorsynopsis>
+          <classname><link
+                         linkend="Class-ErrProgErrBase-ctor">ErrProgrammingErrorBase</link></classname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>std::string&amp;</type>
+            <parameter>file</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>line</parameter>
+          </methodparam>
+        </constructorsynopsis>
+        <constructorsynopsis>
+          <classname><link
+                         linkend="Class-ErrProgErrBase-ctor">ErrProgrammingErrorBase</link></classname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>std::string&amp;</type>
+            <parameter>message</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>std::string&amp;</type>
+            <parameter>filename</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>line</parameter>
+          </methodparam>
+        </constructorsynopsis>        
+      </classsynopsis>          <!-- ErrProgrammingErrorBase -->
+
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname><link linkend="Class-ErrProgrammingError">ErrProgrammingError</link></classname>
+	    </ooclass>
+        <ooclass>
+          <modifier>public</modifier>
+          <classname>ErrProgrammingErrorBase&lt;ErrProgrammingError&gt;</classname>
+        </ooclass>
+	    <constructorsynopsis>
+	      <methodname>ErrProgrammingError</methodname>
+	      <methodparam>
+		    <type>const std::string&amp;</type>
+		    <parameter>filename</parameter>
+	      </methodparam>
+	      <methodparam>
+		    <type>int</type>
+		    <parameter>line</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	    <constructorsynopsis>
+	      <methodname>ErrProgrammingError</methodname>
+	      <methodparam>
+		    <type>const std::string&amp;</type>
+		    <parameter>message</parameter>
+	      </methodparam>
+	      <methodparam>
+		    <type>const std::string&amp;</type>
+		    <parameter>filename</parameter>
+	      </methodparam>
+	      <methodparam>
+		    <type>int</type>
+		    <parameter>line</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis>      <!-- ErrProgrammingError -->
+      
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname><link linkend="Class-ErrIndexError">ErrIndexError</link></classname>
+	    </ooclass>
+        <ooclass>
+          <modifier>public</modifier>
+          <classname>ErrProgrammingErrorBase&lt;ErrIndexErrorBase&gt;</classname>
+        </ooclass>
+	    <constructorsynopsis>
+	      <methodname>ErrIndexError</methodname>
+	      <methodparam>
+		    <type>const std::string&amp;</type>
+		    <parameter>message</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis>      <!-- ErrIndexError -->
+
+      <para>
+        User Errors
+      </para>
+      
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname><link linkend="Class-ErrUserError">ErrUserError</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodname>ErrUserError</methodname>
+	      <methodparam>
+		    <type>const std::string&amp;</type>
+		    <parameter>message</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis><!-- ErrUserError -->
+      
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname><link linkend="Class-ErrSetupError">ErrSetupError</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodname>ErrSetupError</methodname>
+	      <methodparam>
+		    <type>const std::string&amp;</type>
+		    <parameter>message</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis><!-- ErrSetupError -->
+	</refsect2><!-- C++ Synopsis -->
+	<refsect2>
+	  <title>Python Synopsis</title>
+	  <programlisting language="python">
+from ooflib.SWIG.common.ooferror import * </programlisting>
+      <classsynopsis language="python">
+	    <ooclass>
+	      <classname><link linkend="Class-ErrProgrammingError">PyErrProgrammingError</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodparam>
+		    <parameter>message</parameter>
+	      </methodparam>
+	      <methodparam>
+		    <parameter>filename</parameter>
+	      </methodparam>
+	      <methodparam>
+		    <parameter>line</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis>      <!-- ErrProgrammingError -->
+	  <classsynopsis language="python">
+	    <ooclass>
+	      <classname><link linkend="Class-ErrPyProgrammingError">PyErrPyProgrammingError</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodparam>
+		    <parameter>message</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis>          <!-- ErrPyProgrammingError -->
+	  <classsynopsis language="python">
+	    <ooclass>
+	      <classname><link linkend="Class-ErrIndexError">PyErrIndexError</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodparam>
+		    <parameter>message</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis>          <!-- ErrIndexError -->
+	  <classsynopsis language="python">
+	    <ooclass>
+	      <classname><link linkend="Class-ErrUserError">PyErrUserError</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodparam>
+		    <parameter>message</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis>          <!-- ErrUserError -->
+	  <classsynopsis language="python">
+	    <ooclass>
+	      <classname><link linkend="Class-ErrSetupError">PyErrSetupError</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodparam>
+		    <parameter>message</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis>          <!-- ErrSetupError -->
+	  <programlisting language="python">
 <link linkend="Function-registerErrorClass">registerErrorClass</link>(exc_class)
 </programlisting>
-        </refsect2><!-- Python Synopsis -->
-	    <refsect2>
-	      <title>Source Files</title>
-	      <itemizedlist spacing="compact">
-	        <listitem>
-	          <simpara><filename>SRC/common/ooferror.h</filename></simpara>
-	        </listitem>
-	        <listitem>
-	          <simpara><filename>SRC/common/ooferror.C</filename></simpara>
-	        </listitem>
-	        <listitem>
-	          <simpara><filename>SRC/common/ooferror.swg</filename></simpara>
-	        </listitem>
-	        <listitem>
-	          <simpara><filename>SRC/common/ooferror.spy</filename></simpara>
-	        </listitem>
-	      </itemizedlist>
-	    </refsect2>
-      </refsynopsisdiv>
-      <refsection>
-	    <title>Description</title>
+    </refsect2>                     <!-- Python Synopsis -->
+	<refsect2>
+	  <title>Source Files</title>
+	  <itemizedlist spacing="compact">
+	    <listitem>
+	      <simpara>
+            <filename>SRC/common/ooferror.h</filename>: C++
+            header file for base classes and general purpose errors.
+          </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+            <filename>SRC/common/ooferror.C</filename>: C++ code.
+          </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+            <filename>SRC/common/ooferror.swg</filename>: SWIG
+            wrappers for <classname>ErrError</classname> and subclasses.
+          </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+            <filename>SRC/common/ooferror.spy</filename>: Python code
+            included in the SWIG output.
+          </simpara>
+	    </listitem>
+        <listitem>
+          <simpara>
+            <filename>SRC/common/ooferrorwrappers.swg</filename>: SWIG
+            machinery for generating Python wrappers for error classes.
+          </simpara>
+        </listitem>
+        <listitem>
+          <simpara>
+            <filename>SRC/common/ooferrorwrappers.py</filename>:
+            Python code for mapping C++ error classes to Python
+            classes.
+          </simpara>
+        </listitem>
+	  </itemizedlist>
+	</refsect2>
+  </refsynopsisdiv>
+  <refsection>
+	<title>Description</title>
+	<para>
+	  &oof2; predefines a number of useful exception classes for
+	  handling errors, and includes a mechanism for adding new
+	  classes.  The mechanism is non-trivial because exceptions have
+	  to be able to pass back and forth between C++ and Python.
+	</para>
+	<refsection>
+	  <title>Predefined Exception Classes</title>
+	  <para>
+	    The following classes are all declared in
+	    <filename>common/ooferror.h</filename>.  The Python versions
+	    can be imported from <code>ooflib.SWIG.common.ooferror</code>.
+	  </para>
+	  <refsection id="Class-ErrProgrammingError">
+	    <title><code>class ErrProgrammingError</code></title>
 	    <para>
-	      &oof2; predefines a number of useful exception classes for
-	      handling errors, and includes a mechanism for adding new
-	      classes.  The mechanism is non-trivial because exceptions
-	      have to be able to pass back and forth between C++ and
-	      Python.
-	    </para>
-	    <refsection>
-	      <title>Predefined Exception Classes</title>
-	      <para>
-	        The following classes are all declared in
-	        <filename>common/ooferror.h</filename>.  The Python
-	        versions can be imported from
-	        <code>ooflib.SWIG.common.ooferror</code>.
-	      </para>
-	      <refsection id="Class-ErrProgrammingError">
-	        <title><code>class ErrProgrammingError</code></title>
-	        <para>
-	          This exception indicates that an internal consistency
-	          check failed.  Its constructor arguments are a message,
-	          the name of the source file and the line number of the
-	          code that raised the exception.  In C++, it's easily
-	          called like this:
-	          <programlisting>
+	      This exception indicates that an internal consistency check
+	      failed.  Its constructor arguments are a message, the name
+	      of the source file and the line number of the code that
+	      raised the exception.  In C++, it's easily called like this:
+	      <programlisting language="cpp">
 throw ErrProgrammingError("Your message here", __FILE__, __LINE__);</programlisting>
 
-	          In Python, it's easier to use <link
-	          linkend="Class-ErrPyProgrammingError"><classname>ErrPyProgrammingError</classname></link>
-	          instead.
-	        </para>
-	        <para>
-	          Programming errors are usually fatal to the program.
-	        </para>
-	      </refsection><!-- ErrProgrammingError -->
-	      <refsection id="Class-ErrPyProgrammingError">
-	        <title><code>class ErrPyProgrammingError</code></title>
-	        <para>
-	          <classname>ErrPyProgrammingError</classname> is a Python
-	          class derived from <link
-	          linkend="Class-ErrProgrammingError"><classname>ErrProgrammingError</classname></link>.
-	          It automatically sets the filename and line number
-	          parameters by examining the Python traceback stack.  It
-	          should be raised whenever an internal inconsistency is
-	          detected in Python code.
-	        </para>
-	        <para>
-	          Python programming errors are usually fatal to the
-	          program.
+	      In Python, it's easier to use <link
+	      linkend="Class-ErrPyProgrammingError"><classname>ErrPyProgrammingError</classname></link>
+	      instead.
+	    </para>
+	    <para>
+	      Programming errors are usually fatal to the program.
+	    </para>
+	  </refsection><!-- ErrProgrammingError -->
+	  <refsection id="Class-ErrPyProgrammingError">
+	    <title><code>class ErrPyProgrammingError</code></title>
+	    <para>
+	      <classname>ErrPyProgrammingError</classname> is a Python
+	      class derived from <link
+	      linkend="Class-ErrProgrammingError"><classname>ErrProgrammingError</classname></link>.
+	      It automatically sets the filename and line number
+	      parameters by examining the Python traceback stack.  It
+	      should be raised whenever an internal inconsistency is
+	      detected in Python code.
+	    </para>
+	    <para>
+	      Python programming errors are usually fatal to the
+	      program.
 	    </para>
 	  </refsection><!-- ErrPyProgrammingError -->
 	  <refsection id="Class-ErrIndexError">
@@ -289,7 +389,7 @@ throw ErrProgrammingError("Your message here", __FILE__, __LINE__);</programlist
 	    In order for exceptions to propagate properly from C++ to
 	    Python and back, all &oof2; exception classes must be derived
 	    from <classname>ErrErrorBase</classname> in the following way:
-	    <programlisting>
+	    <programlisting language="cpp">
 class MyError : public ErrErrorBase&lt;MyError&gt; {
 public:
   MyError();
@@ -306,7 +406,7 @@ public:
 	    interpreter, will create the equivalent exception in
 	    Python. The <classname>MyError</classname> example above would
 	    define it like this:
-	    <programlisting>
+	    <programlisting language="cpp">
 std::string MyError::pythonequiv() const {
   return "NewError()";
 } </programlisting>
@@ -346,7 +446,7 @@ public:
 %pragma(python) include="myerror.spy" </programlisting>
 
 	    and <filename>myerror.spy</filename> would contain:
-	    <programlisting>
+	    <programlisting language="python">
 from ooflib.SWIG.common import ooferror
 ooferror.registerErrorClass(MyError) </programlisting>
 	  </para>
@@ -370,9 +470,9 @@ ooferror.registerErrorClass(MyError) </programlisting>
 	    <classname>ErrProgrammingErrorBase</classname>, or directly
 	    from <classname>ErrErrorBase</classname>.
 	  </para>
-	</refsection><!-- Adding New Exception Classes -->
-  </refsection>  <!-- Description -->
-</refentry>      <!-- ErrError -->
+	</refsection>               <!-- Adding New Exception Classes -->
+  </refsection>                 <!-- Description -->
+</refentry>                     <!-- ErrError -->
 
 
 

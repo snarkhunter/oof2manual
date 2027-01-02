@@ -8,6 +8,13 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+
 <!-- TODO: Remake figures for the Parameter widgets. -->
 
 <!-- All Parameter subclasses should have a <refsection> here.  The
@@ -18,6 +25,12 @@
 
 <!-- TODO: Add discussion of __repr__, binaryRepr, binaryRead, and
      clone methods -->
+
+<!-- TODO: ParameterGroup docs -->
+
+<!-- TODO: Be consistent here and elsewhere about whether or not
+     "self" is included in Python argument lists.
+-->
 
 <refentry id="Class-Parameter" role="OOFClass">
   <refnamediv>
@@ -68,7 +81,7 @@ from ooflib.common.IO.parameter import *
 	  <programlisting language="python">
 from ooflib.common.IO.parameter import *
 
-<link linkend="Class-AutoNumericParameter">AutoNumericParameter</link>(name, value=None, default=None, tip=None)
+<link linkend="Class-AutoFloatParameter">AutoFloatParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-AutoIntParameter">AutoIntParameter</link>(name, value=None, default=None, tip=None)
 <link linkend="Class-AutomaticNameParameter">AutomaticNameParameter</link>(name, resolver, value=None, default=None, tip=None) </programlisting>
     </refsect2>                     <!-- Automatic Parameters -->
@@ -211,12 +224,12 @@ params=[StringParameter(name='filename', tip='Write to this file'),
 	  <varname>threshold</varname>, whose value would be extracted
 	  from the <classname>Parameter</classname> objects after being
 	  set by the user.  <xref
-	  linkend="Class-PropertyRegistrations"/>s and <xref
+	  linkend="Class-PropertyRegistration"/>s and <xref
 	  linkend="Class-RegisteredClass"/> <xref
-	  linkend="Class-Registrations"/> work just the same way: they
+	  linkend="Class-Registration"/> work just the same way: they
 	  have a list of <classname>Parameters</classname> that specifies
 	  the type and name of the arguments to the <xref
-	  linkend="Property"/> or <xref linkend="Class-RegisteredClass"/>
+	  linkend="Class-Property"/> or <xref linkend="Class-RegisteredClass"/>
 	  constructor. The registration mechanism extracts the values from
 	  the <classname>Parameters</classname> and passes them to the
 	  constructor when building an object.
@@ -769,7 +782,53 @@ RegisteredParameter('modifier', SkeletonModifier, tip='use this modifier') </pro
 	      integer or to the special variable &automatic;.
 	    </para>
 	  </refsection>           <!-- AutoIntParameter -->
-        
+
+      <refsection role="OOFParameter"
+                  id="Class-AutomaticNameParameter">
+        <title><code>AutomaticNameParameter(name, resolver, value=None, default=None, tip=None)</code></title>
+        <para>
+          The <classname>AutomaticNameParameter</classname> can be set
+          to a character string or the special variable &automatic;.
+          When it returns a value, though, it passes the argument
+          through the given <varname>resolver</varname> function.  The
+          function should return a name modified appropriately for the
+          given context.  For example, here is the resolver function
+          used to ensure that the group name used in <xref
+          linkend="MenuItem-OOF.PixelGroup.New"/> is unique:
+          <programlisting language="python">
+def pixelGroupNameResolver(param, name):
+    if param.automatic():
+        basename = 'pixelgroup' <co id="autoname-default"/>
+    else:
+        basename = name
+    msname = param.group['microstructure'].value <co id="autoname-group"/>
+    ms = ooflib.common.microstructure.getMicrostructure(msname)
+    return ms.uniqueGroupName(basename) <co id="autoname-unique"/> </programlisting>
+          <calloutlist>
+            <callout arearefs="autoname-default">
+              <para>
+                This the name that will be used when the user selects
+                &automatic;.
+              </para>
+            </callout>
+            <callout arearefs="autoname-group">
+              <para>
+                This uses a <xref linkend="Class-ParameterGroup"/> to
+                find the <classname>Microstructure</classname> name
+                selected in another <xref linkend="Class-Parameter"/>.
+              </para>
+            </callout>
+            <callout arearefs="autoname-unique">
+              <para>
+                This fetches a unique group name from the
+                <classname>Microstructure</classname> and returns it.
+                It may be a modification of the original name.
+              </para>
+            </callout>
+          </calloutlist>
+        </para>
+      </refsection>
+
     </refsection>             <!-- Automatic Parameters -->
       
     <refsection>

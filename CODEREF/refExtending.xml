@@ -8,6 +8,12 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
 <reference id="ref-extending">
   <title>Tools for Building Extensions</title>
   
@@ -471,7 +477,7 @@ swig_sources(
         build and install the extension after you've written the code.
       </para>
     </refsection>         <!-- Description for oof2-extension-setup-->
-  </refentry>                 <!-- oof2-extension-setup -->
+  </refentry>             <!-- oof2-extension-setup -->
   
 </reference> 
 

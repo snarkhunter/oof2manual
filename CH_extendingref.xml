@@ -8,6 +8,11 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "definitions.xml">
+  %oof2-entities;
+]>
 
 <chapter id="Chapter-ExtendingRef">
   <title>&oof2; Programmer Reference</title>
@@ -30,7 +35,14 @@
     or function, it will be discussed explicitly.
   </para>
 
-  &refCoords;
+  <xi:include href="CODEREF/refCoords.xml"/>
+
+  <!-- TODO: Microstructure and Skeleton pages?  Maybe not necessary
+       for writing extensions. -->
+
+  <!-- TODO: Separate section containing OOFMenuItem, Parameter,
+       ParameterGroup, RegisteredClass, ConvertibleRegisteredClass,
+       Registration -->
 
   <section role="toc-always" id="Ref-Section-Fields-etc">
     <title>Fields, Fluxes, and Equations</title>
@@ -38,13 +50,26 @@
       Classes that define various kinds of &fields;, &fluxes;, and
       &equations;.
     </para>
-    &refField;  
-    &refFlux;
-    &refEquation;
+    <xi:include href="CODEREF/refField.xml"/>
+    <xi:include href="CODEREF/refCompoundField.xml"/>
+    <xi:include href="CODEREF/refScalarField.xml"/>
+    <xi:include href="CODEREF/refTwoVectorField.xml"/>
+    <xi:include href="CODEREF/refThreeVectorField.xml"/>
+    <xi:include href="CODEREF/refGetField.xml"/>
+
+    <xi:include href="CODEREF/refFlux.xml"/>
+    <xi:include href="CODEREF/refVectorFlux.xml"/>
+    <xi:include href="CODEREF/refSymmetricTensorFlux.xml"/>
+    <xi:include href="CODEREF/refGetFlux.xml"/>
+    
+    <xi:include href="CODEREF/refEquation.xml"/>
+    <xi:include href="CODEREF/refDivergenceEqn.xml"/>
+    <xi:include href="CODEREF/refPlaneFluxEqn.xml"/>
+    <xi:include href="CODEREF/refGetEquation.xml"/>
   </section>
-  
-  &refFEMesh; 
-  &refIterators;
+
+  <xi:include href="CODEREF/refFEMesh.xml"/>
+  <xi:include href="CODEREF/refIterators.xml"/>
   
   <section role="toc-always" id="Ref-Section-Materials">
     <title>Materials and Properties</title>
@@ -52,32 +77,38 @@
       Classes that define the various kinds of &properties; used in
       &materials;.
     </para>
-    &refMaterial;
-    &refPropertyReg;
-    &refProperty;
-    &refPhysicalProperty;
-    &refFluxProperty;
-    &refEqnProperty;
-    &refAuxProperty;
+    <xi:include href="CODEREF/refMaterial.xml"/>
+    <xi:include href="CODEREF/refPropertyReg.xml"/>
+    <xi:include href="CODEREF/refProperty.xml"/>
+    <xi:include href="CODEREF/refPhysicalProperty.xml"/>
+    <xi:include href="CODEREF/refFluxProperty.xml"/>
+    <xi:include href="CODEREF/refEqnProperty.xml"/>
+    <xi:include href="CODEREF/refAuxProperty.xml"/>
   </section>
 
   <section role="toc-never" id="Ref-OutputStuff">
     <title>Outputs</title>
-    &refOutput;
-    &refOutputVal;
+    <para>
+      <xref linkend="Ref-Section-Output"/> describes the machinery
+      involved in defining and processing an output.  <xref
+      linkend="Ref-Section-OutputVal"/> describes the output
+      quantities themselves.
+    </para>
+    <xi:include href="CODEREF/refOutput.xml"/>
+    <xi:include href="CODEREF/refOutputVal.xml"/>
   </section>
 
   <!-- TODO: Separate section for OOFMenu and Parameter -->
   
   <section role="toc-always" id="Ref-Section-Misc">
     <title>Miscellaneous Classes</title>
-    &refDoubleVec;
-    &refCijkl;
-    &refErrError;
-    &refLoadFile;
-    &refParameter;
-    &refPyLock;
-    &refPythonExportable;
+    <xi:include href="CODEREF/refDoubleVec.xml"/>
+    <xi:include href="CODEREF/refCijkl.xml"/>
+    <xi:include href="CODEREF/refErrError.xml"/>
+    <xi:include href="CODEREF/refLoadFile.xml"/>
+    <xi:include href="CODEREF/refParameter.xml"/>
+    <xi:include href="CODEREF/refPyLock.xml"/>
+    <xi:include href="CODEREF/refPythonExportable.xml"/>
   </section>
   
 </chapter>

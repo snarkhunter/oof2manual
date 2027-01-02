@@ -1,0 +1,139 @@
+<!--
+  This software was produced by NIST, an agency of the
+  U.S. government, and by statute is not subject to copyright in the
+  United States.  Recipients of this software assume all
+  responsibilities associated with its operation, modification and
+  maintenance. However, to facilitate maintenance we ask that before
+  distributing modified versions of this software, you first contact
+  the authors at oof_manager@nist.gov.
+-->
+
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+<refentry id="Class-VectorFlux">
+  <refnamediv>
+    <refname>VectorFlux</refname>
+    <refpurpose>A vector-valued <classname>Flux</classname></refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <refsect2>
+	  <title>C++ Synopsis</title>
+	  <literallayout class="monospaced">
+#include "engine/flux.h" </literallayout>
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname>VectorFlux</classname>
+	    </ooclass>
+	    <ooclass>
+	      <modifier>public</modifier>
+	      <classname><link linkend="Class-Flux">Flux</link></classname>
+	    </ooclass>
+        <methodsynopsis>
+          <modifier>virtual</modifier>
+          <type>FieldIndex*</type>
+          <methodname><link linkend="Class-VectorFlux-getIndex">getIndex</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>std::string&amp;</type>
+            <parameter>name</parameter>
+          </methodparam>
+          <modifier>const</modifier>
+        </methodsynopsis>       <!--get Index-->
+	  </classsynopsis>
+    </refsect2>                 <!-- C++ Synopsis -->
+    <refsect2>
+	  <title>Python Synopsis</title>
+	  <literallayout class="monospaced">
+from ooflib.SWIG.engine.flux import VectorFlux </literallayout>
+	  <classsynopsis language="python">
+	    <ooclass>
+	      <classname>VectorFlux</classname>
+	    </ooclass>
+	    <ooclass>
+	      <classname><link linkend="Class-Flux">Flux</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodparam>
+	        <parameter>name</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+        <methodsynopsis>
+          <methodname><link linkend="Class-VectorFlux-getIndex">getIndex</link></methodname>
+          <methodparam>
+            <parameter>name</parameter>
+          </methodparam>
+        </methodsynopsis>
+	  </classsynopsis>
+    </refsect2>                 <!-- python synopsis -->
+    <refsect2>
+	  <title>Source Files</title>
+	  <itemizedlist spacing="compact">
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/flux.h</filename>: C++ headers
+	      </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/flux.C</filename>: C++ source code
+	      </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/flux.swg</filename>: SWIG source
+	        code
+	      </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/flux.spy</filename>: python code
+	        included in <filename>flux.swg</filename>
+	      </simpara>
+	    </listitem>
+	  </itemizedlist>
+    </refsect2>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Description</title>
+    <para>
+	  <classname>VectorFlux</classname> is a &flux; whose value is a
+	  three-vector, such as a heat current.  Like all
+	  <classname>Fluxes</classname>, it should only be constructed in
+	  Python. See <xref linkend="Section-Coding-AddFields"/>.
+    </para>
+    <para>
+      The &FieldIndex; class for <classname>VectorFlux</classname>
+      is <link
+      linkend="Class-VectorFieldIndex"><classname>VectorFieldIndex</classname></link>. The
+      &Components; class is <link
+      linkend="Class-VectorFieldComponents"><classname>VectorFieldComponents</classname></link>,
+      and the &ComponentIterator; is <link
+      linkend="Class-VectorFieldIterator"><classname>VectorFieldIterator</classname></link>.
+    </para>
+  </refsection>
+  <refsection>
+    <title>Methods</title>
+    <para>
+	  Most of the <classname>VectorFlux</classname> methods are
+	  inherited from and documented in its base class, <link
+	  linkend="Class-Flux"><classname>Flux</classname></link>.
+    </para>
+    <refsection id="Class-VectorFlux-getIndex">
+      <title>
+      <code>FieldIndex *getIndex(const std::string&amp; name) const</code>
+      </title>
+      <para>
+        <code>VectorFlux::getIndex</code> returns a pointer to a <link
+        linkend="Class-VectorFieldIndex"><classname>VectorFieldIndex</classname></link>.
+        The <varname>name</varname> argument can be
+        <userinput>"x"</userinput>, <userinput>"y"</userinput>, or
+        <userinput>"z"</userinput>.
+      </para>
+    </refsection>
+  </refsection>
+</refentry>                     <!-- Class:Flux:VectorFlux -->

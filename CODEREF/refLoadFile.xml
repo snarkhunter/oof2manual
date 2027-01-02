@@ -8,6 +8,12 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
 <refentry id="Function-xmlmenudump.loadFile" role="OOFFunction"
           xreflabel="xmlmenudump.loadFile">
   <refnamediv>
@@ -74,7 +80,7 @@ loadFile(filename, func=None) </programlisting>
 	  Please contact the &oof2; authors if you need a copy.
     </para>
   </refsection>
-</refentry> <!-- loadFile -->
+</refentry>                     <!-- loadFile -->
 
 
 

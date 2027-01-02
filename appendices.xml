@@ -8,6 +8,12 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE appendix PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "definitions.xml">
+  %oof2-entities;
+]>
+
 <appendix id="Appendix-TextMode">
   <title>Text Mode</title>
   <para>
@@ -147,9 +153,9 @@ OOF.Material.New(name='pbj')
   </para>
 </appendix>			<!--TextMode-->
 
-<appendix id="Appendix-WhatsNew2.1">
-  <!-- TODO: Get rid of this Appendix. First make sure that everything
-       in it is covered elsewhere, if necessary. -->
+<!-- <appendix id="Appendix-WhatsNew2.1">
+  <!-\- TODO: Get rid of this Appendix. First make sure that everything
+       in it is covered elsewhere, if necessary. -\->
   <title>What's New in &oof2; 2.1</title>
   <para>
     This appendix contains the <quote>Getting Started with OOF2
@@ -304,7 +310,7 @@ OOF.Material.New(name='pbj')
       existing Mesh can be changed with the "Set Data Cache Type"
       option in the "Mesh Operations" pane in the FE Mesh page.
     </para>
-  </section>			<!--Time Dependence-->
+  </section>			<!-\-Time Dependence-\->
   <section id="Appendix-WhatsNew2.1-Nonlinear">
     <title>Nonlinearity</title>
     <para>
@@ -344,7 +350,7 @@ OOF.Material.New(name='pbj')
       nonlinearities that appear in a damping or mass terms (ie,
       multiplying the time derivatives of the Fields).
     </para>
-  </section>			<!--Nonlinear-->
+  </section>			<!-\-Nonlinear-\->
   <section id="Appendix-WhatsNew2.1-Behavior">
     <title>Behavioral Changes to Old Features</title>
     <section>
@@ -423,7 +429,7 @@ OOF.Material.New(name='pbj')
 	components.
       </para>
     </section>
-  </section>			<!--Behavior-->
+  </section>			<!-\-Behavior-\->
   <section id="Appendix-WhatsNew2.1-Other">
     <title>Other New Features</title>
     <section>
@@ -447,7 +453,7 @@ OOF.Material.New(name='pbj')
 	consists of a single Node.
       </para>
     </section>
-  </section>			<!--Other-->
+  </section>			<!-\-Other-\->
   <section id="Appendix-WhatsNew2.1-GUI">
     <title>GUI Changes</title>
     <section>
@@ -683,7 +689,7 @@ OOF.Material.New(name='pbj')
 	The file selector dialog has been simplified.
       </para>
     </section>
-  </section>			<!--GUI-->
+  </section>			<!-\-GUI-\->
   <section>
     <title>Changes That May Break OOF2 Scripts</title>
     <para>
@@ -894,7 +900,7 @@ OOF.Material.New(name='pbj')
 	but appending to an image file doesn't make much sense.
       </para>
     </section>
-  </section>			<!--Breaking Scripts-->
+  </section>			<!-\-Breaking Scripts-\->
   <section>
     <title>Bug Fixes</title>
     <itemizedlist>
@@ -919,7 +925,7 @@ OOF.Material.New(name='pbj')
 	</para>
       </listitem>
     </itemizedlist>
-  </section>			<!--Bug Fixes-->
+  </section>			<!-\-Bug Fixes-\->
   <section>
     <title>Miscellany</title>
     <section>
@@ -946,11 +952,11 @@ OOF.Material.New(name='pbj')
       </para>
     </section>
   </section>
-</appendix>			<!--WhatsNew2.1-->
+</appendix>			<!-\-WhatsNew2.1-\-> -->
 
-<appendix id="Appendix-Changes">
-  <!-- TODO: Get rid of this Appendix. First make sure that everything
-       in it is covered elsewhere, if necessary. -->
+<!-- <appendix id="Appendix-Changes">
+  <!-\- TODO: Get rid of this Appendix. First make sure that everything
+       in it is covered elsewhere, if necessary. -\->
   <title>Changes to the API</title>
   <para>
     This appendix lists changes to the program that are relevant for
@@ -1111,4 +1117,4 @@ OOF.Material.New(name='pbj')
 
     
   </section>
-</appendix>			<!--Changes-->
+</appendix>			<!-\-Changes-\-> -->

@@ -8,6 +8,12 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE section PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
 <section role="toc-always" id="Ref-Section-Output">
   <title>Output Classes and Functions</title>
   <para>

@@ -1,0 +1,95 @@
+<!--
+  This software was produced by NIST, an agency of the
+  U.S. government, and by statute is not subject to copyright in the
+  United States.  Recipients of this software assume all
+  responsibilities associated with its operation, modification and
+  maintenance. However, to facilitate maintenance we ask that before
+  distributing modified versions of this software, you first contact
+  the authors at oof_manager@nist.gov.
+-->
+
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+<refentry id="Function-getFlux">
+  <refnamediv>
+    <refname>getFlux</refname>
+    <refpurpose>Retrieve a <classname>Flux</classname> object by
+    name</refpurpose> 
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <refsect2>
+      <title>C++ Synopsis</title>
+      <programlisting>
+#include "engine/flux.h"
+static Flux *Flux::getFlux(const std::string&amp; name); </programlisting>
+    </refsect2>                     <!-- C++ Synopsis-->
+    <refsect2>
+      <title>Python Synopsis</title>
+      <programlisting>
+from ooflib.SWIG.engine import flux
+f = flux.getFlux(name) </programlisting>
+    </refsect2>                     <!-- Python Synopsis -->
+    <refsect2>
+      <title>Source Files</title>
+      <itemizedlist spacing="compact">
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/flux.h</filename>: C++ headers
+          </simpara>
+        </listitem>
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/flux.C</filename>: C++ code
+          </simpara>
+        </listitem>
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/flux.spy</filename>: Python code
+            included in <filename>flux.swg</filename>
+          </simpara>
+        </listitem>
+      </itemizedlist>
+    </refsect2>                 <!-- Source Files -->
+  </refsynopsisdiv>
+  <refsection>
+    <title>Parameters</title>
+    <variablelist>
+      <varlistentry>
+        <term><varname>name</varname></term>
+        <listitem>
+          <para>
+            The name of an existing &Flux;.
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+  <refsection>
+    <title>Description</title>
+    <para>
+      <function>getFlux</function> returns a previously created &Flux;
+      object.  In C++ it returns a pointer to the base class, which
+      may be cast to the derived class,
+      <foreignphrase>e.g</foreignphrase>:
+      <programlisting>
+VectorFlux *hf = dynamic_cast&lt;VectorFlux*&gt;(getField("Heat_Flux")); </programlisting>
+      In Python, it returns a reference to an object
+      of the appropriate derived class:
+      <literallayout class="monospaced">
+>>> hf = getFlux("Heat_Flux")
+>>> type(hf)
+&lt;class 'ooflib.SWIG.engine.flux.VectorFlux'&gt; </literallayout>
+
+      <function>getFlux</function> is defined in the main &oof2;
+      namespace so that it can be used freely in <link
+      linkend="MenuItem-OOF.File.Load.Script">scripts</link>, <link
+      linkend="Section-ScriptGUI">text mode</link> and the <link
+      linkend="Section-Windows-Console">Console Window</link>.
+    </para>
+  </refsection>
+</refentry>                     <!-- getFlux -->

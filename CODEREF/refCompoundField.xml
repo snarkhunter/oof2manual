@@ -1,0 +1,283 @@
+<!--
+  This software was produced by NIST, an agency of the
+  U.S. government, and by statute is not subject to copyright in the
+  United States.  Recipients of this software assume all
+  responsibilities associated with its operation, modification and
+  maintenance. However, to facilitate maintenance we ask that before
+  distributing modified versions of this software, you first contact
+  the authors at oof_manager@nist.gov.
+-->
+
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+<refentry id="Class-CompoundField">
+  <refnamediv>
+    <refname>CompoundField</refname>
+    <refpurpose>
+	  A <classname>Field</classname> with both in- and
+	  out-of-plane parts.
+    </refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <para>
+	  Only those methods useful for extending &oof2; are listed
+	  here.  Base class functions are described in the &Field;
+	  documentation.
+    </para>
+    <refsect2>
+	  <title>C++ Synopsis</title>
+      <programlisting>
+#include "engine/field.h"</programlisting>
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname>CompoundField</classname>
+	    </ooclass>
+	    <ooclass>
+	      <modifier>public</modifier>
+          <modifier>virtual</modifier>
+	      <classname><link linkend="Class-Field">Field</link></classname>
+	    </ooclass>
+        <methodsynopsis>
+          <type>Field*</type>
+          <methodname><link
+                          linkend="Class-CompoundField-td">time_derivative</link></methodname>
+          <void/>
+          <modifier>const</modifier>
+        </methodsynopsis>
+	    <methodsynopsis>
+	      <type>Field*</type>
+	      <methodname><link
+	                      linkend="Class-CompoundField-oop">out_of_plane</link></methodname>
+	      <void/>
+	      <modifier>const</modifier>
+	    </methodsynopsis>
+        <methodsynopsis>
+          <type>Field*</type>
+          <methodname><link linkend="Class-CompoundField-ooptd">out_of_plane_time_derivative</link></methodname>
+          <void/>
+          <modifier>const</modifier>
+        </methodsynopsis>
+	    <methodsynopsis>
+	      <type>bool</type>
+	      <methodname><link
+	                      linkend="Class-CompoundField-in_plane">in_plane</link></methodname>
+	      <methodparam>
+		    <type>const FEMesh*</type>
+		    <parameter>mesh</parameter>
+	      </methodparam>
+	      <modifier>const</modifier>
+	    </methodsynopsis>
+	    <methodsynopsis>
+	      <type>bool</type>
+	      <methodname><link
+		                  linkend="Class-CompoundField-in_plane">in_plane</link></methodname>
+	      <methodparam>
+		    <type>const CSubProblem*</type>
+		    <parameter>mesh</parameter>
+	      </methodparam>
+	      <modifier>const</modifier>
+	    </methodsynopsis>
+	  </classsynopsis>
+    </refsect2><!-- C++ Synopsis -->
+    <refsect2>
+	  <title>Python Synopsis</title>
+      <programlisting>
+from ooflib.SWIG.engine.field import CompoundField </programlisting>
+      <classsynopsis language="python">
+	    <ooclass>
+	      <classname>CompoundField</classname>
+	    </ooclass>
+	    <ooclass>
+	      <classname><link linkend="Class-Field">Field</link></classname>
+	    </ooclass>
+        <methodsynopsis>
+          <methodname><link
+                          linkend="Class-CompoundField-td">time_derivative</link></methodname>
+          <void/>
+        </methodsynopsis>
+	    <methodsynopsis>
+	      <methodname><link
+		                  linkend="Class-CompoundField-oop">out_of_plane</link></methodname>
+	      <void/>
+	    </methodsynopsis>
+	    <methodsynopsis>
+	      <methodname><link
+		                  linkend="Class-CompoundField-ooptd">out_of_plane_time_derivative</link></methodname>
+	      <void/>
+	    </methodsynopsis>
+
+	    <methodsynopsis>
+	      <type>bool</type>
+	      <methodname><link linkend="Class-CompoundField-in_plane">in_plane</link></methodname>
+	      <methodparam>
+		    <type>const FEMesh*</type>
+		    <parameter>mesh</parameter>
+	      </methodparam>
+	      <modifier>const</modifier>
+	    </methodsynopsis>
+	  </classsynopsis>
+    </refsect2>                 <!-- Python Synopsis -->
+    <refsect2>
+      <title>Subclasses</title>
+      <itemizedlist spacing="compact">
+	    <listitem>
+	      <simpara><link linkend="Class-ScalarField"><classname>ScalarField</classname></link></simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara><link linkend="Class-TwoVectorField"><classname>TwoVectorField</classname></link></simpara>
+	    </listitem>
+      </itemizedlist>
+    </refsect2>
+  </refsynopsisdiv>             <!-- CompoundField Subclasses -->
+  <refsection>
+    <title>Description</title>
+    <para>
+	  Most <classname>Field</classname>s that the user encounters in
+	  &oof2; are instances of <classname>CompoundField</classname>
+	  subclasses.  A <classname>CompoundField</classname> is a
+	  <classname>Field</classname> that has been augmented with its
+	  out-of-plane parts and the time derivatives of its in- and
+	  out-of-plane parts.  These auxiliary parts are
+	  <classname>Field</classname>s themselves, but they are not
+	  <classname>CompoundField</classname>s.  See <xref
+	  linkend="Section-Concepts-Mesh-3D"/> for the details.
+    </para>
+    <para>
+	  When a <classname>CompoundField</classname> is created, its
+	  out-of-plane and time derivative parts are created
+	  automatically. Their names are the name of the original
+	  <classname>CompoundField</classname> with a suffix appended:
+	  <quote>_z</quote> for the out-of-plane field, <quote>_t</quote>
+	  for the time derivative, and <quote>_tz</quote> for the time
+	  derivative of the out-of-plane field.
+    </para>
+    <para>
+      Because <classname>Field</classname> objects are accessible by
+      name in the main &oof2; Python namespace, Creating a new
+      <classname>CompoundField</classname> will create four new
+      variables with names given by the names of the
+      <classname>CompoundField</classname> and its auxiliary
+      <classname>Field</classname>s.
+    </para>
+    <para>
+      All operations on a <classname>CompoundField</classname> operate
+      on the in-plane part, unless specifically noted otherwise.  That
+      is, a <classname>CompoundField</classname> acts just like a
+      regular <classname>Field</classname>, unless the auxiliary
+      <classname>Field</classname>s are explicitly requested.
+    </para>
+    <para>
+	  The C++ class hierarchies for
+	  <classname>CompoundField</classname> subclasses are actually
+	  moderately complicated, and are simplified somewhat in the
+	  documentation.  An alert reader will notice that the
+	  out-of-plane part of a <link
+	  linkend="Class-ScalarField"><classname>ScalarField</classname></link>
+	  can't be another <classname>ScalarField</classname>, because
+	  <classname>ScalarField</classname> is derived from
+	  <classname>CompoundField</classname>, but the out-of-plane
+	  part isn't compounded.  However, for purposes of writing
+	  &oof2; extensions, such complications are just distracting.
+	  Readers who are interested in the details can consult
+	  <filename>SRC/engine/field.h</filename>.
+    </para>
+
+    <caution>
+      <title>A Possible Source of Confusion</title>
+      <para>
+        Iterating over the <emphasis role="bold">out-of-plane
+        components of a <classname>Field</classname></emphasis> is
+        different than iterating over the <emphasis
+        role="bold">components of the out-of-plane part of a <link
+        linkend="Class-CompoundField"><classname>CompoundField</classname></link></emphasis>.
+        Consider <varname>Displacement</varname>, which is a <xref
+        linkend="Class-TwoVectorField"/> with x and y components
+        only.  As such, it has no out-of-plane components &emdash;
+        it has a z component that is implicitly zero:
+        <literallayout class="monospaced">
+>>> list(Displacement.components())
+[VectorFieldIndex(0), VectorFieldIndex(1)]
+>>> list(Displacment.components(OUT_OF_PLANE))
+[] </literallayout>
+        As explained in <xref linkend="Section-Concepts-Mesh-3D"/>,
+        the out-of-plane part of a
+        <classname>CompoundField</classname> is the z derivative of
+        all of its components (including its z components).  For
+        <varname>Displacement</varname>, that's a 3-vector:
+        <literallayout class="monospaced">
+>>> list(Displacement.out_ouf_plane().components())
+[VectorFieldIndex(0), VectorFieldIndex(1), VectorFieldIndex(2)] </literallayout>
+         There is one out-of-plane component of the out-of-plane
+         &Field;:
+         <literallayout class="monospaced">
+>>> list(Displacement.out_of_plane().components(OUT_OF_PLANE))
+[VectorFieldIndex(2)] </literallayout>
+      </para>
+    </caution>
+
+  </refsection><!-- Description -->
+  <refsection>
+    <title>Methods</title>
+    <refsection id="Class-CompoundField-td">
+      <title><code>Field *time_derivative() const</code></title>
+      <para>
+        <methodname>time_derivative</methodname> returns the &field;
+        containing the time derivative of the in-plane parts of a
+        <classname>CompoundField</classname>. 
+      </para>
+    </refsection>
+    <refsection id="Class-CompoundField-oop">
+	  <title><code>Field *out_of_plane() const</code></title>
+	  <para>
+	    <methodname>out_of_plane</methodname> returns the <link
+	    linkend="Class-Field"><classname>Field</classname></link> that
+	    contains the out-of-plane part
+	    (<foreignphrase>i.e</foreignphrase>, the z-derivatives) of a
+	    <classname>CompoundField</classname>.
+	  </para>
+
+    </refsection><!-- out_of_plane -->
+    <refsection id="Class-CompoundField-ooptd">
+      <title><code>Field *out_of_plane_time_derivative()
+      const</code></title>
+      <para>
+        <methodname>out_of_plane_time_derivative</methodname> returns
+        the <link
+        linkend="Class-Field"><classname>Field</classname></link> that
+        contains the time derivative of the out-of-plane part of a
+        <classname>CompoundField</classname>.
+      </para>
+    </refsection><!-- out_of_plane_time_derivative -->
+    <refsection id="Class-CompoundField-in_plane">
+	  <title><code>bool in_plane(...) const</code></title>
+	  <para>
+	    <methodname>in_plane</methodname> indicates whether or not
+	    the <classname>CompoundField</classname> is constrained to
+	    be <link linkend="Section-Concepts-Mesh-3D">in-plane</link>.
+	    In C++, the argument can be a pointer to either an <link
+	    linkend="Class-FEMesh"><classname>FEMesh</classname></link>
+	    or a <link
+	    linkend="Class-CSubProblem"><classname>CSubProblem</classname></link>.
+	    In Python, the argument must be an <link
+	    linkend="Class-FEMesh"><classname>FEMesh</classname></link>.
+	  </para>
+	  <note>
+	    <para>
+	      The out-of-plane <classname>Field</classname> object
+	      belonging to a <classname>CompoundField</classname> is
+	      always created when the
+	      <classname>CompoundField</classname> is created.  Whether
+	      or not the <classname>CompoundField</classname> is
+	      in-plane is determined by whether or not values for its
+	      out-of-plane field are stored in a mesh and allowed to be
+	      non-zero.
+	    </para>
+	  </note>
+    </refsection>
+  </refsection>                 <!-- Methods -->
+</refentry>                     <!-- Field:CompoundField -->

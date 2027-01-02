@@ -4,49 +4,6 @@
  [
 <!ENTITY % oof2-entities SYSTEM "definitions.xml">
   %oof2-entities;
-
-<!ENTITY TBviewer SYSTEM "TB_viewer.xml">
-<!ENTITY TBpixelinfo SYSTEM "TB_pixelinfo.xml">
-<!ENTITY TBpixelselection SYSTEM "TB_pixelsel.xml">
-<!ENTITY TBskelinfo SYSTEM "TB_skelinfo.xml">
-<!ENTITY TBskelselection SYSTEM "TB_skelselection.xml">
-<!ENTITY TBmovenodes SYSTEM "TB_movenodes.xml">
-<!ENTITY TBpinnodes SYSTEM "TB_pinnodes.xml">
-<!ENTITY TBmeshinfo SYSTEM "TB_meshinfo.xml">
-<!ENTITY TBmeshcs SYSTEM "TB_meshcs.xml">
-<!ENTITY oof2_api SYSTEM "oof2_api.xml">
-<!ENTITY extending SYSTEM "CH_extending.xml">
-<!ENTITY coding SYSTEM "CH_coding.xml">
-<!ENTITY extendingref SYSTEM "CH_extendingref.xml">
-<!ENTITY refAuxProperty SYSTEM "CODEREF/refAuxProperty.xml">
-<!ENTITY refCijkl SYSTEM "CODEREF/refCijkl.xml">
-<!ENTITY refCoords SYSTEM "CODEREF/refCoords.xml">
-<!ENTITY refDoubleVec SYSTEM "CODEREF/refDoubleVec.xml">
-<!ENTITY refEqnProperty SYSTEM "CODEREF/refEqnProperty.xml">
-<!ENTITY refEquation SYSTEM "CODEREF/refEquation.xml">
-<!ENTITY refErrError SYSTEM "CODEREF/refErrError.xml">
-<!ENTITY refExtending SYSTEM "CODEREF/refExtending.xml">
-<!ENTITY refFEMesh SYSTEM "CODEREF/refFEMesh.xml">
-<!ENTITY refField SYSTEM "CODEREF/refField.xml">
-<!ENTITY refFlux SYSTEM "CODEREF/refFlux.xml">
-<!ENTITY refFluxProperty SYSTEM "CODEREF/refFluxProperty.xml">
-<!ENTITY refIterators SYSTEM "CODEREF/refIterators.xml">
-<!ENTITY refLoadFile SYSTEM "CODEREF/refLoadFile.xml">
-<!ENTITY refMaterial SYSTEM "CODEREF/refMaterial.xml">
-<!ENTITY refMisc SYSTEM "CODEREF/refMisc.xml">
-<!ENTITY refOutput SYSTEM "CODEREF/refOutput.xml">
-<!ENTITY refOutputVal SYSTEM "CODEREF/refOutputVal.xml">
-<!ENTITY refParameter SYSTEM "CODEREF/refParameter.xml">
-<!ENTITY refPhysicalProperty SYSTEM "CODEREF/refPhysicalProperty.xml">
-<!ENTITY refProperty SYSTEM "CODEREF/refProperty.xml">
-<!ENTITY refPropertyReg SYSTEM "CODEREF/refPropertyReg.xml">
-<!ENTITY refPyLock SYSTEM "CODEREF/refPyLock.xml">
-<!ENTITY refPythonExportable SYSTEM "CODEREF/refPythonExportable.xml">
-<!ENTITY refSmallSystem SYSTEM "CODEREF/refSmallSystem.xml">
-<!ENTITY refgetField SYSTEM "CODEREF/refgetField.xml">
-<!ENTITY appendices SYSTEM "appendices.xml">
-
-
 ]>
 
 <!-- Google says to include files like this:
@@ -67,7 +24,7 @@
     M-x nxml-parent-document-set
     -->
 
-<book xmlns:xi="http://www.w3.org/2001/XInclude">
+<book>
   <bookinfo>
     <title>The OOF2 Manual</title>
     <subtitle>Revision 5.0.0 for OOF2 Version 2.4.0</subtitle>
@@ -87,11 +44,6 @@
 
   <part id="Part-using">
     <title>Using &oof2;</title>
-    <!--
-        <root xmlns:xi="http://w3.org">
-        <xi:include href="CH_overview.xml"/>
-        </root>
-    -->
     <xi:include href="CH_overview.xml"/>
     <xi:include href="CH_starting.xml"/>
     <xi:include href="CH_concepts.xml"/>
@@ -114,7 +66,7 @@
        Part IV:
             Extending
   -->
-  <!-- <part>
+  <part>
     <title>&oof2; Command Reference</title>
     <partintro>
       <para>
@@ -124,7 +76,7 @@
         are described here.
       </para>
     </partintro>
-    &oof2_api;
+    <xi:include href="oof2_api.xml"/>
   </part>
   
   <part id="part-extending">
@@ -154,12 +106,12 @@
         reference pages for each of the relevant &oof2; classes.
       </para>
     </partintro>
-    &extending;
-    &coding;
-    &extendingref;
+    <xi:include href="CH_extending.xml"/>
+    <xi:include href="CH_coding.xml"/>
+    <xi:include href="CH_extendingref.xml"/>
   </part>
   
-  &appendices; -->
+  <xi:include href="appendices.xml"/>
 
   
 </book>

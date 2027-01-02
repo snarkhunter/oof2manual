@@ -1,0 +1,230 @@
+<!--
+  This software was produced by NIST, an agency of the
+  U.S. government, and by statute is not subject to copyright in the
+  United States.  Recipients of this software assume all
+  responsibilities associated with its operation, modification and
+  maintenance. However, to facilitate maintenance we ask that before
+  distributing modified versions of this software, you first contact
+  the authors at oof_manager@nist.gov.
+-->
+
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+<refentry id="Class-ThreeVectorField">
+  <refnamediv>
+    <refname>ThreeVectorField</refname>
+    <refpurpose>
+      A three dimensional vector-valued <classname>Field</classname>
+      object.
+    </refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <refsect2>
+	  <title>C++ Synopsis</title>
+      <programlisting>
+#include "engine/field.h" </programlisting>
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname>ThreeVectorField</classname>
+	    </ooclass>
+	    <ooclass>
+	      <modifier>public</modifier>
+	      <classname><link
+	                     linkend="Class-Field">Field</link></classname>
+	    </ooclass>
+        <methodsynopsis>
+          <modifier>virtual</modifier>
+          <type>FieldIndex*</type>
+          <methodname><link linkend="Class-ThreeVectorField-getIndex">getIndex</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>std::string&amp;</type>
+            <parameter>name</parameter>
+          </methodparam>
+          <modifier>const</modifier>
+        </methodsynopsis>       <!-- getIndex -->
+        <methodsynopsis> 
+          <type>DoubleVec</type>
+          <methodname><link
+                          linkend="Class-ThreeVectorField-values">values</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link linkend="Class-FEMesh">FEMesh</link>*</type>
+            <parameter>mesh</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link linkend="Class-Element">Element</link>*</type>
+            <parameter>element</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link
+                      linkend="Class-MasterPosition">MasterPosition</link>&amp;</type>
+            <parameter>position</parameter>
+          </methodparam>
+        </methodsynopsis>       <!-- values -->
+        <methodsynopsis> 
+          <type>DoubleVec</type>
+          <methodname><link
+                          linkend="Class-ThreeVectorField-gradients">gradients</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link linkend="Class-FEMesh">FEMesh</link>*</type>
+            <parameter>mesh</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link linkend="Class-Element">Element</link>*</type>
+            <parameter>element</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link
+                      linkend="Class-MasterPosition">MasterPosition</link>&amp;</type>
+            <parameter>position</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>direction</parameter>
+          </methodparam>
+        </methodsynopsis>       <!-- gradients -->
+        
+	  </classsynopsis>
+    </refsect2>                 <!-- C++ Synopsis -->
+    <refsect2>
+	  <title>Python Synopsis</title>
+      <programlisting>
+from ooflib.SWIG.engine.field import ThreeVectorField </programlisting>
+      <classsynopsis language="python">
+	    <ooclass>
+	      <classname>ThreeVectorField</classname>
+	    </ooclass>
+	    <ooclass>
+	      <classname><link linkend="Class-Field">Field</link></classname>
+	    </ooclass>
+        <methodsynopsis>
+          <methodname><link linkend="Class-ThreeVectorField-getIndex">getIndex</link></methodname>
+          <methodparam>
+            <parameter>name</parameter>
+          </methodparam>
+        </methodsynopsis>       <!-- getIndex -->
+	  </classsynopsis>
+    </refsect2>                 <!-- Python Synopsis -->
+    <refsect2>
+	  <title>Source Files</title>
+	  <itemizedlist spacing="compact">
+	    <listitem>
+	      <simpara><filename>SRC/engine/field.h</filename>: C++ header</simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara><filename>SRC/engine/field.C</filename>: C++ code</simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/field.swg</filename>: SWIG source code
+	      </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/field.spy</filename>: python code
+	        included in <filename>field.swg</filename>.
+	      </simpara>
+	    </listitem>
+	  </itemizedlist>
+    </refsect2>                 <!-- Source files -->
+  </refsynopsisdiv>  
+  <refsection>
+    <title>Description</title>
+    <para>
+      <classname>ThreeVectorField</classname> is a subclass of &Field;
+      that represents a three dimensional vector.  It is not a
+      subclass of <link
+      linkend="Class-CompoundField"><classname>CompoundField</classname></link>.
+      It is used as the out-of-plane and out-of-plane derivative
+      &Fields; for <link
+      linkend="Class-TwoVectorField"><classname>TwoVectorField</classname></link>.
+    </para>
+    <para>
+      The &FieldIndex; type for a
+      <classname>ThreeVectorField</classname> is <link
+      linkend="Class-VectorFieldIndex"><classname>VectorFieldIndex</classname></link>.
+      The &Components; type is <link
+      linkend="Class-VectorFieldComponents"><classname>VectorFieldComponents</classname></link>,
+      and the &ComponentIterator; is <link
+      linkend="Class-VectorFieldIterator"><classname>VectorFieldIterator</classname></link>.
+    </para>
+  </refsection>
+  <refsection>
+    <title>Methods</title>
+    <refsection id="Class-ThreeVectorField-getIndex">
+      <title>
+        <code>FieldIndex *getIndex(const std::string &amp;name) const</code>
+      </title>
+      <para>
+        <code>ThreeVectorField::getIndex()</code> returns a pointer to
+        a <link
+        linkend="Class-VectorFieldIndex"><classname>VectorFieldIndex</classname></link>.
+        The <varname>name</varname> argument can be
+        <userinput>"x"</userinput>, <userinput>"y"</userinput>, or
+        <userinput>"z"</userinput>.
+      </para>
+    </refsection>               <!-- getIndex -->
+    <refsection id="Class-ThreeVectorField-values">
+      <title> <code>DoubleVec values(...) const</code> </title>
+      <programlisting>
+<link linkend="Class-DoubleVec">DoubleVec</link> values(const <link linkend="Class-FEMesh">FEMesh</link>* mesh, const <link linkend="Class-Element">Element</link>* element, const <link linkend="Class-MasterPosition">MasterPosition</link>&amp; point) const;</programlisting>
+      <para>
+        <function>values()</function> is a non-virtual method that
+        returns all components of a
+        <classname>ThreeVectorField</classname> in a vector at the
+        given <varname>point</varname> within the given
+        <varname>element</varname>.
+      </para>
+      <para>
+        To retrieve &Field; values from a generic <code>Field*</code>
+        pointer, either cast the pointer to the derived type and call
+        <function>values()</function>:
+        <programlisting>
+DoubleVec vals = dynamic_cast&lt;const ThreeVectorField*&gt;(field)->values(mesh, element, point); </programlisting>
+         or access the components individually via the &Field; base
+         class methods:
+         <programlisting>
+DoubleVec vals(field->ndof());
+for(IndexP i : *field->components())
+  vals[i] = field->value(mesh, element, point, i);</programlisting>
+      </para>
+    </refsection>               <!-- values -->
+
+    <refsection id="Class-ThreeVectorField-gradients">
+      <title><code>DoubleVec gradients(...) const</code></title>
+      <programlisting>
+<link linkend="Class-DoubleVec">DoubleVec</link> gradients(const <link
+linkend="Class-FEMesh">FEMesh</link>* mesh, const <link
+linkend="Class-Element">Element</link>* element, const <link
+linkend="Class-MasterPosition">MasterPosition</link>&amp; point, int direction) const; </programlisting>
+
+      <para>
+        <function>gradients()</function> is just like <link
+        linkend="Class-ThreeVectorField-values"><function>values()</function></link>,
+        but it returns the components of the gradients in the given
+        <varname>direction</varname>.<footnoteref
+        linkend="footnote-xydir"/> That is, <code>gradients(mesh,
+        element, x, j)</code> returns a vector whose
+        <inlineequation><alt
+        role="tex">\(i^\mathrm{th}\)</alt></inlineequation> component
+        is the <inlineequation><alt
+        role="tex">\(j\)</alt></inlineequation>-derivative of the
+        <inlineequation><alt
+        role="tex">\(i^\mathrm{th}\)</alt></inlineequation> component
+        of the <classname>ThreeVectorField</classname>.
+      </para>
+    </refsection>               <!-- gradients -->
+  </refsection>                 <!-- Methods -->
+</refentry>                     <!-- ThreeVectorField -->
+

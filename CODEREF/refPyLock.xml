@@ -12,6 +12,11 @@
      Python_Thread_Allow, Python_Thread_Block, and their macros.
      -->
 
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
 
 <refentry id="Function-acquirePyLock">
   <refnamediv>

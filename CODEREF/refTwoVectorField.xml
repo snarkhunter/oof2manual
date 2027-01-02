@@ -1,0 +1,255 @@
+<!--
+  This software was produced by NIST, an agency of the
+  U.S. government, and by statute is not subject to copyright in the
+  United States.  Recipients of this software assume all
+  responsibilities associated with its operation, modification and
+  maintenance. However, to facilitate maintenance we ask that before
+  distributing modified versions of this software, you first contact
+  the authors at oof_manager@nist.gov.
+-->
+
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+<refentry id="Class-TwoVectorField">
+  <refnamediv>
+    <refname>TwoVectorField</refname>
+    <refpurpose>
+	  A two dimensional vector-valued <classname>Field</classname> object
+    </refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <para>
+	  Only functions relevant to people writing &oof2; extensions
+	  are listed here.  Base class functions are described in the
+	  <link
+	      linkend="Class-Field"><classname>Field</classname></link>
+	  and <link
+	  linkend="Class-CompoundField"><classname>CompoundField</classname></link> documentation.
+    </para>
+    <refsect2>
+	  <title>C++ Synopsis</title>
+      <programlisting>
+#include "engine/field.h" </programlisting>
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname>TwoVectorField</classname>
+	    </ooclass>
+	    <ooclass>
+	      <modifier>public</modifier>
+	      <classname><link
+	                     linkend="Class-CompoundField">CompoundField</link></classname>
+	    </ooclass>
+        <methodsynopsis>
+          <modifier>virtual</modifier>
+          <type>FieldIndex*</type>
+          <methodname><link linkend="Class-TwoVectorField-getIndex">getIndex</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>std::string&amp;</type>
+            <parameter>name</parameter>
+          </methodparam>
+          <modifier>const</modifier>
+        </methodsynopsis>       <!-- getIndex -->
+
+        <methodsynopsis> 
+          <type>DoubleVec</type>
+          <methodname><link
+                          linkend="Class-TwoVectorField-values">values</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link linkend="Class-FEMesh">FEMesh</link>*</type>
+            <parameter>mesh</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link linkend="Class-Element">Element</link>*</type>
+            <parameter>element</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link
+                      linkend="Class-MasterPosition">MasterPosition</link>&amp;</type>
+            <parameter>position</parameter>
+          </methodparam>
+        </methodsynopsis>       <!-- values -->
+        <methodsynopsis> 
+          <type>DoubleVec</type>
+          <methodname><link
+                          linkend="Class-TwoVectorField-gradients">gradients</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link linkend="Class-FEMesh">FEMesh</link>*</type>
+            <parameter>mesh</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link linkend="Class-Element">Element</link>*</type>
+            <parameter>element</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type><link
+                      linkend="Class-MasterPosition">MasterPosition</link>&amp;</type>
+            <parameter>position</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>direction</parameter>
+          </methodparam>
+        </methodsynopsis>       <!-- gradients -->
+	  </classsynopsis>
+    </refsect2>                 <!-- C++ Synopsis -->
+    <refsect2>
+	  <title>Python Synopsis</title>
+      <programlisting>
+from ooflib.SWIG.engine.field import TwoVectorField </programlisting>
+      <classsynopsis language="python">
+	    <ooclass>
+	      <classname>TwoVectorField</classname>
+	    </ooclass>
+	    <ooclass>
+	      <classname><link linkend="Class-CompoundField">CompoundField</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodparam>
+		    <parameter>name</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+        <methodsynopsis>
+          <methodname><link linkend="Class-TwoVectorField-getIndex">getIndex</link></methodname>
+          <methodparam>
+            <parameter>name</parameter>
+          </methodparam>
+        </methodsynopsis>       <!-- getIndex -->
+	  </classsynopsis>
+    </refsect2>                 <!-- Python Synopsis -->
+    <refsect2>
+	  <title>Source Files</title>
+	  <itemizedlist spacing="compact">
+	    <listitem>
+	      <simpara><filename>SRC/engine/field.h</filename>: C++ header</simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara><filename>SRC/engine/field.C</filename>: C++ code</simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/field.swg</filename>: SWIG source code
+	      </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/field.spy</filename>: python code
+	        included in <filename>field.swg</filename>.
+	      </simpara>
+	    </listitem>
+	  </itemizedlist>
+    </refsect2>                 <!-- Source files -->
+  </refsynopsisdiv>
+  <refsection>
+    <title>Description</title>
+    <para>
+	  <classname>TwoVectorField</classname> is a &Field; whose value
+	  is a two dimensional (in-plane) vector at every point in a
+	  &mesh;. <classname>TwoVectorField</classname>s should always be
+	  constructed in Python (see <xref
+	  linkend="Section-Coding-AddFields"/>). The constructor has a
+	  single argument, which is the name of the &Field;.
+    </para>
+    <para>
+      Because <classname>TwoVectorField</classname> is a <link
+      linkend="Class-CompoundField"><classname>CompoundField</classname></link>,
+      when it is constructed its <link
+      linkend="Section-Concepts-Mesh-3D">out-of-plane</link> and time
+      derivative parts will be constructed automatically.  The
+      out-of-plane part of a <classname>TwoVectorField</classname>
+      field is a <xref linkend="Class-ThreeVectorField"/>, the three
+      dimensional gradient of its <emphasis>z</emphasis> component.
+    </para>
+    <para>
+	  It is not necessary to keep an explicit reference to a newly
+	  constructed <classname>TwoVectorField</classname>.  Existing
+	  fields may be retrieved with <link
+	  linkend="Function-getField"><function>getField</function></link>.
+    </para>
+    <para>
+      The &FieldIndex; class for <classname>TwoVectorField</classname>
+      is <link
+      linkend="Class-VectorFieldIndex"><classname>VectorFieldIndex</classname></link>. The
+      &Components; class is <link
+      linkend="Class-VectorFieldComponents"><classname>VectorFieldComponents</classname></link>,
+      and the &ComponentIterator; is <link
+      linkend="Class-VectorFieldIterator"><classname>VectorFieldIterator</classname></link>.
+    </para>
+  </refsection>                 <!-- Description -->
+  <refsection>
+    <title>Methods</title>
+    <refsection id="Class-TwoVectorField-getIndex">
+      <title>
+        <code>FieldIndex *getIndex(const std::string &amp;name) const</code>
+      </title>
+      <para>
+        <code>TwoVectorField::getIndex()</code> returns a pointer to a
+        <link
+        linkend="Class-VectorFieldIndex"><classname>VectorFieldIndex</classname></link>.
+        The <varname>name</varname> argument can be
+        <userinput>"x"</userinput> or <userinput>"y"</userinput>.
+      </para>
+    </refsection>               <!-- getIndex -->
+
+    <refsection id="Class-TwoVectorField-values">
+      <title> <code>DoubleVec values(...) const</code> </title>
+      <programlisting>
+<link linkend="Class-DoubleVec">DoubleVec</link> values(const <link linkend="Class-FEMesh">FEMesh</link>* mesh, const <link linkend="Class-Element">Element</link>* element, const <link linkend="Class-MasterPosition">MasterPosition</link>&amp; point) const;</programlisting>
+      <para>
+        <function>values()</function> is a non-virtual method that
+        returns all (that is, both) components of a
+        <classname>TwoVectorField</classname> in a vector at the given
+        <varname>point</varname> within the given
+        <varname>element</varname>.
+      </para>
+      <para>
+        To retrieve &Field; values from a generic <code>Field*</code>
+        pointer, either cast the pointer to the derived type and call
+        <function>values()</function>:
+        <programlisting>
+DoubleVec vals = dynamic_cast&lt;const TwoVectorField*&gt;(field)->values(mesh, element, point); </programlisting>
+         or access the components individually via the &Field; base
+         class methods:
+         <programlisting>
+DoubleVec vals(field->ndof());
+for(IndexP i : *field->components())
+  vals[i] = field->value(mesh, element, point, i);</programlisting>
+      </para>
+    </refsection>               <!-- values -->
+
+    <refsection id="Class-TwoVectorField-gradients">
+      <title><code>DoubleVec gradients(...) const</code></title>
+      <programlisting>
+<link linkend="Class-DoubleVec">DoubleVec</link> gradients(const <link
+linkend="Class-FEMesh">FEMesh</link>* mesh, const <link
+linkend="Class-Element">Element</link>* element, const <link
+linkend="Class-MasterPosition">MasterPosition</link>&amp; point, int direction) const; </programlisting>
+
+      <para>
+        <function>gradients()</function> is just like <link
+        linkend="Class-TwoVectorField-values"><function>values()</function></link>,
+        but it returns the components of the gradients in the given
+        <varname>direction</varname>.<footnoteref linkend="footnote-xydir"/>  That is, <code>gradients(mesh,
+        element, x, j)</code> returns a vector whose
+        <inlineequation><alt
+        role="tex">\(i^\mathrm{th}\)</alt></inlineequation> component
+        is the <inlineequation><alt
+        role="tex">\(j\)</alt></inlineequation>-derivative of the
+        <inlineequation><alt
+        role="tex">\(i^\mathrm{th}\)</alt></inlineequation> component
+        of the <classname>TwoVectorField</classname>.
+      </para>
+    </refsection>               <!-- gradients -->
+  </refsection>                 <!-- Methods -->
+</refentry>                     <!-- Class:Field:TwoVectorField -->

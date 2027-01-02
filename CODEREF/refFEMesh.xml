@@ -8,6 +8,12 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
 <section role="toc-always" id="Section-FEMesh">
   <title>Meshes and Mesh Components</title>
 
@@ -2154,7 +2160,7 @@ conjugatePair("Elasticity",
 
   <!-- ============================================================== -->
 
-  &refSmallSystem;
+  <xi:include href="refSmallSystem.xml"/>
   
   <!-- ============================================================== -->
 

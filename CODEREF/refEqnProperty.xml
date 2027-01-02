@@ -8,6 +8,12 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
 <refentry id="Class-EqnProperty" role="OOFClass" xreflabel="EqnProperty">
   <refnamediv>
     <refname>EqnProperty</refname>
@@ -510,7 +516,7 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
     <para>
       The C++ and Python constructors for
       <classname>EqnProperty</classname> are the same as the <link
-      linkend="Class-Property-Constructors">base class
+      linkend="Class-Property-ctor">base class
       constructors</link>.
     </para>
   </refsection>
@@ -522,8 +528,7 @@ from ooflib.SWIG.engine import pypropertywrapper </programlisting>
       This section only lists methods that aren't defined in the base
       classes.  See <xref linkend="Class-Property"/> and <xref
       linkend="Class-PhysicalProperty"/> for information about the
-      base class methods, including the <link
-      linkend="Class-Property-ctor">constructors</link>.
+      base class methods.
     </para>
     <para>
       All of the methods are available in both C++ and Python.  Only

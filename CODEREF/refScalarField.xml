@@ -1,0 +1,301 @@
+<!--
+  This software was produced by NIST, an agency of the
+  U.S. government, and by statute is not subject to copyright in the
+  United States.  Recipients of this software assume all
+  responsibilities associated with its operation, modification and
+  maintenance. However, to facilitate maintenance we ask that before
+  distributing modified versions of this software, you first contact
+  the authors at oof_manager@nist.gov.
+-->
+
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+<refentry id="Class-ScalarField">
+  <refnamediv>
+    <refname>ScalarField</refname>
+    <refpurpose>A scalar-valued <classname>Field</classname></refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <para>
+	  Only functions relevant to people writing &oof2; extensions
+	  are listed here.  Base class functions are described in the
+	  <link
+	      linkend="Class-Field"><classname>Field</classname></link>
+	  and <link
+	  linkend="Class-CompoundField"><classname>CompoundField</classname></link> documentation.
+    </para>
+    <refsect2>
+	  <title>C++ Synopsis</title>
+      <programlisting>
+#include "engine/field.h" </programlisting>
+	  <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname>ScalarField</classname>
+	    </ooclass>
+	    <ooclass>
+	      <modifier>public</modifier>
+	      <classname><link linkend="Class-CompoundField">CompoundField</link></classname>
+	    </ooclass>
+	    <methodsynopsis>
+	      <type>DegreeOfFreedom*</type>
+	      <methodname><link linkend="Class-ScalarField-dofoperator">operator()</link></methodname>
+	      <methodparam>
+            <modifier>const</modifier>
+		    <type>FuncNode*</type>
+		    <parameter>node</parameter>
+	      </methodparam>
+	      <modifier>const</modifier>
+	    </methodsynopsis>
+	    <methodsynopsis>
+	      <type>DegreeOfFreedom*</type>
+	      <methodname><link linkend="Class-ScalarField-dofoperator">operator()</link></methodname>
+	      <methodparam>
+            <modifier>const</modifier>
+		    <type>FuncNode&amp;</type>
+		    <parameter>node</parameter>
+	      </methodparam>
+	      <modifier>const</modifier>
+	    </methodsynopsis>
+	    <methodsynopsis>
+	      <type>DegreeOfFreedom*</type>
+	      <methodname><link linkend="Class-ScalarField-dofoperator">operator()</link></methodname>
+	      <methodparam>
+		    <type>const ElementFuncNodeIterator&amp;</type>
+		    <parameter>node</parameter>
+	      </methodparam>
+	      <modifier>const</modifier>
+	    </methodsynopsis>       <!--operator()-->
+
+        <methodsynopsis>
+          <type>double</type>
+          <methodname><link
+                          linkend="Class-ScalarField-value">value</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>FEMesh*</type>
+            <parameter>mesh</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>Element</type>
+            <parameter>element</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>MasterPosition&amp;</type>
+            <parameter>point</parameter>
+          </methodparam>
+          <modifier>const</modifier>
+        </methodsynopsis>       <!--value-->
+
+        <methodsynopsis>
+          <type>double</type>
+          <methodname><link
+                          linkend="Class-ScalarField-gradient">gradient</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>FEMesh*</type>
+            <parameter>mesh</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>Element</type>
+            <parameter>element</parameter>
+          </methodparam>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>MasterPosition&amp;</type>
+            <parameter>point</parameter>
+          </methodparam>
+          <methodparam>
+            <type>int</type>
+            <parameter>direction</parameter>
+          </methodparam>
+          <modifier>const</modifier>
+        </methodsynopsis>       <!--gradient-->
+        
+        <methodsynopsis>
+          <modifier>virtual</modifier>
+          <type>FieldIndex*</type>
+          <methodname><link linkend="Class-ScalarField-getIndex">getIndex</link></methodname>
+          <methodparam>
+            <modifier>const</modifier>
+            <type>std::string&amp;</type>
+            <parameter>name</parameter>
+          </methodparam>
+          <modifier>const</modifier>
+        </methodsynopsis>       <!-- getIndex -->
+	  </classsynopsis>
+    </refsect2><!-- C++ Synopsis -->
+    <refsect2>
+	  <title>Python Synopsis</title>
+      <programlisting>
+from ooflib.SWIG.engine.field import ScalarField </programlisting>
+	  <classsynopsis language="python">
+	    <ooclass>
+	      <classname>ScalarField</classname>
+	    </ooclass>
+	    <ooclass>
+	      <classname>CompoundField</classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodparam>
+		    <parameter>name</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+        <methodsynopsis>
+          <methodname><link linkend="Class-ScalarField-getIndex">getIndex</link></methodname>
+          <methodparam>
+            <parameter>name</parameter>
+          </methodparam>
+        </methodsynopsis>
+	  </classsynopsis>
+    </refsect2>                 <!-- Python Synopsis -->
+    <refsect2>
+	  <title>Source Files</title>
+	  <itemizedlist spacing="compact">
+	    <listitem>
+	      <simpara><filename>SRC/engine/field.h</filename>: C++ header</simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara><filename>SRC/engine/field.C</filename>: C++ code</simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/field.swg</filename>: SWIG source code
+	      </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/field.spy</filename>: python code
+	        included in <filename>field.swg</filename>.
+	      </simpara>
+	    </listitem>
+	  </itemizedlist>
+    </refsect2>                 <!-- Source files -->
+  </refsynopsisdiv>
+  <refsection>
+    <title>Description</title>
+    <para>
+	  <classname>ScalarField</classname> is a &Field; whose value is
+	  a number at every point in a &mesh;.
+	  <classname>ScalarField</classname>s should always be
+	  constructed in Python (see <xref
+	  linkend="Section-Coding-AddFields"/>).  The constructor has a
+	  single argument, which is the name of the &Field;.
+    </para>
+    <para>
+	  Because <classname>ScalarField</classname> is a <link
+	  linkend="Class-CompoundField"><classname>CompoundField</classname></link>,
+	  when it is constructed its <link
+	  linkend="Section-Concepts-Mesh-3D">out-of-plane part</link> and
+	  time derivative parts will be constructed automatically.  The
+	  out-of-plane part of a scalar field is its
+	  <emphasis>z</emphasis> derivative, which is also a scalar.
+    </para>
+    <para>
+	  It is not necessary to keep an explicit Python reference to a
+	  newly constructed <classname>ScalarField</classname>.  Existing
+	  <classname>Field</classname>s may be retrieved with <link
+	  linkend="Function-getField"><function>getField</function></link>.
+    </para>
+    <para>
+      The &FieldIndex; class for <classname>ScalarField</classname> is
+      <link
+      linkend="Class-ScalarFieldIndex"><classname>ScalarFieldIndex</classname></link>.
+    </para>
+  </refsection><!-- Description -->
+  <refsection>
+    <title>Methods</title>
+    <para>
+	  Methods defined in the base classes are not mentioned here,
+      unless the derived class functions behave differently in some way.
+    </para>
+    <refsection id="Class-ScalarField-dofoperator">
+	  <title><code>DegreeOfFreedom* operator()(...)</code></title>
+	  <programlisting>
+DegreeOfFreedom* operator()(const FuncNode *node) const;
+DegreeOfFreedom* operator()(const FuncNode&amp; node) const;
+DegreeOfFreedom* operator()(const ElementFuncNodeIterator&amp; node) const; </programlisting>
+	  <para>
+	    These three functions are different ways of obtaining the
+	    <classname>DegreeOfFreedom</classname> object containing the
+	    value of a <classname>Field</classname> at a <link
+	    linkend="Class-Node"><classname>Node</classname></link>.
+	    They are identical to the <link
+	    linkend="Class-Field-dofoperator"><methodname>operator()</methodname></link>
+	    methods defined in the <link
+	    linkend="Class-Field"><classname>Field</classname></link>
+	    base class, except that they don't require the component
+	    index to be specified.  Specifying the component of a scalar
+	    field is a bit silly.  However, there is no Python equivalent
+        of these functions.
+	  </para>
+    </refsection>               <!-- ScalarField::operator() -->
+
+    <refsection id="Class-ScalarField-value">
+      <title><code>double value(...) const</code></title>
+      <programlisting>
+double value(const <link linkend="Class-FEMesh">FEMesh</link>* mesh, const <link linkend="Class-Element">Element</link>* element, const <link linkend="Class-MasterPosition">MasterPosition</link>&amp; point) const;</programlisting>
+      <para>
+        This version of <function>value()</function> computes the
+        value of a <classname>ScalarField</classname> at the given
+        <varname>point</varname> within the given
+        <varname>element</varname>. It is a non-virtual method,
+        inaccessible from a generic &Field; pointer.  Unlike the
+        <link linkend="Class-Field-value">generic virtual
+        method</link> in the &Field; class, this version does
+        not require a <varname>component</varname> argument.
+      </para>
+    </refsection>               <!-- ScalarField::value -->
+
+    <refsection id="Class-ScalarField-gradient">
+      <title><code>double gradient(...) const</code></title>
+      <programlisting>
+double gradient(const <link linkend="Class-FEMesh">FEMesh</link>* mesh, const <link linkend="Class-Element">Element</link>* element, const <link linkend="Class-MasterPosition">MasterPosition</link>&amp; point,
+                int direction) const;
+      </programlisting>
+      <para>
+        <function>gradient()</function> is like <link
+        linkend="Class-ScalarField-value"><function>value()</function></link>,
+        but it computes the gradient of the &Field; in the given
+        <varname>direction</varname>.<footnote id="footnote-xydir"><para>  <code>direction=0</code> is
+        &texx; and <code>direction</code>=1 is &texy;.</para></footnote>
+      </para>
+    </refsection>               <!--ScalarField::gradient-->
+    <refsection>
+      <title><code>double gradient(...) const</code></title>
+      <programlisting>
+double gradient(const <link linkend="Class-FEMesh">FEMesh</link>* mesh, const <link linkend="Class-Element">Element</link>* element, const <link linkend="Class-MasterPosition">MasterPosition</link>&amp; point, int direction) const;</programlisting>
+      <para>
+        This version of <function>gradient()</function> computes the
+        gradient of a <classname>ScalarField</classname> in the given
+        <varname>direction</varname><footnoteref
+        linkend="footnote-xydir"/> at the given
+        <varname>point</varname> within the given
+        <varname>element</varname>. It is a non-virtual method,
+        inaccessible from a generic &Field; pointer.  Unlike the <link
+        linkend="Class-Field-gradient">generic virtual method</link>
+        in the &Field; class, this version does not require a
+        <varname>component</varname> argument.
+      </para>
+    </refsection>               <!-- ScalarField::gradient -->
+
+    <refsection id="Class-ScalarField-getIndex">
+      <title>
+        <code>FieldIndex *getIndex(const std::string &amp;name) const</code>
+      </title>
+      <para>
+        <code>ScalarField::getIndex()</code> returns a pointer to a
+        <link
+        linkend="Class-ScalarFieldIndex"><classname>ScalarFieldIndex</classname></link>.
+        The <varname>name</varname> argument is ignored.
+      </para>
+    </refsection>               <!-- ScalarField::getIndex -->
+  </refsection>                 <!-- Methods -->
+</refentry>                     <!-- Class:ScalarField -->

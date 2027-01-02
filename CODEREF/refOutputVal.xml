@@ -8,6 +8,12 @@
     the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE section PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
 <section role="toc-always" id="Ref-Section-OutputVal">
   <title>OutputVal and OutputValue Classes</title>
   <para>
@@ -503,28 +509,28 @@ from ooflib.SWIG.engine.outputval import OutputVal, ArithmeticOutputVal </progra
           </methodsynopsis>
 	      <methodsynopsis>
 	        <methodname><link
-		                    linkend="Class-OutputVal-arithmetic">__add__</link></methodname>
+		                    linkend="Class-ArithmeticOV-arithmetic">__add__</link></methodname>
 	        <methodparam>
 	          <parameter>other</parameter>
 	        </methodparam>
 	      </methodsynopsis>
 	      <methodsynopsis>
 	        <methodname><link
-		                    linkend="Class-OutputVal-arithmetic">__sub__</link></methodname>
+		                    linkend="Class-ArithmeticOV-arithmetic">__sub__</link></methodname>
 	        <methodparam>
 	          <parameter>other</parameter>
 	        </methodparam>
 	      </methodsynopsis>
 	      <methodsynopsis>
 	        <methodname><link
-		                    linkend="Class-OutputVal-arithmetic">__mul__</link></methodname>
+		                    linkend="Class-ArithmeticOV-arithmetic">__mul__</link></methodname>
 	        <methodparam>
 	          <parameter>other</parameter>
 	        </methodparam>
 	      </methodsynopsis>
 	      <methodsynopsis>
 	        <methodname><link
-		                    linkend="Class-OutputVal-arithmetic">__div__</link></methodname>
+		                    linkend="Class-ArithmeticOV-arithmetic">__div__</link></methodname>
 	        <methodparam>
 	          <parameter>other</parameter>
 	        </methodparam>
@@ -663,7 +669,8 @@ def __getitem__(self, index) </programlisting>
         <programlisting language="cpp">
 ArithmeticOutputVal&amp; operator+=(const ArithmeticOutputVal&amp; other);
 ArithmeticOutputVal&amp; operator-=(const ArithmeticOutputVal&amp; other);
-ArithmeticOutputVal&amp; operator*=(double factor);ArithmeticOutputVal&amp; operator/=(double factor); </programlisting>
+ArithmeticOutputVal&amp; operator*=(double factor);
+ArithmeticOutputVal&amp; operator/=(double factor); </programlisting>
         <programlisting language="python">
 def __add__(self, other)
 def __sub__(self, other)
@@ -930,7 +937,7 @@ ScalarOutputVal <link
 	      </methodsynopsis>
           <methodsynopsis>
             <methodname><link
-                            linkend="Class-ScalarOutput-rdiv">__rtruediv__</link></methodname>
+                            linkend="Class-ScalarOutputVal-arithmetic">__rtruediv__</link></methodname>
             <methodparam>
               <parameter>factor</parameter>
             </methodparam>
@@ -1113,7 +1120,7 @@ def __rtruediv__(self, factor) </programlisting>
           In Python, the binary operators are defined in the base
           class, with the exception of
           <methodname>__rtruediv__</methodname>.  It's defined here so
-          that
+          that this
           <programlisting language="python">
 x = ScalarOutputVal(2.)
 y = 1/x </programlisting>
@@ -1141,7 +1148,7 @@ y = 1/x </programlisting>
 	      </ooclass>
 	      <ooclass>
 	        <modifier>public</modifier>
-	        <classname><link likend="Class-OutputVal">OutputVal</link></classname>
+	        <classname><link linkend="Class-ArithmeticOutputVal">ArithmeticOutputVal</link></classname>
 	      </ooclass>
 	      <constructorsynopsis>
 	        <methodname><link
@@ -1178,11 +1185,11 @@ y = 1/x </programlisting>
 
 	    </classsynopsis>
         <programlisting language="cpp">
-VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator+</link>(const VectorOutputVal&amp;, const VectorOutputVal&amp;);
-VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator-</link>(const VectorOutputVal&amp;, const VectorOutputVal&amp;);
-VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator*</link>(const VectorOutputVal&amp;, double);
-VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator*</link>(double, const VectorOutputVal&amp;);
-VectorOutputVal <link linkend="Class-OutputVal-arithmetic">operator/</link>(VectorOutputVal&amp;, double); </programlisting>
+VectorOutputVal <link linkend="Class-ArithmeticOV-arithmetic">operator+</link>(const VectorOutputVal&amp;, const VectorOutputVal&amp;);
+VectorOutputVal <link linkend="Class-ArithmeticOV-arithmetic">operator-</link>(const VectorOutputVal&amp;, const VectorOutputVal&amp;);
+VectorOutputVal <link linkend="Class-ArithmeticOV-arithmetic">operator*</link>(const VectorOutputVal&amp;, double);
+VectorOutputVal <link linkend="Class-ArithmeticOV-arithmetic">operator*</link>(double, const VectorOutputVal&amp;);
+VectorOutputVal <link linkend="Class-ArithmeticOV-arithmetic">operator/</link>(VectorOutputVal&amp;, double); </programlisting>
 
       </refsect2>               <!-- VectorOutputVal C++ Synopsis -->
       <refsect2>
@@ -1501,12 +1508,12 @@ double&amp; operator[](int i);</programlisting>
 	    </classsynopsis>        <!-- SymmMatrix3 C++ Synopsis-->
           
 	    <programlisting language="cpp">
-SymmMatrix3 <link linkend="Class-OutputVal-arithmetic">operator+</link>(const SymmMatrix3&amp;, const SymmMatrix3&amp;);
-SymmMatrix3 <link linkend="Class-OutputVal-arithmetic">operator-</link>(const SymmMatrix3&amp;, const SymmMatrix3&amp;);
-SymmMatrix3 <link linkend="Class-OutputVal-arithmetic">operator*</link>(const SymmMatrix3&amp;, double);
-SymmMatrix3 <link linkend="Class-OutputVal-arithmetic">operator*</link>(double, const SymmMatrix3&amp;);
+SymmMatrix3 <link linkend="Class-ArithmeticOV-arithmetic">operator+</link>(const SymmMatrix3&amp;, const SymmMatrix3&amp;);
+SymmMatrix3 <link linkend="Class-ArithmeticOV-arithmetic">operator-</link>(const SymmMatrix3&amp;, const SymmMatrix3&amp;);
+SymmMatrix3 <link linkend="Class-ArithmeticOV-arithmetic">operator*</link>(const SymmMatrix3&amp;, double);
+SymmMatrix3 <link linkend="Class-ArithmeticOV-arithmetic">operator*</link>(double, const SymmMatrix3&amp;);
 SymmMatrix3 <link
-	        linkend="Class-OutputVal-arithmetic">operator/</link>(SymmMatrix3&amp;, double); </programlisting>
+	        linkend="Class-ArithmeticOV-arithmetic">operator/</link>(SymmMatrix3&amp;, double); </programlisting>
       </refsect2>
       <refsect2>
         <title>Python Synopsis</title>
@@ -1828,6 +1835,130 @@ double contract(const SymmMatrix3&amp; other) const; </programlisting>
     </refsection>             <!-- SymmMatrix3 methods -->
   </refentry>                 <!-- Symmmatrix3 -->
 
+
+
+  <!-- =============================================================== -->
+    
+  
+  <refentry role="OOFClass" id="Class-NonArithmeticOutputVal">
+    <refnamediv>
+      <refname>NonArithmeticOutputVal</refname>
+      <refpurpose>
+        Base class for outputs that do not support arithmetic operations
+      </refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+      <refsect2>
+        <title>Synopsis</title>
+        <para>
+          <classname>NonArithmeticOutputVal</classname> does not add
+          any methods to the base &OutputVal; class.
+        </para>
+      </refsect2>
+      <refsect2>
+	    <title>Source Files</title>
+	    <itemizedlist spacing="compact">
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.C</filename>: C++ source
+	          code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.h</filename>: C++ header
+	          files
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.swg</filename>: SWIG
+	          source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.spy</filename>: Python
+	          code included in the SWIG output
+	        </simpara>
+	      </listitem>
+	    </itemizedlist>
+      </refsect2>
+      <refsect2>
+        <title>Derived Classes</title>
+        <itemizedlist spacing="compact">
+          <listitem>
+            <simpara>
+              <xref linkend="Class-ListOutputVal"/>: a list of values.
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              <xref linkend="Class-COrientation"/>:  An orientation or
+              rotation matrix.
+            </simpara>
+          </listitem>
+          <listitem>
+            <simpara>
+              Material Constants.  See the <link
+              linkend="Section-Output-Aggregate">Aggregate
+              Outputs</link> section of the <link
+              linkend="Section-Tasks-Analysis-OutputPane"><guilabel>Output</guilabel></link>
+              pane in the <link
+              linkend="Section-Talks-Analysis">Analysis Page</link>.
+            </simpara>
+          </listitem>
+        </itemizedlist>
+      </refsect2>
+      <refsect2>
+	    <title>Source Files</title>
+	    <itemizedlist spacing="compact">
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.C</filename>: C++ source
+	          code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.h</filename>: C++ header
+	          files
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.swg</filename>: SWIG
+	          source code
+	        </simpara>
+	      </listitem>
+	      <listitem>
+	        <simpara>
+	          <filename>SRC/engine/outputval.spy</filename>: Python
+	          code included in the SWIG output
+	        </simpara>
+	      </listitem>
+	    </itemizedlist>
+      </refsect2>
+    </refsynopsisdiv>           <!-- Source Files -->
+    <refsection>
+      <title>Description</title>
+      <para>
+        <classname>NonArithmeticOutputVal</classname> is an abstract
+        subclass of &OutputVal;.  Its subclasses describe quantities
+        that can appear in output files but which should not be
+        subject to statistics or other numerical operations.
+      </para>
+      <para>
+        <classname>NonArithmeticOutputVal</classname> adds no methods
+        or data to its base class. It's basically just a taxonomic
+        class, to help distinguish its subclasses from
+        &ArithmeticOutputVal; subclasses.  New derived classes must
+        define all of the virtual methods in &OutputVal;.
+      </para>
+
+    </refsection>
+  </refentry>                   <!-- NonArithmeticOutputVal -->
+
   <!-- ================================ -->
 
   <refentry id="Class-COrientation" role="OOFClass">
@@ -1952,7 +2083,7 @@ from ooflib.SWIG.engine. corientation import COrientation</programlisting>
             <classname>COrientation</classname>
           </ooclass>
           <ooclass>
-            <link linkend="Class-NonArithmeticOutputVal"> NonArithmeticOutputVal</link>
+            <link linkend="Class-NonArithmeticOutputVal">NonArithmeticOutputVal</link>
           </ooclass>
           <methodsynopsis>
             <methodname><link linkend="Class-COrientation-rotation">rotation</link></methodname>
@@ -2043,10 +2174,9 @@ from ooflib.SWIG.engine. corientation import COrientation</programlisting>
       <para>
         <classname>COrientation</classname> is a base class for
         various ways of defining an orientation matrix in C++.  It and
-        its subclasses are used to store data in the Python
-        <classname>Orientation</classname> class, which is used in
-        orientation <link
-        linkend="Class-Parameter-Orientation"><classname>Parameters</classname></link>.
+        its subclasses are used to store data in the Python <xref
+        linkend="RegisteredClass-Orientation"/> class, which is used
+        in the <xref linkend="Property-Orientation"/> &Property;.
       </para>
       <para>
         The subclasses of <classname>COrientation</classname>
@@ -2193,128 +2323,6 @@ COrientRodrigues rodrigues() const;
       </refsection>    
     </refsection>               <!-- COrientation methods-->
   </refentry>                   <!-- COrientation -->
-
-  <!-- =============================================================== -->
-    
-  
-  <refentry role="OOFClass" id="Class-NonArithmeticOutputVal">
-    <refnamediv>
-      <refname>NonArithmeticOutputVal</refname>
-      <refpurpose>
-        Base class for outputs that do not support arithmetic operations
-      </refpurpose>
-    </refnamediv>
-    <refsynopsisdiv>
-      <refsect2>
-        <title>Synopsis</title>
-        <para>
-          <classname>NonArithmeticOutputVal</classname> does not add
-          any methods to the base &OutputVal; class.
-        </para>
-      </refsect2>
-      <refsect2>
-	    <title>Source Files</title>
-	    <itemizedlist spacing="compact">
-	      <listitem>
-	        <simpara>
-	          <filename>SRC/engine/outputval.C</filename>: C++ source
-	          code
-	        </simpara>
-	      </listitem>
-	      <listitem>
-	        <simpara>
-	          <filename>SRC/engine/outputval.h</filename>: C++ header
-	          files
-	        </simpara>
-	      </listitem>
-	      <listitem>
-	        <simpara>
-	          <filename>SRC/engine/outputval.swg</filename>: SWIG
-	          source code
-	        </simpara>
-	      </listitem>
-	      <listitem>
-	        <simpara>
-	          <filename>SRC/engine/outputval.spy</filename>: Python
-	          code included in the SWIG output
-	        </simpara>
-	      </listitem>
-	    </itemizedlist>
-      </refsect2>
-      <refsect2>
-        <title>Derived Classes</title>
-        <itemizedlist spacing="compact">
-          <listitem>
-            <simpara>
-              <xref linkend="Class-ListOutputVal"/>: a list of values.
-            </simpara>
-          </listitem>
-          <listitem>
-            <simpara>
-              <xref linkend="Class-COrientation"/>:  An orientation or
-              rotation matrix.
-            </simpara>
-          </listitem>
-          <listitem>
-            <simpara>
-              Material Constants.  See the <link
-              linkend="Section-Output-Aggregate">Aggregate
-              Outputs</link> section of the <link
-              linkend="Section-Tasks-Analysis-OutputPane"><guilabel>Output</guilabel></link>
-              pane in the <link
-              linkend="Section-Talks-Analysis">Analysis Page</link>.
-            </simpara>
-          </listitem>
-        </itemizedlist>
-      </refsect2>
-      <refsect2>
-	    <title>Source Files</title>
-	    <itemizedlist spacing="compact">
-	      <listitem>
-	        <simpara>
-	          <filename>SRC/engine/outputval.C</filename>: C++ source
-	          code
-	        </simpara>
-	      </listitem>
-	      <listitem>
-	        <simpara>
-	          <filename>SRC/engine/outputval.h</filename>: C++ header
-	          files
-	        </simpara>
-	      </listitem>
-	      <listitem>
-	        <simpara>
-	          <filename>SRC/engine/outputval.swg</filename>: SWIG
-	          source code
-	        </simpara>
-	      </listitem>
-	      <listitem>
-	        <simpara>
-	          <filename>SRC/engine/outputval.spy</filename>: Python
-	          code included in the SWIG output
-	        </simpara>
-	      </listitem>
-	    </itemizedlist>
-      </refsect2>
-    </refsynopsisdiv>           <!-- Source Files -->
-    <refsection>
-      <title>Description</title>
-      <para>
-        <classname>NonArithmeticOutputVal</classname> is an abstract
-        subclass of &OutputVal;.  Its subclasses describe quantities
-        that can appear in output files but which should not be
-        subject to statistics or other numerical operations.
-      </para>
-      <para>
-        <classname>NonArithmeticOutputVal</classname> adds no methods
-        or data to its base class. It's basically just a taxonomic
-        class, to help distinguish its subclasses from
-        &ArithmeticOutputVal; subclasses.  New derived classes must
-        define all of the virtual methods in &OutputVal;.
-      </para>
-
-    </refsection>
-  </refentry>                   <!-- NonArithmeticOutputVal -->
 
   <!-- =============================================================== -->
   
@@ -2728,7 +2736,7 @@ from ooflib.SWIG.engine import outputval</programlisting>
           
           <constructorsynopsis>
             <methodname><link
-                            linkend="Class-ArithmeticOutputValue-ctor">ArithmeticOutputValue</link></methodname>
+                            linkend="Class-AOV-ctor">ArithmeticOutputValue</link></methodname>
             <methodparam>
               <type>ArithmeticOutputVal*</type>
               <parameter>val</parameter>
@@ -2738,7 +2746,7 @@ from ooflib.SWIG.engine import outputval</programlisting>
           <methodsynopsis>
             <type>double</type>
             <methodname><link
-                            linkend="Class-ArithmeticOutputValue-getitem">operator[]</link></methodname>
+                            linkend="Class-AOV-getitem">operator[]</link></methodname>
             <methodparam>
               <modifier>const</modifier>
               <type>FieldIndex&amp;</type>
@@ -2750,7 +2758,7 @@ from ooflib.SWIG.engine import outputval</programlisting>
           <methodsynopsis>
             <type>double&amp;</type>
             <methodname><link
-                            linkend="Class-ArithmeticOutputValue-getitem">operator[]</link></methodname>
+                            linkend="Class-AOV-getitem">operator[]</link></methodname>
             <methodparam>
               <modifier>const</modifier>
               <type>FieldIndex&amp;</type>
@@ -2818,7 +2826,7 @@ from ooflib.SWIG.engine import outputval </programlisting>
           
 	      <methodsynopsis>
 	        <methodname><link
-		                    linkend="Class-ArithmeticOutputValue-getitem">__getitem__</link></methodname>
+		                    linkend="Class-AOV-getitem">__getitem__</link></methodname>
 	        <methodparam>
 	          <parameter>index</parameter>
 	        </methodparam>
@@ -2866,6 +2874,11 @@ from ooflib.SWIG.engine import outputval </programlisting>
     
     <refsection>
       <title>ArithemeticOutputValue Methods</title>
+
+      <refsection id="Class-AOV-ctor">
+
+      </refsection>
+      
       <refsection id="Class-AOV-arithmetic">
         <title>In-situ arithmetic operations</title>
 	    <programlisting language="cpp">

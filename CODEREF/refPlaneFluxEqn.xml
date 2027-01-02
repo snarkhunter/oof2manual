@@ -1,0 +1,153 @@
+<!--
+  This software was produced by NIST, an agency of the
+  U.S. government, and by statute is not subject to copyright in the
+  United States.  Recipients of this software assume all
+  responsibilities associated with its operation, modification and
+  maintenance. However, to facilitate maintenance we ask that before
+  distributing modified versions of this software, you first contact
+  the authors at oof_manager@nist.gov.
+-->
+
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+<refentry id="Class-PlaneFluxEquation">
+  <refnamediv>
+    <refname>PlaneFluxEquation</refname>
+    <refpurpose>An Equation subclass for enforcing plane-flux constraints</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <para>
+	  Consult the <link
+	  linkend="Class-Equation"><classname>Equation</classname></link>
+	  base class for base class method documentation.
+    </para>
+    <refsect2>
+	  <title>C++ Synopsis</title>
+      <programlisting language="cpp">
+#include "engine/equation.h"</programlisting>
+      <classsynopsis language="cpp">
+	    <ooclass>
+	      <classname>PlaneFluxEquation</classname>
+	    </ooclass>
+	    <ooclass>
+	      <classname><link linkend="Class-Equation">Equation</link></classname>
+	    </ooclass>
+	  </classsynopsis>
+    </refsect2><!-- C++ synopsis -->
+    <refsect2>
+	  <title>Python Synopsis</title>
+      <programlisting language="python">
+from ooflib.SWIG.engine.equation import PlaneFluxEquation</programlisting>
+	  <classsynopsis language="python">
+	    <ooclass>
+	      <classname>PlaneFluxEquation</classname>
+	    </ooclass>
+	    <ooclass>
+	      <classname><link linkend="Class-Equation">Equation</link></classname>
+	    </ooclass>
+	    <constructorsynopsis>
+	      <methodname><link
+		                  linkend="Class-PlaneFluxEquation-__init__">__init__</link></methodname>
+	      <methodparam>
+		    <parameter>name</parameter>
+	      </methodparam>
+	      <methodparam>
+		    <parameter>flux</parameter>
+	      </methodparam>
+	      <methodparam>
+		    <parameter>dim</parameter>
+	      </methodparam>
+	    </constructorsynopsis>
+	  </classsynopsis>
+    </refsect2><!-- python synopsis -->
+    <refsect2>
+	  <title>Source Files</title>
+	  <itemizedlist spacing="compact">
+	    <listitem>
+	      <simpara><filename>SRC/engine/equation.h</filename>: C++ header</simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara><filename>SRC/engine/equation.C</filename>: C++ code</simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/equation.swg</filename>: SWIG source code
+	      </simpara>
+	    </listitem>
+	    <listitem>
+	      <simpara>
+	        <filename>SRC/engine/equation.spy</filename>: Python code
+	        included in <filename>equation.swg</filename>.
+	      </simpara>
+	    </listitem>
+	  </itemizedlist>
+    </refsect2><!-- source files -->
+  </refsynopsisdiv>
+  <refsection>
+    <title>Description</title>
+    <para>
+	  <classname>PlaneFluxEquations</classname> set the <link
+	  linkend="Section-Concepts-Mesh-3D">out-of-plane</link>
+	  components of a <link
+	  linkend="Class-Flux"><classname>Flux</classname></link> to
+	  zero.  They are solved simultaneously with <link
+	  linkend="Class-DivergenceEquation"><classname>DivergenceEquations</classname></link>
+	  to enforce &oof2;'s generalized plane-stress conditions.
+    </para>
+    <para>
+	  <classname>PlaneFluxEquation</classname> objects should only be
+	  created by calling their Python constructor.  Other than the
+	  constructor, its methods that are useful for extension authors
+	  are all defined in the &Equation; base class.  See <xref
+	  linkend="Section-Coding-AddFields"/> for more information.
+    </para>
+  </refsection>
+  <refsection>
+    <title>Methods</title>
+    <refsection id="Class-PlaneFluxEquation-__init__">
+	  <title><code>PlaneFluxEquation(name, flux, dim)</code></title>
+	  <para>
+	    The <classname>PlaneFluxEquation</classname> python
+	    constructor takes three arguments:
+	    <variablelist>
+	      <varlistentry>
+	        <term>name</term>
+	        <listitem>
+		      <simpara>
+		        The name of the equation, as it will be seen in the
+		        GUI.
+		      </simpara>
+	        </listitem>
+	      </varlistentry>
+	      <varlistentry>
+	        <term>flux</term>
+	        <listitem>
+		      <simpara>
+		        The <link
+		        linkend="Class-Flux"><classname>Flux</classname></link>
+		        object whose out-of-plane components are to be
+		        constrained.
+		      </simpara>
+	        </listitem>
+	      </varlistentry>
+	      <varlistentry>
+	        <term>dim</term>
+	        <listitem>
+		      <simpara>
+		        The integer dimension of the equation.  This should
+		        be equal to the number of out-of-plane components of
+		        the <link
+		        linkend="Class-Flux"><classname>Flux</classname></link>.
+		      </simpara>
+	        </listitem>
+	      </varlistentry>
+	    </variablelist>
+	  </para>
+    </refsection>
+  </refsection>
+</refentry>                  <!-- Class:Equation:PlaneFluxEquation -->

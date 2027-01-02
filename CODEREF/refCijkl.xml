@@ -8,6 +8,12 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
 <refentry id="Class-Cijkl" role="OOFClass">
 
   <refnamediv>
@@ -154,7 +160,7 @@ from ooflib.SWIG.engine.properties.elasticity.cijkl import Cijkl </programlistin
           <void/>
         </constructorsynopsis>
         <methodsynopsis>
-          <methodname><link linkend="Class-Cijkl-setitem">__setitem__</link></methodname>
+          <methodname><link linkend="Class-Cijkl-getitem">__setitem__</link></methodname>
           <methodparam>index</methodparam>
           <methodpara>value</methodpara>
         </methodsynopsis>
@@ -274,7 +280,7 @@ double&amp; operator(int i, int j, int k, int l); </programlisting>
         This method is only available in C++.
       </para>
     </refsection>
-    <refsection>
+    <refsection id="Class-Cijkl-getitem">
       <title>Element access in Python</title>
       <programlisting language="python">
 Cijkl.__getitem__(self, index)

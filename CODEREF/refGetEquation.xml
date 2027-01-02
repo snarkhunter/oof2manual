@@ -1,0 +1,94 @@
+<!--
+  This software was produced by NIST, an agency of the
+  U.S. government, and by statute is not subject to copyright in the
+  United States.  Recipients of this software assume all
+  responsibilities associated with its operation, modification and
+  maintenance. However, to facilitate maintenance we ask that before
+  distributing modified versions of this software, you first contact
+  the authors at oof_manager@nist.gov.
+-->
+
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "../definitions.xml">
+  %oof2-entities;
+]>
+
+<refentry id="Function-getEquation">
+  <refnamediv>
+    <refname>getEquation</refname>
+    <refpurpose>Retrieve a <classname>Equation</classname> object by
+    name</refpurpose> 
+  </refnamediv>
+  <refsynopsisdiv>
+    <title>Synopses</title>
+    <refsect2>
+      <title>C++ Synopsis</title>
+      <programlisting language="cpp">
+#include "engine/equation.h"
+static Equation* Equation::getEquation(const std::string&amp; name);</programlisting>
+    </refsect2>
+    <refsect2>
+      <title>Python Synopsis</title>
+      <programlisting language="python">
+from ooflib.SWIG.engine import equation
+eq = equation.getEquation(name)</programlisting>
+    </refsect2>
+    <refsect2>
+      <title>Source Files</title>
+      <itemizedlist spacing="compact">
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/equation.h</filename>: C++ headers
+          </simpara>
+        </listitem>
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/equation.C</filename>: C++ code
+          </simpara>
+        </listitem>
+        <listitem>
+          <simpara>
+            <filename>SRC/engine/equation.spy</filename>: Python code
+            included in <filename>equation.swg</filename>
+          </simpara>
+        </listitem>
+      </itemizedlist>
+    </refsect2>
+  </refsynopsisdiv>
+  <refsection>
+    <title>Parameters</title>
+    <variablelist>
+      <varlistentry>
+        <term><varname>name</varname></term>
+        <listitem>
+          <para>
+            The name of an existing &Equation;.
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+  <refsection>
+    <title>Description</title>
+    <para>
+      <function>getEquation</function> returns a previously created
+      &Equation; object.  In C++ it returns a pointer to the base class,
+      which may be cast to the derived class:
+      <programlisting language="cpp">
+DivergenceEquation *eq = dynamic_cast&lt;DivergenceEquation*&gt;(getEquation("Force_Balance")); </programlisting>
+      In Python, it returns a reference to an object
+      of the appropriate derived class:
+      <programlisting language="python">
+>>> eq = getEquation("Force_Balace")
+>>> type(eq)
+&lt;class 'ooflib.SWIG.engine.equation.DivergenceEquation&gt;</programlisting>
+
+      <function>getEquation</function> is defined in the main &oof2;
+      namespace so that it can be used freely in <link
+      linkend="MenuItem-OOF.File.Load.Script">scripts</link>, <link
+      linkend="Section-ScriptGUI">text mode</link> and the <link
+      linkend="Section-Windows-Console">Console Window</link>.
+    </para>
+  </refsection>
+</refentry>                     <!-- getEquation -->

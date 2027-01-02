@@ -8,6 +8,12 @@
   the authors at oof_manager@nist.gov.
 -->
 
+<!DOCTYPE sectionhapter PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://oasis-open.org" [
+  <!ENTITY % oof2-entities SYSTEM "definitions.xml">
+  %oof2-entities;
+]>
+
 <section id="Section-Graphics-PixelInfo" role="toolbox">
   <title>The Pixel Info Toolbox</title>
   <para>
@@ -155,8 +161,7 @@
 	    </figure>
       </listitem>
       <listitem>
-        <anchor id="Section-Graphics-PixelInfo-Misorient"/>
-        <formalpara>
+        <formalpara id="Section-Graphics-PixelInfo-Misorient">
           <title>Misorientations</title>
           <para>
             The bottom section of the Pixel Info Toolbox computes

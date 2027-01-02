@@ -1,3 +1,31 @@
+<!--
+    This file should be included in all xml files that use any of the
+    defined entities.  Include it by using the following doctype
+    declaration:
+
+    <!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+    "http://oasis-open.org" [
+    <!ENTITY % oof2-entities SYSTEM "definitions.xml">
+    %oof2-entities;
+    ]>
+
+    In subdirectories use ../definitions.xml instead of
+    definitions.xml in the ENTITY line.
+-->
+
+<!-- These lines allow xi:include to be used within any of the named
+     elements without putting it in each file explicitly.
+-->
+
+<!ATTLIST book xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude">
+<!ATTLIST part xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude">
+<!ATTLIST chapter xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude">
+<!ATTLIST section xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude">
+<!ATTLIST refentry xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude">
+<!ATTLIST appendix xmlns:xi CDATA #FIXED "http://www.w3.org/2001/XInclude">
+
+<!-- ======================= -->
+
 <!ENTITY oof2 "<application>OOF2</application>">
 <!ENTITY oof1 "<application>OOF1</application>">
 
@@ -176,3 +204,6 @@ links to the general discussions in CH_concepts.xml.
 <!ENTITY % local.common.attrib "xml:base CDATA #IMPLIED">
 
 <!ENTITY % local.smallcptr.char.mix "|link">
+
+<!-- ============================================ -->
+
