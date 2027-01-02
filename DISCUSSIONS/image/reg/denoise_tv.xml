@@ -47,7 +47,7 @@
   run.
 </para>
 
-<figure id="Figure-NLMeans">
+<figure id="Figure-TotalVariation">
   <title>Denoising with <classname>TotalVariation</classname></title>
   <mediaobject>
     <imageobject>

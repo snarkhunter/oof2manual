@@ -24,7 +24,13 @@
   linkend="Flux-Stress"/>, <inlineequation><alt
   role="tex">\(C_{ijkl}\)</alt></inlineequation> is the
   modulus <varname>cijkl</varname>, and
-  <equation id="nonlinear-strain2">
+  <!-- TODO: This file is included multiple times in oof2_api.xml, so
+       the following id is mulitply defined, which is an error.  One
+       of the inclusions should be different, and should be the only
+       one to include the equation.  Or just put the equation
+       elsewhere.  For now the id is commented out.
+  -->
+  <equation> # id="nonlinear-strain2">
     <alt role="tex">
       \[ \epsilon_{ij} = \frac12\left(
       \frac{\partial u_i}{\partial x_j}
