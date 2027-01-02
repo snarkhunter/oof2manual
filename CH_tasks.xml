@@ -87,7 +87,6 @@
     </para>
   </section>
 
-  <!-- If a new file is imported here, add it to xmlfilelist -->
   <xi:include href="SN_micro.xml"/>
   <xi:include href="SN_image.xml"/>
   <xi:include href="SN_pixelsel.xml"/>

@@ -15,8 +15,9 @@
 ]>
 
 
-<THIS PAGE NEEDS TO BE REWRITTEN. 
-IT'S CURRENTLY COMMENTED OUT in CH_tasks.xml and xmlfilelist />
+<!-- THIS PAGE NEEDS TO BE REWRITTEN. 
+     IT'S CURRENTLY COMMENTED OUT in CH_tasks.xml -->
+
   <section id="Section-Tasks-Interfaces">
     <title>Interfaces</title>
     <para>

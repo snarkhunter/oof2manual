@@ -691,7 +691,6 @@
          the first toolbox page?  It goes to the Auxiliary Windows
          page, as does the Next button on each Toolbox page. -->
 
-    <!-- if a new file is imported here, add it to xmlfilelist -->
     <xi:include href="TB_viewer.xml"/>
     <xi:include href="TB_pixelinfo.xml"/>
     <xi:include href="TB_pixelsel.xml"/>

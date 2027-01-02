@@ -158,6 +158,13 @@ texify_mathml: apply-xslt-web
 oof2: always
 	(cd $(OOF_BUILD_DIR); make -j 10 DESTDIR=$(OOF_STOW_SUBDIR) install; cd $(OOF_STOW_DIR); $(OOF_INSTALL) $(OOF_DEST_DIR))
 
+# xmlfilelist is used by xmldump.py. It contains a list of all files
+# included by man_oof2.xml, in order, except for oof2_api.xml.  This
+# command was suggested by Gemini.
+xmlfilelist: always
+	XML_CATALOG_FILES=/opt/local/etc/xml/catalog /opt/local/bin/xmllint --nonet --dtdattr --xinclude --load-trace --noout man_oof2.xml 2>&1 | grep '^Loaded URL=' | grep -v -E 'docbook|definitions\.xml|\.ent' | sed -E 's/^Loaded URL="([^"]+)".*/\1/' | grep -v "oof2_api.xml" > xmlfilelist
+
+
 ## TODO: oof2 used to be run with --autoload here.  I'm not sure why
 ## that was necessary.  With --autoload, all of the extensions in
 ## SRC/EXTENSIONS are documented, which they probably shouldn't be.
