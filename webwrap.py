@@ -217,7 +217,7 @@ def mergetree(src, dst, root):
             else:
                 for excl in excludes:
                     if srcname[-len(excl):] == excl:
-                        print("excluding", srcname)
+                        # print("excluding", srcname)
                         break
                 else:
                     # copy the file if the destination doesn't exist,
