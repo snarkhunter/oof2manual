@@ -350,9 +350,15 @@
   <!-- Modified classsynopsis template that writes "class" before the
        name and includes the language in the <pre> tag's class.
        The python version is pysynop.xsl.
+
+       Also inserts classsynopsisinfo first, so that it can be
+       (ab)used for C++ templates.
   -->
+  
   <xsl:template match="classsynopsis" mode="cpp">
     <pre class="{normalize-space(concat(name(.), ' ', @language))}">
+      <!-- Emit template <...> header above the class declaration -->
+      <xsl:apply-templates select="classsynopsisinfo" mode="cpp"/>
       <xsl:text>class </xsl:text> <!-- this line added for OOF2 -->
       <xsl:apply-templates select="ooclass[1]" mode="cpp"/>
       <xsl:if test="ooclass[position() &gt; 1]">
@@ -380,11 +386,10 @@
       <xsl:apply-templates select="constructorsynopsis
                                    |destructorsynopsis
                                    |fieldsynopsis
-                                   |methodsynopsis
-                                   |classsynopsisinfo" mode="cpp"/>
-      <xsl:text>}</xsl:text>
+                                   |methodsynopsis" mode="cpp"/>
+      <xsl:text>};</xsl:text>
     </pre>
-  </xsl:template>
+  </xsl:template> 
 
   <!-- Eliminate the extra comma in C++ derived class synopses. -->
   <xsl:template match="ooclass" mode="cpp">
@@ -406,6 +411,18 @@
   <xsl:template match="code[@language]" mode="class.value">
     <xsl:value-of select="concat('code ', @language)"/>
   </xsl:template>
+
+
+  <!-- ============================================== -->
+
+  <!-- Insert a line feed between "template <...>" and "class" in C++. -->
+  
+  <xsl:template match="classsynopsisinfo" mode="cpp">
+    <xsl:apply-templates mode="cpp"/>
+    <xsl:text>&#10;</xsl:text> 
+  </xsl:template>
+
+  <!-- ============================================== -->
   
 </xsl:stylesheet>
 
